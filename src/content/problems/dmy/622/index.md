@@ -1,7 +1,7 @@
 ---
 oj: dmy
 pid: '622'
-title: '[R86F]路灯'
+title: '[R86E]路灯'
 difficulty: 普及
 tags:
   - 扫描线

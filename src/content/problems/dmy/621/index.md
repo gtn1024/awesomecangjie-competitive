@@ -1,7 +1,7 @@
 ---
 oj: dmy
 pid: '621'
-title: '[R86E]抽牌'
+title: '[R86D]抽牌'
 difficulty: 提高
 tags:
   - 动态规划
