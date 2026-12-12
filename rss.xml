@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Awesome Cangjie Competitive</title>
+    <link>https://competitive.awesomecangjie.com/</link>
+    <description>用华为仓颉编程语言（Cangjie）刷算法竞赛题的开源题解库，包含思路分析、复杂度推导与可 AC 仓颉代码实现。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[代码源 #627] 树上的约数</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/627/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/627/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:39:32 GMT</pubDate>
+      <description>代码源 #627「树上的约数」仓颉语言题解，标签：树形 DP、数论、质因数分解。关键观察： 约束按质因数独立 。把 M 分解为 \prod p^{e p}，则每个 x v 对应每个质数 p 的一个指数 a v\in[0,e p]，而</description>
+      <category>树形 DP</category>
+      <category>数论</category>
+      <category>质因数分解</category>
+    </item>
+    <item>
+      <title>[代码源 #626] 拿牌</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/626/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/626/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:37:28 GMT</pubDate>
+      <description>代码源 #626「拿牌」仓颉语言题解，标签：博弈论、单调栈、稀疏表。对一个牌堆区间 [l,r]，设其最大值位置为 m。由于排列中的数互不相同，操作一旦遇到 a m 就一定会停下，因此最大值可以看作左右两端各自争夺过程中不能越过的「墙」。</description>
+      <category>博弈论</category>
+      <category>单调栈</category>
+      <category>稀疏表</category>
+    </item>
+    <item>
+      <title>[代码源 #630] [R87D]字符串修改</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/630/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/630/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:36:22 GMT</pubDate>
+      <description>代码源 #630「[R87D]字符串修改」仓颉语言题解，标签：字符串、模拟。把字符串按下标奇偶拆成两个长度为 m=n/2 的序列： 奇数位序列 B（下标 1,3,\ldots,n 1 的字符）和 偶数位序列 C（下标 2,4,\ldots,n 的字符），原串即两者交错 B 0C 0B 1C 1\cdots。</description>
+      <category>字符串</category>
+      <category>模拟</category>
+    </item>
+    <item>
+      <title>[代码源 #631] 队伍分配</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/631/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/631/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:33:52 GMT</pubDate>
+      <description>代码源 #631「队伍分配」仓颉语言题解，标签：贪心、双指针、排序。设队伍实力值统一为 S，实力总和为 T，最大实力值为 M。由于 M 所在队伍的和不能超过 S，必有 S\ge M。而实力值等于 S 的选手只能单独成队，于是按 S 与 M 的关系只有两类：</description>
+      <category>贪心</category>
+      <category>双指针</category>
+      <category>排序</category>
+    </item>
+    <item>
+      <title>[代码源 #629] 对称图案</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/629/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/629/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:31:36 GMT</pubDate>
+      <description>代码源 #629「对称图案」仓颉语言题解，标签：枚举、模拟。数据规模极小（h,w\le 50），直接暴力即可。</description>
+      <category>枚举</category>
+      <category>模拟</category>
+    </item>
+    <item>
+      <title>[代码源 #628] [R87A]书本校验</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/628/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/628/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:31:27 GMT</pubDate>
+      <description>代码源 #628「[R87A]书本校验」仓颉语言题解，标签：模拟。按题意直接模拟：把 n 当作字符串读入，从左到右逐位扫描，按下标奇偶分别累加奇数位与偶数位的数字和，最后输出两者之差即可。也可以不开数组，边读边算。</description>
+      <category>模拟</category>
+    </item>
+    <item>
+      <title>[代码源 #624] 字盘</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/624/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/624/</guid>
+      <pubDate>Fri, 11 Dec 2026 13:44:29 GMT</pubDate>
+      <description>代码源 #624「字盘」仓颉语言题解，标签：组合计数、字符串。一共 \binom{n}{3} 个三元组，答案等于 不同结果串的数量 。按三元组 (i,j,k) 上三个字母 x,y,z 的相等关系分类：</description>
+      <category>组合计数</category>
+      <category>字符串</category>
+    </item>
+    <item>
+      <title>[代码源 #615] 诗与地狱犬</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/615/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/615/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:36:06 GMT</pubDate>
+      <description>代码源 #615「诗与地狱犬」仓颉语言题解，标签：贪心。先观察：串中 存在 长度大于 1 的回文子串，当且仅当存在 s i = s {i+1}（长度 2 的回文）或 s i = s {i+2}（长度 3 的回文 a?a）；更长的回文必然包含这两种之一。于是问题等价于：改动尽量少的字母，使任意两个相同字母的距…</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #617] 羊羹怎么切</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/617/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/617/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:29:30 GMT</pubDate>
+      <description>代码源 #617「羊羹怎么切」仓颉语言题解，标签：二分。经典的「最大化最小值」二分答案。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #616] 成对变号</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/616/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/616/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:28:23 GMT</pubDate>
+      <description>代码源 #616「成对变号」仓颉语言题解，标签：贪心。每次操作把相邻两张卡片 a i, a {i+1} 同时变号。把「变号」看成在符号上乘 1，则可达的符号翻转集合恰好是所有 偶数大小 的下标集合：任意偶数个子集都可以通过若干次相邻操作实现（要翻转 i 处符号，就把翻转沿相邻对一路「传」到另一个待翻转位置，…</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #613] 史莱姆工坊</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/613/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/613/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:27:15 GMT</pubDate>
+      <description>代码源 #613「史莱姆工坊」仓颉语言题解，标签：贪心。合并规则是「两只大小 s 合成一只大小 2s」，所以大小之间只会沿 s, 2s, 4s, \dots 这条链传递。把每个 S i 写成 S i = o \cdot 2^k（o 为奇数），那么一次合并永远在同一个奇数部分 o 的链内进行，不同 o 的链互…</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #614] 群岛断桥</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/614/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/614/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:25:13 GMT</pubDate>
+      <description>代码源 #614「群岛断桥」仓颉语言题解，标签：贪心。岛链是一条路径，要断开岛 a 与岛 b（a &lt; b），等价于在桥 a、桥 a+1、……、桥 b 1 中拆掉至少一座（桥 i 指岛 i 与岛 i+1 之间的桥）。于是每条请求对应区间 [a i, b i 1]，问题转化为经典模型： 用最少的点覆盖所有区间…</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #611] 最后一次写入</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/611/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/611/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:23:48 GMT</pubDate>
+      <description>代码源 #611「最后一次写入」仓颉语言题解，标签：贪心。每个位置 p 最终被写入的次数记为 cnt p。若 cnt p = 0，该位置保持原样；否则该位置的最终字母，就是所有写到 p 的字母中 最后一次 写下的那个——至于哪一次算「最后」，完全由我们安排顺序决定。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #608] 从一个 1 开始</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/608/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/608/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:23:45 GMT</pubDate>
+      <description>代码源 #608「从一个 1 开始」仓颉语言题解，标签：贪心。注意插入新数时「可以插在任意位置，原来的数相对顺序不变」，所以最终序列的 顺序 总是可以满足的：每添出一个新数，把它插到目标位置上即可。因此问题只与多重集合有关：能否从 \{1\} 出发，每次把若干个已有数之和加入集合，最终恰好得到 c 的多重集…</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #612] 圆桌座次</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/612/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/612/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:23:43 GMT</pubDate>
+      <description>代码源 #612「圆桌座次」仓颉语言题解，标签：贪心。把友善值从大到小排序，记为 b 1 \ge b 2 \ge \cdots \ge b N。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #609] 怪兽挡路</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/609/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/609/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:22:35 GMT</pubDate>
+      <description>代码源 #609「怪兽挡路」仓颉语言题解，标签：贪心、二分答案。直接求最少攻击次数不好下手，反过来问「k 次攻击最多能造成多少伤害」就很清晰，伤害关于 k 单调递增，可以 二分答案 。</description>
+      <category>贪心</category>
+      <category>二分答案</category>
+    </item>
+    <item>
+      <title>[代码源 #610] 相邻的糖果盒</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/610/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/610/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:22:11 GMT</pubDate>
+      <description>代码源 #610「相邻的糖果盒」仓颉语言题解，标签：贪心。从左到右扫描每个盒子。处理到第 i 个盒子时，第 i 1 个盒子的数量已经确定（只可能减少，不会增加），若 a {i 1} + a i x，就需要从这两个盒子里共吃掉 d = a {i 1} + a i x 颗糖。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #607] 赶工清单</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/607/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/607/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:20:34 GMT</pubDate>
+      <description>代码源 #607「赶工清单」仓颉语言题解，标签：贪心。经典调度问题：每项工作有处理时长 A i 和截止时刻 B i，求是否存在一种顺序使所有工作都按时完成。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #606] 力量训练营</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/606/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/606/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:20:32 GMT</pubDate>
+      <description>代码源 #606「力量训练营」仓颉语言题解，标签：贪心、二分。答案具有单调性：如果能完成 k 次训练，那么任意 k&apos;&lt;k 次也一定可以完成（少练几次即可），因此可以二分答案 k，只需解决判定问题：能否安排 k 次训练，使每次训练结束后的力量都小于 Y。</description>
+      <category>贪心</category>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #605] 争取选票</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/605/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/605/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:19:41 GMT</pubDate>
+      <description>代码源 #605「争取选票」仓颉语言题解，标签：贪心、排序。设青木的初始总票数为 S = \sum A i。蜗蜗不去任何城镇时，票数为 0 比 S，落后 S 票。</description>
+      <category>贪心</category>
+      <category>排序</category>
+    </item>
+    <item>
+      <title>[代码源 #604] 棋子巡线</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/604/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/604/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:19:31 GMT</pubDate>
+      <description>代码源 #604「棋子巡线」仓颉语言题解，标签：贪心、排序。把 M 个目标坐标从小到大排序，记为 p 1 &lt; p 2 &lt; \cdots &lt; p M。</description>
+      <category>贪心</category>
+      <category>排序</category>
+    </item>
+    <item>
+      <title>[代码源 #603] 长高的花圃</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/603/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/603/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:18:53 GMT</pubDate>
+      <description>代码源 #603「长高的花圃」仓颉语言题解，标签：贪心、差分。每次浇水会让一段连续区间的高度同时 +1。从差分的角度看，一次浇水相当于在区间左端让差分 +1、在区间右端之后让差分 1。设 h 0 = 0，第 i 朵花的最终高度 h i 等于「覆盖它的浇水次数之和」，因此覆盖第 i 朵花的浇水次数必须比覆盖第…</description>
+      <category>贪心</category>
+      <category>差分</category>
+    </item>
+    <item>
+      <title>[代码源 #602] 一枚印章</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/602/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/602/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:18:47 GMT</pubDate>
+      <description>代码源 #602「一枚印章」仓颉语言题解，标签：贪心。蓝格把纸带隔成若干段连续的白格，设各段长度为 L 1,L 2,\ldots,L r。每一段必须被盖章覆盖，而不同段之间互不影响，因此总次数为各段次数之和。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #601] 祭坛上的双色石</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/601/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/601/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:18:29 GMT</pubDate>
+      <description>代码源 #601「祭坛上的双色石」仓颉语言题解，标签：贪心、枚举。目标形态一定是「前 k 块全红、后 N k 块全白」，其中 k 从 0 到 N（k=0 即全白，k=N 即全红）。枚举 k，对每个 k 求最少操作次数，取最小值即可。</description>
+      <category>贪心</category>
+      <category>枚举</category>
+    </item>
+    <item>
+      <title>[代码源 #599] 最后一个箱子</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/599/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/599/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:17:59 GMT</pubDate>
+      <description>代码源 #599「最后一个箱子」仓颉语言题解，标签：贪心、排序。新箱子的容量没有上界，只需要是正整数，所以它一定能装下留给它的那一个玩具，其最小容量就是 被留下的那个玩具的大小 。问题转化为：留下哪个玩具，使得其余 N 1 个玩具能一一装进 N 1 个旧箱子，且留下的玩具尽量小。</description>
+      <category>贪心</category>
+      <category>排序</category>
+    </item>
+    <item>
+      <title>[代码源 #598] 正负接力</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/598/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/598/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:17:32 GMT</pubDate>
+      <description>代码源 #598「正负接力」仓颉语言题解，标签：贪心。贪心。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #597] 蜗蜗修台阶</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/597/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/597/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:17:07 GMT</pubDate>
+      <description>代码源 #597「蜗蜗修台阶」仓颉语言题解，标签：贪心。贪心。从左到右依次确定每个台阶的最终高度，并保证已经确定的高度序列不下降。</description>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #596] 数轴跳格子</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/596/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/596/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:16:44 GMT</pubDate>
+      <description>代码源 #596「数轴跳格子」仓颉语言题解，标签：二分。二分答案。单步距离上限 k 显然具有单调性：k 可行则任意更大的 k 也可行，因此可以二分最小的可行 k，范围 [0,10^9]。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #594] 还要比几轮</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/594/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/594/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:16:42 GMT</pubDate>
+      <description>代码源 #594「还要比几轮」仓颉语言题解，标签：二分。设再比 k 轮后总轮数为 s = n + k，则每个人都只计自己最高的 m = s \lfloor s/4 \rfloor 个分数。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #595] 两张倍数表</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/595/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/595/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:16:30 GMT</pubDate>
+      <description>代码源 #595「两张倍数表」仓颉语言题解，标签：二分。直接模拟两张表显然不可行，考虑 二分答案 。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #592] 毒效倒计时</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/592/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/592/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:15:53 GMT</pubDate>
+      <description>代码源 #592「毒效倒计时」仓颉语言题解，标签：二分。本题是经典的「二分答案」模型：毒效时间 k 越大，总伤害必然越大（单调性），因此可以在 [1, h] 上二分最小的、使总伤害达到 h 的 k。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #583] 水族箱加水</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/583/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/583/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:15:43 GMT</pubDate>
+      <description>代码源 #583「水族箱加水」仓颉语言题解，标签：二分、前缀和。把水位升到高度 h 所需的水量为</description>
+      <category>二分</category>
+      <category>前缀和</category>
+    </item>
+    <item>
+      <title>[代码源 #593] 木料怎么切</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/593/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/593/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:15:35 GMT</pubDate>
+      <description>代码源 #593「木料怎么切」仓颉语言题解，标签：二分。设最终允许的最长木段长度为 x。对于一根长 A i 的木料，要让它切出的每段都不超过 x，最优做法是切成 \lceil A i / x \rceil 段等长的木段，需要切 \lceil A i / x \rceil 1 刀，且不可能用更少的刀数做到（t…</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #591] 表情接龙</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/591/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/591/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:15:33 GMT</pubDate>
+      <description>代码源 #591「表情接龙」仓颉语言题解，标签：二分。设发完前 n 条消息后的累计表情数为 f(n)，则</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #590] 数字复制机</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/590/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/590/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:15:13 GMT</pubDate>
+      <description>代码源 #590「数字复制机」仓颉语言题解，标签：二分。屏幕上最初只有一个数 1。两种操作里，加 1 只让总和多 1，而复制能把一个数的值整个加进总和，所以高效的策略是： 先把唯一的那个数从 1 加到 v（花 v 1 次操作），再把它复制若干次 。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #589] 睡了多久</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/589/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/589/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:15:05 GMT</pubDate>
+      <description>代码源 #589「睡了多久」仓颉语言题解，标签：二分、前缀和。第 i 段睡眠从 A {2i} 持续到 A {2i+1}（1 \le i \le (N 1)/2），所有睡眠段互不相交。</description>
+      <category>二分</category>
+      <category>前缀和</category>
+    </item>
+    <item>
+      <title>[代码源 #587] 翻找编号卡</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/587/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/587/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:14:21 GMT</pubDate>
+      <description>代码源 #587「翻找编号卡」仓颉语言题解，标签：二分。每次询问要求统计区间 [L, R] 内等于 X 的元素个数。如果直接扫一遍区间，单次询问 O(N)，总复杂度 O(NQ)，无法接受。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #586] 计数器校准</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/586/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/586/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:14:20 GMT</pubDate>
+      <description>代码源 #586「计数器校准」仓颉语言题解，标签：二分、前缀和。每次询问的答案是 \sum {i=1}^{N}|A i X|。每次询问独立、都从初始读数开始，因此可以离线预处理。</description>
+      <category>二分</category>
+      <category>前缀和</category>
+    </item>
+    <item>
+      <title>[代码源 #588] 双人组队</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/588/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/588/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:14:17 GMT</pubDate>
+      <description>代码源 #588「双人组队」仓颉语言题解，标签：二分、双指针。要求统计满足 l \le a i + a j \le r（i &lt; j）的无序对数。</description>
+      <category>二分</category>
+      <category>双指针</category>
+    </item>
+    <item>
+      <title>[代码源 #582] 雪橇出发</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/582/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/582/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:14:11 GMT</pubDate>
+      <description>代码源 #582「雪橇出发」仓颉语言题解，标签：二分、贪心、前缀和。每次询问给定驯鹿数 X，要求选出尽量多的雪橇，使它们的需求之和不超过 X。要派的车数最多，当然优先挑需求小的，即把 R 升序排序后从最小的开始取。</description>
+      <category>二分</category>
+      <category>贪心</category>
+      <category>前缀和</category>
+    </item>
+    <item>
+      <title>[代码源 #584] 没被写下的数</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/584/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/584/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:13:59 GMT</pubDate>
+      <description>代码源 #584「没被写下的数」仓颉语言题解，标签：二分。设 g(x) 表示不超过 x 的正整数中没被写下的数的个数。由于 A 严格递增，不超过 x 的已写下的数恰好是 A 的一段前缀，因此：</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #585] 两份新年礼物</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/585/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/585/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:13:51 GMT</pubDate>
+      <description>代码源 #585「两份新年礼物」仓颉语言题解，标签：二分。要从两个货架各选一件礼物，价格分别为 x 与 y，要求 |x y| \le D，最大化 x + y。</description>
+      <category>二分</category>
+    </item>
+    <item>
+      <title>[代码源 #623] [R86F]跨界值</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/623/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/623/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:54:27 GMT</pubDate>
+      <description>代码源 #623「[R86F]跨界值」仓颉语言题解，标签：扫描线、线段树、差分。完整块分解</description>
+      <category>扫描线</category>
+      <category>线段树</category>
+      <category>差分</category>
+    </item>
+    <item>
+      <title>[代码源 #620] [R86C]磁带</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/620/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/620/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:45:49 GMT</pubDate>
+      <description>代码源 #620「[R86C]磁带」仓颉语言题解，标签：模拟、栈。磁带上的歌曲天然构成一个栈：录歌在末尾追加，擦除从末尾向前进行。因此直接模拟即可：</description>
+      <category>模拟</category>
+      <category>栈</category>
+    </item>
+    <item>
+      <title>[代码源 #622] [R86E]路灯</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/622/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/622/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:42:28 GMT</pubDate>
+      <description>代码源 #622「[R86E]路灯」仓颉语言题解，标签：扫描线、排序。一盏路灯 (x i,y i) 不合法，当且仅当它落在两条线的「左下」或「右上」象限，即 x i\le X 且 y i\le Y，或者 x i X 且 y i Y。因此 (X,Y) 合法等价于：</description>
+      <category>扫描线</category>
+      <category>排序</category>
+    </item>
+    <item>
+      <title>[代码源 #621] [R86D]抽牌</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/621/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/621/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:40:36 GMT</pubDate>
+      <description>代码源 #621「[R86D]抽牌」仓颉语言题解，标签：动态规划、概率、前缀和、逆元。每回合只能从当前剩余牌的最左端或最右端移除，因此剩余牌始终构成原串的一个 连续区间 [l,r]，状态可以用区间表示。</description>
+      <category>动态规划</category>
+      <category>概率</category>
+      <category>前缀和</category>
+      <category>逆元</category>
+    </item>
+    <item>
+      <title>[代码源 #619] [R86B]笔记</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/619/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/619/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:39:40 GMT</pubDate>
+      <description>代码源 #619「[R86B]笔记」仓颉语言题解，标签：模拟、BFS。笔记的传播规则是：已经拿到笔记的同学 x 可以把笔记传给相邻且成绩不超过他的同学 y（a y\leq a x）。这本质上是在一条链上做广度优先搜索：</description>
+      <category>模拟</category>
+      <category>BFS</category>
+    </item>
+    <item>
+      <title>[代码源 #618] [R86A]打点计时器</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/618/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/618/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:39:17 GMT</pubDate>
+      <description>代码源 #618「[R86A]打点计时器」仓颉语言题解，标签：模拟。纸带上的序列由 . 无限重复拼接而成，是一个以 3 为周期的字符串：第 i 个字符（从 0 开始计数）当 i\bmod 3=0 时为 .，否则为 。</description>
+      <category>模拟</category>
+    </item>
+    <item>
+      <title>[代码源 #581] [R85E]交换</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/581/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/581/</guid>
+      <pubDate>Fri, 27 Nov 2026 13:09:31 GMT</pubDate>
+      <description>代码源 #581「[R85E]交换」仓颉语言题解，标签：模拟、排序、组合计数。设 f t(x) 为棋子 x 在执行完前 t 次交换后所在的位置（f 0(x)=x），f m(x) 就是题目所说的终点。</description>
+      <category>模拟</category>
+      <category>排序</category>
+      <category>组合计数</category>
+    </item>
+    <item>
+      <title>[代码源 #580] [R85F]峰</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/580/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/580/</guid>
+      <pubDate>Fri, 27 Nov 2026 13:09:06 GMT</pubDate>
+      <description>代码源 #580「[R85F]峰」仓颉语言题解，标签：动态规划、树状数组、计数。直接对 2^n 个子序列求峰数之和不可行，转换计数对象： 按峰计数 ，即统计「（子序列，子序列中的一个峰）」对数。</description>
+      <category>动态规划</category>
+      <category>树状数组</category>
+      <category>计数</category>
+    </item>
+  </channel>
+</rss>

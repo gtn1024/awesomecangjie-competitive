@@ -1,0 +1,714 @@
+# Awesome Cangjie Competitive
+
+> 用华为仓颉编程语言（Cangjie）刷算法竞赛题的开源题解库，包含思路分析、复杂度推导与可 AC 仓颉代码实现。 An open-source repository of competitive programming solutions written in Huawei Cangjie (仓颉编程语言), with problem constraints, algorithm analysis, complexity bounds, and AC-verified Cangjie source code.
+
+## 站点说明
+
+- 站点地址: https://competitive.awesomecangjie.com/
+- GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
+- 题解总数: 624
+- 支持 OJ: 代码源 (dmy)
+- 纯 Markdown 题解端点: https://competitive.awesomecangjie.com/{oj}/solution/{pid}.md
+- RSS 订阅: https://competitive.awesomecangjie.com/rss.xml
+- Sitemap: https://competitive.awesomecangjie.com/sitemap.xml
+
+## OJ 题库
+
+- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 624 题
+
+## 核心算法标签
+
+- [模拟](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E6%8B%9F/): 144 题
+- [贪心](https://competitive.awesomecangjie.com/tags/%E8%B4%AA%E5%BF%83/): 83 题
+- [数学](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E5%AD%A6/): 75 题
+- [动态规划](https://competitive.awesomecangjie.com/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/): 46 题
+- [排序](https://competitive.awesomecangjie.com/tags/%E6%8E%92%E5%BA%8F/): 46 题
+- [前缀和](https://competitive.awesomecangjie.com/tags/%E5%89%8D%E7%BC%80%E5%92%8C/): 46 题
+- [枚举](https://competitive.awesomecangjie.com/tags/%E6%9E%9A%E4%B8%BE/): 42 题
+- [二分](https://competitive.awesomecangjie.com/tags/%E4%BA%8C%E5%88%86/): 38 题
+- [字符串](https://competitive.awesomecangjie.com/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/): 37 题
+- [计数](https://competitive.awesomecangjie.com/tags/%E8%AE%A1%E6%95%B0/): 37 题
+- [数论](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E8%AE%BA/): 31 题
+- [组合数学](https://competitive.awesomecangjie.com/tags/%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6/): 28 题
+- [线性 DP](https://competitive.awesomecangjie.com/tags/%E7%BA%BF%E6%80%A7%20DP/): 27 题
+- [树](https://competitive.awesomecangjie.com/tags/%E6%A0%91/): 22 题
+- [构造](https://competitive.awesomecangjie.com/tags/%E6%9E%84%E9%80%A0/): 19 题
+- [线段树](https://competitive.awesomecangjie.com/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/): 18 题
+- [图论](https://competitive.awesomecangjie.com/tags/%E5%9B%BE%E8%AE%BA/): 17 题
+- [树状数组](https://competitive.awesomecangjie.com/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/): 16 题
+- [差分](https://competitive.awesomecangjie.com/tags/%E5%B7%AE%E5%88%86/): 16 题
+- [树形 DP](https://competitive.awesomecangjie.com/tags/%E6%A0%91%E5%BD%A2%20DP/): 16 题
+- [位运算](https://competitive.awesomecangjie.com/tags/%E4%BD%8D%E8%BF%90%E7%AE%97/): 14 题
+- [双指针](https://competitive.awesomecangjie.com/tags/%E5%8F%8C%E6%8C%87%E9%92%88/): 14 题
+- [最短路](https://competitive.awesomecangjie.com/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/): 11 题
+- [离线](https://competitive.awesomecangjie.com/tags/%E7%A6%BB%E7%BA%BF/): 10 题
+- [组合计数](https://competitive.awesomecangjie.com/tags/%E7%BB%84%E5%90%88%E8%AE%A1%E6%95%B0/): 10 题
+- [并查集](https://competitive.awesomecangjie.com/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/): 8 题
+- [数位 DP](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E4%BD%8D%20DP/): 7 题
+- [BFS](https://competitive.awesomecangjie.com/tags/BFS/): 7 题
+- [离散化](https://competitive.awesomecangjie.com/tags/%E7%A6%BB%E6%95%A3%E5%8C%96/): 7 题
+- [区间 DP](https://competitive.awesomecangjie.com/tags/%E5%8C%BA%E9%97%B4%20DP/): 7 题
+- [生成函数](https://competitive.awesomecangjie.com/tags/%E7%94%9F%E6%88%90%E5%87%BD%E6%95%B0/): 6 题
+- [数据结构](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/): 6 题
+- [哈希](https://competitive.awesomecangjie.com/tags/%E5%93%88%E5%B8%8C/): 5 题
+- [链表](https://competitive.awesomecangjie.com/tags/%E9%93%BE%E8%A1%A8/): 5 题
+- [容斥原理](https://competitive.awesomecangjie.com/tags/%E5%AE%B9%E6%96%A5%E5%8E%9F%E7%90%86/): 5 题
+- [暴力](https://competitive.awesomecangjie.com/tags/%E6%9A%B4%E5%8A%9B/): 5 题
+- [滑动窗口](https://competitive.awesomecangjie.com/tags/%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3/): 5 题
+- [换根 DP](https://competitive.awesomecangjie.com/tags/%E6%8D%A2%E6%A0%B9%20DP/): 5 题
+- [矩阵快速幂](https://competitive.awesomecangjie.com/tags/%E7%9F%A9%E9%98%B5%E5%BF%AB%E9%80%9F%E5%B9%82/): 4 题
+- [平衡树](https://competitive.awesomecangjie.com/tags/%E5%B9%B3%E8%A1%A1%E6%A0%91/): 4 题
+- [概率](https://competitive.awesomecangjie.com/tags/%E6%A6%82%E7%8E%87/): 4 题
+- [逆序对](https://competitive.awesomecangjie.com/tags/%E9%80%86%E5%BA%8F%E5%AF%B9/): 4 题
+- [拓扑排序](https://competitive.awesomecangjie.com/tags/%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F/): 4 题
+- [分治](https://competitive.awesomecangjie.com/tags/%E5%88%86%E6%B2%BB/): 4 题
+- [倍增](https://competitive.awesomecangjie.com/tags/%E5%80%8D%E5%A2%9E/): 4 题
+- [稀疏表](https://competitive.awesomecangjie.com/tags/%E7%A8%80%E7%96%8F%E8%A1%A8/): 4 题
+- [欧拉函数](https://competitive.awesomecangjie.com/tags/%E6%AC%A7%E6%8B%89%E5%87%BD%E6%95%B0/): 4 题
+- [背包](https://competitive.awesomecangjie.com/tags/%E8%83%8C%E5%8C%85/): 4 题
+- [单调栈](https://competitive.awesomecangjie.com/tags/%E5%8D%95%E8%B0%83%E6%A0%88/): 4 题
+- [质因数分解](https://competitive.awesomecangjie.com/tags/%E8%B4%A8%E5%9B%A0%E6%95%B0%E5%88%86%E8%A7%A3/): 4 题
+- [逆元](https://competitive.awesomecangjie.com/tags/%E9%80%86%E5%85%83/): 4 题
+- [二分图](https://competitive.awesomecangjie.com/tags/%E4%BA%8C%E5%88%86%E5%9B%BE/): 3 题
+- [离线查询](https://competitive.awesomecangjie.com/tags/%E7%A6%BB%E7%BA%BF%E6%9F%A5%E8%AF%A2/): 3 题
+- [模运算](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E8%BF%90%E7%AE%97/): 3 题
+- [DFS](https://competitive.awesomecangjie.com/tags/DFS/): 3 题
+- [懒标记](https://competitive.awesomecangjie.com/tags/%E6%87%92%E6%A0%87%E8%AE%B0/): 3 题
+- [LCA](https://competitive.awesomecangjie.com/tags/LCA/): 3 题
+- [进制](https://competitive.awesomecangjie.com/tags/%E8%BF%9B%E5%88%B6/): 3 题
+- [二分答案](https://competitive.awesomecangjie.com/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/): 3 题
+- [快速幂](https://competitive.awesomecangjie.com/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/): 3 题
+- [前缀最值](https://competitive.awesomecangjie.com/tags/%E5%89%8D%E7%BC%80%E6%9C%80%E5%80%BC/): 3 题
+- [栈](https://competitive.awesomecangjie.com/tags/%E6%A0%88/): 3 题
+- [背包 DP](https://competitive.awesomecangjie.com/tags/%E8%83%8C%E5%8C%85%20DP/): 3 题
+- [组合数](https://competitive.awesomecangjie.com/tags/%E7%BB%84%E5%90%88%E6%95%B0/): 3 题
+- [单调队列优化 DP](https://competitive.awesomecangjie.com/tags/%E5%8D%95%E8%B0%83%E9%98%9F%E5%88%97%E4%BC%98%E5%8C%96%20DP/): 3 题
+
+## 题解索引
+
+### 代码源 (dmy)
+
+- [#1 [R1A] 最大奇数](https://competitive.awesomecangjie.com/dmy/solution/1.md): 入门 · 模拟
+- [#2 [R1B] 砖块覆盖](https://competitive.awesomecangjie.com/dmy/solution/2.md): 入门 · 数学
+- [#3 [R1C] 区间求和](https://competitive.awesomecangjie.com/dmy/solution/3.md): 入门 · 数学
+- [#4 [R1D] 传送](https://competitive.awesomecangjie.com/dmy/solution/4.md): 普及/提高- · 倍增
+- [#5 [R1E] 过分的子区间](https://competitive.awesomecangjie.com/dmy/solution/5.md): 普及/提高- · 双指针/二分
+- [#6 [R1F] 重复度不超过 k 的数](https://competitive.awesomecangjie.com/dmy/solution/6.md): 普及/提高- · 动态规划/组合数学
+- [#7 [R2A] 三人组队](https://competitive.awesomecangjie.com/dmy/solution/7.md): 入门 · 贪心/排序
+- [#8 [R2B] 向前看](https://competitive.awesomecangjie.com/dmy/solution/8.md): 入门 · 贪心/模拟
+- [#9 [R2C] 三元组](https://competitive.awesomecangjie.com/dmy/solution/9.md): 普及/提高- · 组合数学/排序
+- [#10 [R2D] 倍数问题](https://competitive.awesomecangjie.com/dmy/solution/10.md): 普及/提高- · 数论/数学
+- [#11 [R2E] 路线规划](https://competitive.awesomecangjie.com/dmy/solution/11.md): 提高 · 最短路/状态压缩/图结构
+- [#12 [R2F] 带修求和](https://competitive.awesomecangjie.com/dmy/solution/12.md): 提高 · 树状数组/二分
+- [#13 [R3A] 出现次数统计](https://competitive.awesomecangjie.com/dmy/solution/13.md): 入门 · 模拟
+- [#14 [R3B] k 次幂之和](https://competitive.awesomecangjie.com/dmy/solution/14.md): 入门 · 数学/模拟
+- [#15 [R3C] 公因数之和](https://competitive.awesomecangjie.com/dmy/solution/15.md): 入门 · 数论/数学
+- [#16 [R3D] 三角形](https://competitive.awesomecangjie.com/dmy/solution/16.md): 普及/提高- · 双指针/排序
+- [#17 [R3E] 学习计划](https://competitive.awesomecangjie.com/dmy/solution/17.md): 提高 · 动态规划/树形 DP
+- [#18 [R3F] 平均数和](https://competitive.awesomecangjie.com/dmy/solution/18.md): 提高 · 树状数组/离散化/前缀和
+- [#19 [R4A] 数位交换](https://competitive.awesomecangjie.com/dmy/solution/19.md): 入门 · 模拟
+- [#20 [R4B] 保留DMY](https://competitive.awesomecangjie.com/dmy/solution/20.md): 入门 · 模拟
+- [#21 [R4C] 因式分解](https://competitive.awesomecangjie.com/dmy/solution/21.md): 入门 · 数论
+- [#22 [R4D] 排队问题](https://competitive.awesomecangjie.com/dmy/solution/22.md): 入门 · 排序/前缀和
+- [#23 [R4E] 区间异或和](https://competitive.awesomecangjie.com/dmy/solution/23.md): 入门 · 位运算/前缀和
+- [#24 [R4F] 交通问题](https://competitive.awesomecangjie.com/dmy/solution/24.md): 入门 · 图论/最短路
+- [#25 [R5A] 空心正方形](https://competitive.awesomecangjie.com/dmy/solution/25.md): 入门 · 模拟
+- [#26 [R5B] 次大质因数](https://competitive.awesomecangjie.com/dmy/solution/26.md): 入门 · 数论
+- [#27 [R5C] 众数](https://competitive.awesomecangjie.com/dmy/solution/27.md): 入门 · 计数
+- [#28 [R5D] 数字变异](https://competitive.awesomecangjie.com/dmy/solution/28.md): 入门 · 模拟/循环检测
+- [#29 [R5E] 余数和](https://competitive.awesomecangjie.com/dmy/solution/29.md): 入门 · 数学
+- [#30 [R5F] 知识点复习](https://competitive.awesomecangjie.com/dmy/solution/30.md): 入门 · 二分/折半枚举/排序
+- [#31 [R6A] wow](https://competitive.awesomecangjie.com/dmy/solution/31.md): 入门 · 字符串
+- [#32 [R6B] MEX](https://competitive.awesomecangjie.com/dmy/solution/32.md): 入门 · 计数
+- [#33 [R6C] 分班](https://competitive.awesomecangjie.com/dmy/solution/33.md): 普及- · 模拟/图论
+- [#34 [R6D] 数字矩阵](https://competitive.awesomecangjie.com/dmy/solution/34.md): 入门 · 二分/计数
+- [#35 [R6E] 树上求和](https://competitive.awesomecangjie.com/dmy/solution/35.md): 入门 · 树/换根 DP
+- [#36 [R6F] 异或问题](https://competitive.awesomecangjie.com/dmy/solution/36.md): 入门 · 字典树/计数
+- [#37 [R7A] K的倍数](https://competitive.awesomecangjie.com/dmy/solution/37.md): 入门 · 数学
+- [#38 [R7B] 炸弹](https://competitive.awesomecangjie.com/dmy/solution/38.md): 普及- · 差分/模拟
+- [#39 [R7C] 二维gcd和](https://competitive.awesomecangjie.com/dmy/solution/39.md): 普及- · 数论/欧拉函数
+- [#40 [R7D] 最小极差](https://competitive.awesomecangjie.com/dmy/solution/40.md): 入门 · 双指针/排序/归并
+- [#41 [R7E] 小球碰撞](https://competitive.awesomecangjie.com/dmy/solution/41.md): 普及 · 排序/模拟
+- [#42 [R7F] 连续区间](https://competitive.awesomecangjie.com/dmy/solution/42.md): 提高 · 分块/众数/离线
+- [#43 [R8A] 买糖果](https://competitive.awesomecangjie.com/dmy/solution/43.md): 入门 · 模拟
+- [#44 [R8B] 排序](https://competitive.awesomecangjie.com/dmy/solution/44.md): 普及- · 排序
+- [#45 [R8C] 点名](https://competitive.awesomecangjie.com/dmy/solution/45.md): 普及- · 计数/字符串
+- [#46 [R8D] Z形填数](https://competitive.awesomecangjie.com/dmy/solution/46.md): 普及 · 分治/递归
+- [#47 [R8E] 区间MEX](https://competitive.awesomecangjie.com/dmy/solution/47.md): 提高 · MEX/前缀最值
+- [#48 [R8F] 括号子序列](https://competitive.awesomecangjie.com/dmy/solution/48.md): 提高 · 动态规划/计数/括号匹配
+- [#49 [R9A] 六进制](https://competitive.awesomecangjie.com/dmy/solution/49.md): 入门 · 进制
+- [#50 [R9B] 奇偶差](https://competitive.awesomecangjie.com/dmy/solution/50.md): 入门 · 模拟
+- [#51 [R9C] k倍数区间](https://competitive.awesomecangjie.com/dmy/solution/51.md): 普及- · 前缀和
+- [#52 [R9D] 战队选人](https://competitive.awesomecangjie.com/dmy/solution/52.md): 提高 · 组合计数/组合数
+- [#53 [R9E] 炸弹2](https://competitive.awesomecangjie.com/dmy/solution/53.md): 提高 · 二维前缀和/坐标变换/曼哈顿距离
+- [#54 [R9F] 硬币问题](https://competitive.awesomecangjie.com/dmy/solution/54.md): 提高 · 背包/计数/分块
+- [#55 [R10A] 比大小](https://competitive.awesomecangjie.com/dmy/solution/55.md): 入门 · 数学
+- [#56 [R10B] 平方数](https://competitive.awesomecangjie.com/dmy/solution/56.md): 入门 · 二分/数学
+- [#57 [R10C] 多重回字](https://competitive.awesomecangjie.com/dmy/solution/57.md): 普及- · 模拟
+- [#58 [R10D] 合成球](https://competitive.awesomecangjie.com/dmy/solution/58.md): 提高 · 区间 DP/组合数
+- [#59 [R10E] 知识点学习2](https://competitive.awesomecangjie.com/dmy/solution/59.md): 提高 · 树/拓扑排序计数/逆元
+- [#60 [R10F] 数字修改](https://competitive.awesomecangjie.com/dmy/solution/60.md): 提高 · 线段树/仿射变换/模运算
+- [#61 [R11A] 出现奇数次的偶数](https://competitive.awesomecangjie.com/dmy/solution/61.md): 入门 · 计数
+- [#62 [R11B] 前三小](https://competitive.awesomecangjie.com/dmy/solution/62.md): 入门 · 排序
+- [#63 [R11C] 匀加速运动](https://competitive.awesomecangjie.com/dmy/solution/63.md): 入门 · 数学/物理
+- [#64 [R11D] 山谷数](https://competitive.awesomecangjie.com/dmy/solution/64.md): 提高 · 枚举/二分
+- [#65 [R11E] 波浪数](https://competitive.awesomecangjie.com/dmy/solution/65.md): 提高 · 数位 DP
+- [#66 [R11F] 二维gcd和2](https://competitive.awesomecangjie.com/dmy/solution/66.md): 提高 · 数学/欧拉函数/数论
+- [#67 [R12A] 箭头](https://competitive.awesomecangjie.com/dmy/solution/67.md): 入门 · 模拟
+- [#68 [R12B] 减法游戏](https://competitive.awesomecangjie.com/dmy/solution/68.md): 入门 · 模拟/数学
+- [#69 [R12C] 训练指令](https://competitive.awesomecangjie.com/dmy/solution/69.md): 普及- · 模拟
+- [#70 [R12D] 二维gcd和3](https://competitive.awesomecangjie.com/dmy/solution/70.md): 普及- · 数论/欧拉函数
+- [#71 [R12E] 投票分组](https://competitive.awesomecangjie.com/dmy/solution/71.md): 提高 · 动态规划/组合数
+- [#72 [R12F] 公交问题](https://competitive.awesomecangjie.com/dmy/solution/72.md): 提高 · 最短路/图结构/离散化
+- [#73 [R13A] 连续下降](https://competitive.awesomecangjie.com/dmy/solution/73.md): 入门 · 模拟
+- [#74 [R13B] n位数](https://competitive.awesomecangjie.com/dmy/solution/74.md): 入门 · 贪心
+- [#75 [R13C] 消除游戏](https://competitive.awesomecangjie.com/dmy/solution/75.md): 普及 · 栈/模拟
+- [#76 [R13D] 支架](https://competitive.awesomecangjie.com/dmy/solution/76.md): 普及- · 贪心/排序
+- [#77 [R13E] 合成球2](https://competitive.awesomecangjie.com/dmy/solution/77.md): 普及- · 计数/快速幂/费马小定理
+- [#78 [R13F] 答题比赛](https://competitive.awesomecangjie.com/dmy/solution/78.md): 提高 · 动态规划/单调队列/前缀最值
+- [#79 [R14A] 感叹句!](https://competitive.awesomecangjie.com/dmy/solution/79.md): 入门 · 字符串
+- [#80 [R14B] 向前看2](https://competitive.awesomecangjie.com/dmy/solution/80.md): 入门 · 模拟
+- [#81 [R14C] 刷题升级](https://competitive.awesomecangjie.com/dmy/solution/81.md): 普及 · 模拟/数学
+- [#82 [R14D]训练指令2](https://competitive.awesomecangjie.com/dmy/solution/82.md): 普及/提高- · 模拟/置换
+- [#83 [R14E]密码](https://competitive.awesomecangjie.com/dmy/solution/83.md): 普及/提高- · 动态规划/滚动数组
+- [#84 [R14F] 战队选人2](https://competitive.awesomecangjie.com/dmy/solution/84.md): 提高 · 贪心/对顶堆
+- [#85 [R15A] 现在几点](https://competitive.awesomecangjie.com/dmy/solution/85.md): 入门 · 数学
+- [#86 [R15B] 最近点](https://competitive.awesomecangjie.com/dmy/solution/86.md): 入门 · 枚举
+- [#87 [R15C] 订单处理](https://competitive.awesomecangjie.com/dmy/solution/87.md): 入门 · 排序/模拟
+- [#88 [R15D] 二维异或和](https://competitive.awesomecangjie.com/dmy/solution/88.md): 普及/提高- · 位运算/前缀和/按位计数
+- [#89 [R15E] 扫地机器人](https://competitive.awesomecangjie.com/dmy/solution/89.md): 普及+/提高 · 二分/贪心/双指针
+- [#90 [R15F] 树上炸弹](https://competitive.awesomecangjie.com/dmy/solution/90.md): 普及+/提高 · 树/动态规划/树上差分/倍增
+- [#91 [R16A] 总分](https://competitive.awesomecangjie.com/dmy/solution/91.md): 入门 · 数学
+- [#92 [R16B] 两个按钮](https://competitive.awesomecangjie.com/dmy/solution/92.md): 入门 · 数学
+- [#93 [R16C] 三元组2](https://competitive.awesomecangjie.com/dmy/solution/93.md): 普及/提高- · 枚举
+- [#94 [R16D] 通关](https://competitive.awesomecangjie.com/dmy/solution/94.md): 普及/提高- · 贪心/倒推
+- [#95 [R16E] 数组问题](https://competitive.awesomecangjie.com/dmy/solution/95.md): 普及+/提高 · 动态规划/分拆数/预处理
+- [#96 [R16F] 知识点学习3](https://competitive.awesomecangjie.com/dmy/solution/96.md): 提高 · 树/拓扑排序计数/树状数组/逆元/字典序计数
+- [#97 [R17A]谁在装弱](https://competitive.awesomecangjie.com/dmy/solution/97.md): 入门 · 模拟
+- [#98 [R17B]最多连胜](https://competitive.awesomecangjie.com/dmy/solution/98.md): 入门 · 模拟
+- [#99 [R17C]投票分组2](https://competitive.awesomecangjie.com/dmy/solution/99.md): 提高 · 前缀和/数论
+- [#100 [R17D]数字跳跃](https://competitive.awesomecangjie.com/dmy/solution/100.md): 提高 · 动态规划
+- [#101 [R17E]线路架设](https://competitive.awesomecangjie.com/dmy/solution/101.md): 提高 · 贪心/树上倍增
+- [#102 [R17F]wow2](https://competitive.awesomecangjie.com/dmy/solution/102.md): 提高 · 递推/矩阵快速幂
+- [#103 [R18A]挑食](https://competitive.awesomecangjie.com/dmy/solution/103.md): 入门 · 模拟
+- [#104 [R18B]项链](https://competitive.awesomecangjie.com/dmy/solution/104.md): 入门 · 模拟/哈希
+- [#105 [R18C]支架2](https://competitive.awesomecangjie.com/dmy/solution/105.md): 提高 · 贪心/排序
+- [#106 [R18D]联想](https://competitive.awesomecangjie.com/dmy/solution/106.md): 提高 · 离线/排序/链表
+- [#107 [R18E]重新粉刷](https://competitive.awesomecangjie.com/dmy/solution/107.md): 提高 · 动态规划
+- [#108 [R18F]重排座位](https://competitive.awesomecangjie.com/dmy/solution/108.md): 提高 · 组合数学/容斥原理/生成函数
+- [#109 [R19A]特殊卡片](https://competitive.awesomecangjie.com/dmy/solution/109.md): 普及/普及+ · 模拟/排列
+- [#110 [R19B]乘法](https://competitive.awesomecangjie.com/dmy/solution/110.md): 提高 · 模拟/数论/高精度
+- [#111 [R19C]字符串操作](https://competitive.awesomecangjie.com/dmy/solution/111.md): 提高 · 模拟/字符串
+- [#112 [R19D]构造序列](https://competitive.awesomecangjie.com/dmy/solution/112.md): 提高 · 动态规划/贪心
+- [#113 [R19E]区间和](https://competitive.awesomecangjie.com/dmy/solution/113.md): 提高+/省选- · 组合数学/计数
+- [#114 [R19F]操作序列](https://competitive.awesomecangjie.com/dmy/solution/114.md): 提高+/省选- · 线段树/离线/贪心
+- [#115 [R20A]题号查询](https://competitive.awesomecangjie.com/dmy/solution/115.md): 普及- · 模拟
+- [#116 [R20B]最佳搭档](https://competitive.awesomecangjie.com/dmy/solution/116.md): 普及+ · 数学/贪心
+- [#117 [R20C]两两不同](https://competitive.awesomecangjie.com/dmy/solution/117.md): 提高 · 贪心/排序
+- [#118 [R20D]矩阵移位](https://competitive.awesomecangjie.com/dmy/solution/118.md): 提高 · 模拟
+- [#119 [R20E]数对谜题](https://competitive.awesomecangjie.com/dmy/solution/119.md): 提高 · 数论
+- [#120 [R20F]构图判树](https://competitive.awesomecangjie.com/dmy/solution/120.md): 提高+/省选- · 树/排序/平衡树/并查集
+- [#121 [R20G]统计好数](https://competitive.awesomecangjie.com/dmy/solution/121.md): 提高+/省选- · 数位 DP/动态规划
+- [#122 [R21A]选手排名](https://competitive.awesomecangjie.com/dmy/solution/122.md): 普及− · 模拟
+- [#123 [R21B]字符字数](https://competitive.awesomecangjie.com/dmy/solution/123.md): 普及+ · 模拟/字符串
+- [#124 [R21C]拼图游戏](https://competitive.awesomecangjie.com/dmy/solution/124.md): 提高 · 暴力/枚举
+- [#125 [R21D]选手排名2](https://competitive.awesomecangjie.com/dmy/solution/125.md): 提高 · 模拟
+- [#126 [R21E]物品移动](https://competitive.awesomecangjie.com/dmy/solution/126.md): 提高 · 前缀和/二分/模拟
+- [#127 [R21F]二分图计数](https://competitive.awesomecangjie.com/dmy/solution/127.md): 提高+/省选- · 图论/二分图/计数
+- [#128 [R21G]期望排名](https://competitive.awesomecangjie.com/dmy/solution/128.md): 提高+/省选- · 概率/数学期望/离线/树状数组
+- [#129 [R22A]谁获胜了](https://competitive.awesomecangjie.com/dmy/solution/129.md): 入门 · 模拟
+- [#130 [R22B]数字圆环](https://competitive.awesomecangjie.com/dmy/solution/130.md): 普及/普及+ · 数学/位运算
+- [#131 [R22C]奇偶偶奇](https://competitive.awesomecangjie.com/dmy/solution/131.md): 提高 · 贪心
+- [#132 [R22D]数织游戏](https://competitive.awesomecangjie.com/dmy/solution/132.md): 提高 · 模拟
+- [#133 [R22E]相似对数](https://competitive.awesomecangjie.com/dmy/solution/133.md): 提高 · 字符串/最小表示
+- [#134 [R22F]子序列计数](https://competitive.awesomecangjie.com/dmy/solution/134.md): 提高 · 组合数学
+- [#135 [R22G]双路径极值差](https://competitive.awesomecangjie.com/dmy/solution/135.md): NOI · 图论/并查集/Kruskal 重构树/点分治/数论
+- [#136 [R23A]新的进制数](https://competitive.awesomecangjie.com/dmy/solution/136.md): 普及− · 模拟/字符串
+- [#137 [R23B]翻转数位](https://competitive.awesomecangjie.com/dmy/solution/137.md): 普及− · 模拟
+- [#138 [R23C]最大指数](https://competitive.awesomecangjie.com/dmy/solution/138.md): 提高 · 数论/二分
+- [#139 [R23D]三角形数阵](https://competitive.awesomecangjie.com/dmy/solution/139.md): 提高 · 数学/二分
+- [#140 [R23E]第k小子序列](https://competitive.awesomecangjie.com/dmy/solution/140.md): 提高 · 字符串/动态规划/贪心
+- [#141 [R23F]寻路](https://competitive.awesomecangjie.com/dmy/solution/141.md): 提高 · 图论/割点/DFS 树/差分
+- [#142 [R24A]停车费用](https://competitive.awesomecangjie.com/dmy/solution/142.md): 入门 · 模拟
+- [#143 [R24B]买糖果](https://competitive.awesomecangjie.com/dmy/solution/143.md): 普及+ · 数学/枚举
+- [#144 [R24C]开关控制](https://competitive.awesomecangjie.com/dmy/solution/144.md): 提高 · 数学/模拟
+- [#145 [R24D]发光的数码管](https://competitive.awesomecangjie.com/dmy/solution/145.md): 提高 · 数位 DP/数学
+- [#146 [R24E]成环概率](https://competitive.awesomecangjie.com/dmy/solution/146.md): 提高 · 动态规划/概率/组合数学
+- [#147 [R24F]炮台防御](https://competitive.awesomecangjie.com/dmy/solution/147.md): 提高+ · 树/重心分解/直径
+- [#148 [R25A]小Z老师的拼数游戏0](https://competitive.awesomecangjie.com/dmy/solution/148.md): 入门/普及− · 模拟/字符串
+- [#149 [R25B]Ferrers 图](https://competitive.awesomecangjie.com/dmy/solution/149.md): 入门 · 模拟
+- [#150 [R25C]有序对](https://competitive.awesomecangjie.com/dmy/solution/150.md): 提高 · 计数/排序
+- [#151 [R25D]假期活动](https://competitive.awesomecangjie.com/dmy/solution/151.md): 提高 · 动态规划
+- [#152 [R25E]生成树](https://competitive.awesomecangjie.com/dmy/solution/152.md): 提高 · 最小生成树/离线查询
+- [#153 [R25F]树上选链](https://competitive.awesomecangjie.com/dmy/solution/153.md): 提高 · 最小费用流/图论
+- [#154 [R26A]最高积分](https://competitive.awesomecangjie.com/dmy/solution/154.md): 入门 · 模拟/前缀和
+- [#155 [R26B]n+m](https://competitive.awesomecangjie.com/dmy/solution/155.md): 入门 · 模拟
+- [#156 [R26C]石头剪刀布](https://competitive.awesomecangjie.com/dmy/solution/156.md): 提高 · 模拟
+- [#157 [R26D]美食节](https://competitive.awesomecangjie.com/dmy/solution/157.md): 提高 · 前缀和/二分
+- [#158 [R26E]树上三元组](https://competitive.awesomecangjie.com/dmy/solution/158.md): 普及/提高- · 树/计数
+- [#159 [R26F]勇者斗恶龙](https://competitive.awesomecangjie.com/dmy/solution/159.md): 提高 · 动态规划
+- [#160 [R26G]交换区间](https://competitive.awesomecangjie.com/dmy/solution/160.md): 提高 · 莫队/树状数组/逆序对
+- [#161 [R27A]3^3](https://competitive.awesomecangjie.com/dmy/solution/161.md): 入门 · 模拟/字符串
+- [#162 [R27B]绘画](https://competitive.awesomecangjie.com/dmy/solution/162.md): 入门 · 模拟
+- [#163 [R27C]服务窗口](https://competitive.awesomecangjie.com/dmy/solution/163.md): 提高 · 模拟/排序
+- [#164 [R27D]骑行挑战赛](https://competitive.awesomecangjie.com/dmy/solution/164.md): 提高 · 最短路/分层图
+- [#165 [R27E]数字操作](https://competitive.awesomecangjie.com/dmy/solution/165.md): 普及 · BFS/最短路
+- [#166 [R27F]公约数](https://competitive.awesomecangjie.com/dmy/solution/166.md): 提高 · 数论/莫比乌斯反演
+- [#167 [R27G] 山峰](https://competitive.awesomecangjie.com/dmy/solution/167.md): 提高 · 动态规划/计数/前缀和
+- [#168 [R28A]灯塔](https://competitive.awesomecangjie.com/dmy/solution/168.md): 入门 · 模拟/几何
+- [#169 [R28B]晚宴](https://competitive.awesomecangjie.com/dmy/solution/169.md): 入门 · 暴力/枚举
+- [#170 [R28C]最大操作数](https://competitive.awesomecangjie.com/dmy/solution/170.md): 提高 · 数学/模运算
+- [#171 [R28D]树上路径](https://competitive.awesomecangjie.com/dmy/solution/171.md): 提高 · 树/DFS/哈希
+- [#172 [R28E]最多好串](https://competitive.awesomecangjie.com/dmy/solution/172.md): 提高 · 字符串/枚举/差分
+- [#173 [R28F]矩形异或](https://competitive.awesomecangjie.com/dmy/solution/173.md): 提高 · 线性代数/高斯消元/异或
+- [#174 [R29A]相同整数](https://competitive.awesomecangjie.com/dmy/solution/174.md): 入门 · 模拟
+- [#175 [R29B]最少修改](https://competitive.awesomecangjie.com/dmy/solution/175.md): 入门 · 模拟/贪心
+- [#176 [R29C]机器人移动](https://competitive.awesomecangjie.com/dmy/solution/176.md): 提高 · 贪心/数学
+- [#177 [R29D]平滑数](https://competitive.awesomecangjie.com/dmy/solution/177.md): 提高 · 贪心/构造
+- [#178 [R29E] 矩形求和](https://competitive.awesomecangjie.com/dmy/solution/178.md): 普及+/提高 · 位运算/计数
+- [#179 [R29F] 好树](https://competitive.awesomecangjie.com/dmy/solution/179.md): 提高 · 树形 DP/前缀和
+- [#180 [R30A]机器人移动2](https://competitive.awesomecangjie.com/dmy/solution/180.md): 入门 · 模拟
+- [#181 [R30B]爬楼梯](https://competitive.awesomecangjie.com/dmy/solution/181.md): 入门 · 排序/模拟
+- [#182 [R30C]卡牌游戏](https://competitive.awesomecangjie.com/dmy/solution/182.md): 提高 · 数学/模运算
+- [#183 [R30D]路径第K小](https://competitive.awesomecangjie.com/dmy/solution/183.md): 提高 · 二分/动态规划
+- [#184 [R30E] 彩色小球](https://competitive.awesomecangjie.com/dmy/solution/184.md): 普及+/提高 · 拓扑排序/贪心
+- [#185 [R30F]红蓝砖块](https://competitive.awesomecangjie.com/dmy/solution/185.md): 提高 · 组合数学/容斥原理
+- [#186 [R31A]校验码](https://competitive.awesomecangjie.com/dmy/solution/186.md): 入门 · 模拟
+- [#187 [R31B]删除数字](https://competitive.awesomecangjie.com/dmy/solution/187.md): 普及 · 贪心/数学
+- [#188 [R31C]交换小球](https://competitive.awesomecangjie.com/dmy/solution/188.md): 提高 · 模拟
+- [#189 [R31D] 连通块](https://competitive.awesomecangjie.com/dmy/solution/189.md): 普及+/提高 · 并查集
+- [#190 [R31E]翻转](https://competitive.awesomecangjie.com/dmy/solution/190.md): 提高 · 图论/最短路/枚举
+- [#191 [R31F]矩形求和2](https://competitive.awesomecangjie.com/dmy/solution/191.md): 提高+ · 位运算/前缀和/分治
+- [#192 [R32A]染色游戏](https://competitive.awesomecangjie.com/dmy/solution/192.md): 入门 · 模拟
+- [#193 [R32B]优美数组](https://competitive.awesomecangjie.com/dmy/solution/193.md): 普及 · 贪心
+- [#194 [R32C]奇偶更新](https://competitive.awesomecangjie.com/dmy/solution/194.md): 提高 · 模拟/懒标记
+- [#195 [R32D]还原树](https://competitive.awesomecangjie.com/dmy/solution/195.md): 提高 · 树/LCA
+- [#196 [R32E] 回文串](https://competitive.awesomecangjie.com/dmy/solution/196.md): 普及+ · 树/位运算/计数
+- [#197 [R32F]染色游戏2](https://competitive.awesomecangjie.com/dmy/solution/197.md): 提高 · 状压 DP/矩阵快速幂/组合计数
+- [#198 [R33A]数字求和](https://competitive.awesomecangjie.com/dmy/solution/198.md): 入门 · 数学
+- [#199 [R33B]中位数](https://competitive.awesomecangjie.com/dmy/solution/199.md): 普及 · 贪心
+- [#200 [R33C]数组加减](https://competitive.awesomecangjie.com/dmy/solution/200.md): 提高 · 数据结构/前缀和
+- [#201 [R33D]树加减](https://competitive.awesomecangjie.com/dmy/solution/201.md): 提高 · 树/贪心/DFS
+- [#202 [R33E]表达式求和](https://competitive.awesomecangjie.com/dmy/solution/202.md): 提高+ · 组合数学/计数/前缀和
+- [#203 [R33F]最大边权](https://competitive.awesomecangjie.com/dmy/solution/203.md): 提高 · 树/LCA/倍增/稀疏表
+- [#204 [R34A]FizzBuzz 游戏](https://competitive.awesomecangjie.com/dmy/solution/204.md): 入门 · 模拟
+- [#205 [R34B]括号回文串](https://competitive.awesomecangjie.com/dmy/solution/205.md): 普及 · 贪心
+- [#206 [R34C]无限序列](https://competitive.awesomecangjie.com/dmy/solution/206.md): 提高 · 数学/进制
+- [#207 [R34D]完美字符串](https://competitive.awesomecangjie.com/dmy/solution/207.md): 提高 · 前缀和/哈希
+- [#208 [R34E] 整数数组](https://competitive.awesomecangjie.com/dmy/solution/208.md): 普及+/提高 · 组合数学/动态规划
+- [#209 [R34F] 子串数量](https://competitive.awesomecangjie.com/dmy/solution/209.md): 提高+ · 字符串/线段树/树状数组
+- [#210 [R35A]','变'.'](https://competitive.awesomecangjie.com/dmy/solution/210.md): 入门 · 字符串
+- [#211 [R35B]近回文数](https://competitive.awesomecangjie.com/dmy/solution/211.md): 普及 · 模拟/暴力
+- [#212 [R35C]平均数](https://competitive.awesomecangjie.com/dmy/solution/212.md): 提高 · 数学/同余
+- [#213 [R35D]合并数组](https://competitive.awesomecangjie.com/dmy/solution/213.md): 提高 · 动态规划
+- [#214 [R35E]锦标赛](https://competitive.awesomecangjie.com/dmy/solution/214.md): 普及+/提高 · 概率/动态规划/数学
+- [#215 [R35F]最小逆序对](https://competitive.awesomecangjie.com/dmy/solution/215.md): 提高 · 逆序对/树状数组/线段树/贪心
+- [#216 [R36A]出题组1](https://competitive.awesomecangjie.com/dmy/solution/216.md): 入门 · 数学
+- [#217 [R36B]最大数字乘积](https://competitive.awesomecangjie.com/dmy/solution/217.md): 普及 · 枚举
+- [#218 [R36C]画廊](https://competitive.awesomecangjie.com/dmy/solution/218.md): 提高 · 贪心
+- [#219 [R36D]字符串序列](https://competitive.awesomecangjie.com/dmy/solution/219.md): 提高 · 分治/递归
+- [#220 [R36E]出题组2](https://competitive.awesomecangjie.com/dmy/solution/220.md): 提高 · 组合数学/指数生成函数/递推
+- [#221 [R36F]运输线路](https://competitive.awesomecangjie.com/dmy/solution/221.md): 提高+ · 树/树形 DP/路径打包/树状数组
+- [#222 [R37A]电话簿](https://competitive.awesomecangjie.com/dmy/solution/222.md): 入门 · 字符串/模拟
+- [#223 [R37B]生日蛋糕](https://competitive.awesomecangjie.com/dmy/solution/223.md): 普及 · 暴力/枚举
+- [#224 [R37C]云朵](https://competitive.awesomecangjie.com/dmy/solution/224.md): 提高 · 前缀和/枚举
+- [#225 [R37D]斜三进制](https://competitive.awesomecangjie.com/dmy/solution/225.md): 提高 · 数学/进制
+- [#226 [R37E] 走亲访友](https://competitive.awesomecangjie.com/dmy/solution/226.md): 提高 · 最短路/动态规划/位运算
+- [#227 [R37F] 增长药剂](https://competitive.awesomecangjie.com/dmy/solution/227.md): 提高 · 组合数学/计数
+- [#228 [R37G]烹饪大赛](https://competitive.awesomecangjie.com/dmy/solution/228.md): 提高 · 数论/欧拉函数/莫比乌斯反演
+- [#229 [R38A]不为倍数](https://competitive.awesomecangjie.com/dmy/solution/229.md): 普及 · 模拟/数论
+- [#230 [R38B]连续区间数](https://competitive.awesomecangjie.com/dmy/solution/230.md): 普及 · 模拟
+- [#231 [R38C]幂](https://competitive.awesomecangjie.com/dmy/solution/231.md): 提高 · 数论/二分
+- [#232 [R38D]MINIMEX](https://competitive.awesomecangjie.com/dmy/solution/232.md): 提高 · 稀疏表/线段树/离线
+- [#233 [R38E] 乘积背包](https://competitive.awesomecangjie.com/dmy/solution/233.md): 提高 · 动态规划/背包
+- [#235 [R38F] 魔塔](https://competitive.awesomecangjie.com/dmy/solution/235.md): 普及+/提高 · 组合数学/计数
+- [#236 [R38G] 花草园](https://competitive.awesomecangjie.com/dmy/solution/236.md): 提高+ · 枚举/容斥原理/计数
+- [#237 [R39A]三十九](https://competitive.awesomecangjie.com/dmy/solution/237.md): 入门 · 模拟/数位
+- [#238 [R39B]倍数](https://competitive.awesomecangjie.com/dmy/solution/238.md): 普及 · 枚举
+- [#239 [R39C]网格求和](https://competitive.awesomecangjie.com/dmy/solution/239.md): 提高 · 前缀和
+- [#240 [R39D]购买股票](https://competitive.awesomecangjie.com/dmy/solution/240.md): 提高 · 单调栈
+- [#241 [R39E]子序列计数](https://competitive.awesomecangjie.com/dmy/solution/241.md): 普及+ · 动态规划/前缀和
+- [#242 [R39F]相似数组](https://competitive.awesomecangjie.com/dmy/solution/242.md): 提高 · 线段树/二分/滑动窗口
+- [#243 [R39G]数字](https://competitive.awesomecangjie.com/dmy/solution/243.md): 省选 · 贪心/数据结构/平衡树
+- [#244 [R40A] Yet another legend problem](https://competitive.awesomecangjie.com/dmy/solution/244.md): 入门 · 数学
+- [#245 [R40B] Yet another sequence problem](https://competitive.awesomecangjie.com/dmy/solution/245.md): 普及- · 前缀和/枚举
+- [#246 [R40C] Yet another gravity problem](https://competitive.awesomecangjie.com/dmy/solution/246.md): 普及- · 模拟
+- [#247 [R40D] Yet another ICPC problem](https://competitive.awesomecangjie.com/dmy/solution/247.md): 普及/提高- · 排序/前缀和
+- [#248 [R40E] Yet another counting problem](https://competitive.awesomecangjie.com/dmy/solution/248.md): 提高 · 动态规划/组合计数
+- [#249 [R40F] Yet another tree problem](https://competitive.awesomecangjie.com/dmy/solution/249.md): 提高 · 树形 DP/换根 DP/数论
+- [#250 [R41A] 出题组 3](https://competitive.awesomecangjie.com/dmy/solution/250.md): 入门 · 模拟/数学
+- [#251 [R41B]购物](https://competitive.awesomecangjie.com/dmy/solution/251.md): 入门 · 排序/贪心
+- [#252 [R41C]文本编辑器](https://competitive.awesomecangjie.com/dmy/solution/252.md): 入门 · 模拟
+- [#253 [R41D]和一位](https://competitive.awesomecangjie.com/dmy/solution/253.md): 提高 · 排序/双指针/二分
+- [#254 [R41E]颜色题](https://competitive.awesomecangjie.com/dmy/solution/254.md): 提高 · 并查集/离线/计数
+- [#255 [R41F]幸运](https://competitive.awesomecangjie.com/dmy/solution/255.md): 提高 · 组合数学/斯特林数/生成函数
+- [#256 [R42A] 比较](https://competitive.awesomecangjie.com/dmy/solution/256.md): 入门 · 模拟
+- [#257 [R42B]前导0](https://competitive.awesomecangjie.com/dmy/solution/257.md): 入门 · 字符串/模拟
+- [#258 [R42C]神奇宝箱](https://competitive.awesomecangjie.com/dmy/solution/258.md): 提高 · 数学/等比数列/前缀和/取模
+- [#259 [R42D]超市](https://competitive.awesomecangjie.com/dmy/solution/259.md): 提高 · 二分/贪心
+- [#260 [R42E]职位调整](https://competitive.awesomecangjie.com/dmy/solution/260.md): 普及+/提高 · 动态规划/树
+- [#261 [R42F]数组操作](https://competitive.awesomecangjie.com/dmy/solution/261.md): 提高 · 线段树/懒标记
+- [#262 [R42G] 逆序对](https://competitive.awesomecangjie.com/dmy/solution/262.md): 提高+ · 生成函数/组合数学/欧拉五边形数定理
+- [#263 [R43A]猜数](https://competitive.awesomecangjie.com/dmy/solution/263.md): 入门 · 枚举/数论
+- [#264 [R43B]序列(Easy ver.)](https://competitive.awesomecangjie.com/dmy/solution/264.md): 普及 · 线段树/区间查询
+- [#265 [R43C]序列(Medium Ver.)](https://competitive.awesomecangjie.com/dmy/solution/265.md): 提高 · 枚举/子数组
+- [#266 [R43D]序列(Hard ver.)](https://competitive.awesomecangjie.com/dmy/solution/266.md): 提高 · 排序/双指针/计数
+- [#267 [R43E]听取蛙声一片1](https://competitive.awesomecangjie.com/dmy/solution/267.md): 提高 · BFS/最短路/状态
+- [#268 [R43F]听取蛙声一片2](https://competitive.awesomecangjie.com/dmy/solution/268.md): 提高+ · 动态规划/组合数学/计数
+- [#269 [R44A]2026](https://competitive.awesomecangjie.com/dmy/solution/269.md): 入门 · 数学
+- [#270 [R44B]任务处理](https://competitive.awesomecangjie.com/dmy/solution/270.md): 普及 · 模拟/贪心
+- [#271 [R44C]贺卡](https://competitive.awesomecangjie.com/dmy/solution/271.md): 提高 · 前缀和
+- [#272 [R44D]好玩的游戏](https://competitive.awesomecangjie.com/dmy/solution/272.md): 提高 · 构造/并查集
+- [#273 [R44E]路径数为K](https://competitive.awesomecangjie.com/dmy/solution/273.md): 提高 · 构造/图论/数学
+- [#274 [R44F] 事事顺](https://competitive.awesomecangjie.com/dmy/solution/274.md): 提高+/省选- · 数论/质因数分解/莫队/离线
+- [#275 [R45A]沙威玛传奇](https://competitive.awesomecangjie.com/dmy/solution/275.md): 入门 · 数学
+- [#276 [R45B]Ciallo～(∠・ω< )⌒☆和沙威玛](https://competitive.awesomecangjie.com/dmy/solution/276.md): 普及 · 模拟
+- [#277 [R45C]会议和沙威玛](https://competitive.awesomecangjie.com/dmy/solution/277.md): 提高 · 离散化
+- [#278 [R45D]货架和沙威玛](https://competitive.awesomecangjie.com/dmy/solution/278.md): 提高 · 模拟/分类讨论
+- [#279 [R45E]复生的沙威玛](https://competitive.awesomecangjie.com/dmy/solution/279.md): 提高 · 博弈论/稀疏表/区间最值
+- [#280 [R45F]消失的沙威玛](https://competitive.awesomecangjie.com/dmy/solution/280.md): 省选 · 树/重链剖分/单调栈/倍增/贪心
+- [#281 [R46A]难题](https://competitive.awesomecangjie.com/dmy/solution/281.md): 入门 · 数学
+- [#282 [R46B]质数和](https://competitive.awesomecangjie.com/dmy/solution/282.md): 普及 · 数论/筛法
+- [#283 [R46C]文字编辑器](https://competitive.awesomecangjie.com/dmy/solution/283.md): 提高 · 贪心/模拟
+- [#284 [R46D]四元组](https://competitive.awesomecangjie.com/dmy/solution/284.md): 提高 · 枚举/计数
+- [#285 [R46E]机器](https://competitive.awesomecangjie.com/dmy/solution/285.md): 提高 · 差分/树状数组/逆向递推
+- [#287 [R46F]环操作](https://competitive.awesomecangjie.com/dmy/solution/287.md): 提高 · 贪心/中位数/差分
+- [#288 [R46G]贪吃鬼](https://competitive.awesomecangjie.com/dmy/solution/288.md): 提高+ · 动态规划/计数/组合数学
+- [#289 [R47A]三数二母串](https://competitive.awesomecangjie.com/dmy/solution/289.md): 入门 · 字符串/模拟
+- [#290 [R47B]进制迷踪](https://competitive.awesomecangjie.com/dmy/solution/290.md): 普及 · 模拟/大整数
+- [#291 [R47C]数字与字母](https://competitive.awesomecangjie.com/dmy/solution/291.md): 提高 · 最短路
+- [#292 [R47D]树与直径](https://competitive.awesomecangjie.com/dmy/solution/292.md): 提高 · 构造/贪心
+- [#293 [R47E]集合](https://competitive.awesomecangjie.com/dmy/solution/293.md): 提高 · 二分/贪心
+- [#294 [R47F]消除电荷](https://competitive.awesomecangjie.com/dmy/solution/294.md): 省选 · 树/树状数组/离散化
+- [#295 [R47G]收藏](https://competitive.awesomecangjie.com/dmy/solution/295.md): 省选 · 平衡树/懒标记
+- [#296 [R48A]四舍五入](https://competitive.awesomecangjie.com/dmy/solution/296.md): 入门 · 数学
+- [#297 [R48B]相等数对](https://competitive.awesomecangjie.com/dmy/solution/297.md): 普及 · 枚举
+- [#298 [R48C]工厂生产](https://competitive.awesomecangjie.com/dmy/solution/298.md): 普及 · 矩阵乘法/模拟
+- [#299 [R48D]小球移动](https://competitive.awesomecangjie.com/dmy/solution/299.md): 提高 · 构造/模拟
+- [#300 [R48E]采集果子](https://competitive.awesomecangjie.com/dmy/solution/300.md): 提高 · 树/树形 DP/二分答案
+- [#301 [R48F]分配权值](https://competitive.awesomecangjie.com/dmy/solution/301.md): 提高 · 矩阵快速幂/图论
+- [#302 [R48G]子集求和](https://competitive.awesomecangjie.com/dmy/solution/302.md): 提高 · 组合数学/数据结构/离线/树状数组
+- [#303 [R49A]时间循环](https://competitive.awesomecangjie.com/dmy/solution/303.md): 入门 · 数学/模拟
+- [#304 [R49B]减法](https://competitive.awesomecangjie.com/dmy/solution/304.md): 普及 · 大整数/字符串
+- [#305 [R49C]调整亮度](https://competitive.awesomecangjie.com/dmy/solution/305.md): 提高 · 差分
+- [#306 [R49D]苹果和香蕉](https://competitive.awesomecangjie.com/dmy/solution/306.md): 提高 · BFS/连通块
+- [#307 [R49E]三元逆序对](https://competitive.awesomecangjie.com/dmy/solution/307.md): 提高 · 组合数学/逆序对
+- [#308 [R49F]集合](https://competitive.awesomecangjie.com/dmy/solution/308.md): 省选 · 数据结构/树状数组/位运算/离线
+- [#309 [R50A]缺失的数](https://competitive.awesomecangjie.com/dmy/solution/309.md): 入门 · 模拟
+- [#310 [R50B]字符串拼接](https://competitive.awesomecangjie.com/dmy/solution/310.md): 普及 · 字符串/哈希
+- [#311 [R50C]截断加法](https://competitive.awesomecangjie.com/dmy/solution/311.md): 提高 · 贪心/排序
+- [#312 [R50D]三元组2](https://competitive.awesomecangjie.com/dmy/solution/312.md): 提高 · 排序/双指针/二分
+- [#313 [R50E]数据同步](https://competitive.awesomecangjie.com/dmy/solution/313.md): 提高 · 图论/函数图/拓扑排序
+- [#314 [R50F]平衡数组](https://competitive.awesomecangjie.com/dmy/solution/314.md): 提高+ · 组合数学/生成函数/分拆/欧拉五边形数定理
+- [#315 [R51A] Forcecodes](https://competitive.awesomecangjie.com/dmy/solution/315.md): 入门 · 模拟/数学
+- [#316 [R51B] Minceraft](https://competitive.awesomecangjie.com/dmy/solution/316.md): 入门 · 模拟
+- [#317 [R51C] 电脑蓝屏](https://competitive.awesomecangjie.com/dmy/solution/317.md): 普及- · 差分/排序
+- [#318 [R51D] 听取蛙声一片3](https://competitive.awesomecangjie.com/dmy/solution/318.md): 普及+/提高 · 数论/容斥原理/快速幂
+- [#319 [R51E] 棋盘](https://competitive.awesomecangjie.com/dmy/solution/319.md): 普及+/提高 · 组合计数/数学/快速幂
+- [#320 [R51F] 听取蛙声一片4](https://competitive.awesomecangjie.com/dmy/solution/320.md): 提高+/省选- · 组合数学/反射原理/数论
+- [#321 [R51G]组合数论](https://competitive.awesomecangjie.com/dmy/solution/321.md): NOI · 数论/组合数学/生成函数/NTT
+- [#322 [R52A] R](https://competitive.awesomecangjie.com/dmy/solution/322.md): 入门 · 数学/构造
+- [#323 [R52B] RE](https://competitive.awesomecangjie.com/dmy/solution/323.md): 入门 · 模拟/字符串
+- [#324 [R52C] REC](https://competitive.awesomecangjie.com/dmy/solution/324.md): 入门 · 模拟/前缀和
+- [#325 [R52D] RECA](https://competitive.awesomecangjie.com/dmy/solution/325.md): 入门 · 滑动窗口/字符串
+- [#326 [R52E] RECAL](https://competitive.awesomecangjie.com/dmy/solution/326.md): 普及- · 交互/二进制/构造
+- [#327 [R52F] RECALL](https://competitive.awesomecangjie.com/dmy/solution/327.md): 提高 · 树形 DP/组合计数
+- [#328 [R53A] 外卖](https://competitive.awesomecangjie.com/dmy/solution/328.md): 入门 · 模拟
+- [#329 [R53B] 接水](https://competitive.awesomecangjie.com/dmy/solution/329.md): 入门 · 模拟
+- [#330 [R53C] 接力赛](https://competitive.awesomecangjie.com/dmy/solution/330.md): 入门 · 模拟/链表
+- [#331 [R53D] 数组积](https://competitive.awesomecangjie.com/dmy/solution/331.md): 普及- · 贪心/前缀和/排序
+- [#332 [R53E] 异或求和](https://competitive.awesomecangjie.com/dmy/solution/332.md): 普及- · 数学/位运算
+- [#333 [R53F] LCM](https://competitive.awesomecangjie.com/dmy/solution/333.md): 提高 · 数论/离线查询/线段树
+- [#334 [R54A]制作人员](https://competitive.awesomecangjie.com/dmy/solution/334.md): 入门 · 字符串
+- [#335 [R54B]身份证号](https://competitive.awesomecangjie.com/dmy/solution/335.md): 入门 · 字符串/模拟
+- [#336 [R54C]切割圆](https://competitive.awesomecangjie.com/dmy/solution/336.md): 提高 · 滑动窗口/位运算
+- [#337 [R54D]取模加和交换](https://competitive.awesomecangjie.com/dmy/solution/337.md): 提高 · 排序/双指针/差分
+- [#338 [R54E]二元组和四元组](https://competitive.awesomecangjie.com/dmy/solution/338.md): 提高 · 数学/二分
+- [#339 [R54F]可爱的多级括号序列](https://competitive.awesomecangjie.com/dmy/solution/339.md): 提高+ · 组合数学/生成函数/树
+- [#340 [R54G]粉刷墙](https://competitive.awesomecangjie.com/dmy/solution/340.md): 提高+ · 图论/二分图/网络流/最小割
+- [#341 [R55A]一元一次方程](https://competitive.awesomecangjie.com/dmy/solution/341.md): 入门 · 数学
+- [#342 [R55B]买礼物](https://competitive.awesomecangjie.com/dmy/solution/342.md): 普及 · 贪心/排序
+- [#343 [R55C]简单数论题](https://competitive.awesomecangjie.com/dmy/solution/343.md): 提高 · 数论/质因数分解/筛法
+- [#344 [R55D]卡牌游戏](https://competitive.awesomecangjie.com/dmy/solution/344.md): 提高 · 模拟/链表
+- [#345 [R55E]精明与糊涂](https://competitive.awesomecangjie.com/dmy/solution/345.md): 提高 · 交互/组合数学
+- [#346 [R55F]异或的下传](https://competitive.awesomecangjie.com/dmy/solution/346.md): 省选 · 树/树形 DP/位运算/组合数学
+- [#347 [R55G]数数场](https://competitive.awesomecangjie.com/dmy/solution/347.md): 省选 · 动态规划/矩阵/线段树
+- [#348 [R56A] 可乐](https://competitive.awesomecangjie.com/dmy/solution/348.md): 入门 · 数学
+- [#349 [R56B] 复读机](https://competitive.awesomecangjie.com/dmy/solution/349.md): 入门 · 模拟
+- [#350 [R56C] 斜向矩阵](https://competitive.awesomecangjie.com/dmy/solution/350.md): 入门 · 模拟
+- [#351 [R56D] 轨道网络](https://competitive.awesomecangjie.com/dmy/solution/351.md): 普及+/提高 · 图论/BFS/最短路
+- [#352 [R56E] 移位和](https://competitive.awesomecangjie.com/dmy/solution/352.md): 普及+/提高 · 数学/前缀和
+- [#353 [R56F] 不是计数题](https://competitive.awesomecangjie.com/dmy/solution/353.md): 提高+/省选- · 数学
+- [#354 [R57A] FakeAge](https://competitive.awesomecangjie.com/dmy/solution/354.md): 入门 · 构造
+- [#355 [R57B] BearName](https://competitive.awesomecangjie.com/dmy/solution/355.md): 入门 · 模拟
+- [#356 [R57C] RhythmName](https://competitive.awesomecangjie.com/dmy/solution/356.md): 普及/提高- · 数学/前缀和
+- [#357 [R57D] WhoseName](https://competitive.awesomecangjie.com/dmy/solution/357.md): 普及/提高- · 动态规划
+- [#358 [R57E] MyName](https://competitive.awesomecangjie.com/dmy/solution/358.md): 普及+/提高 · 数论/枚举
+- [#359 [R57F] YourName](https://competitive.awesomecangjie.com/dmy/solution/359.md): 提高 · 线段树/贪心
+- [#360 [R58A] 读小说](https://competitive.awesomecangjie.com/dmy/solution/360.md): 入门 · 数学
+- [#361 [R58B] 拍照](https://competitive.awesomecangjie.com/dmy/solution/361.md): 入门 · 模拟
+- [#362 [R58C] 猴子排序](https://competitive.awesomecangjie.com/dmy/solution/362.md): 入门 · 模拟/逆序对
+- [#363 [R58D] 双胞胎周长](https://competitive.awesomecangjie.com/dmy/solution/363.md): 普及+/提高 · 数学/计数
+- [#364 [R58E] 排序](https://competitive.awesomecangjie.com/dmy/solution/364.md): 提高 · 构造/排序
+- [#365 [R58F] 回路](https://competitive.awesomecangjie.com/dmy/solution/365.md): 提高+/省选- · 构造/图论
+- [#366 [R59A] 好串](https://competitive.awesomecangjie.com/dmy/solution/366.md): 入门 · 字符串
+- [#367 [R59B] 原始的排序](https://competitive.awesomecangjie.com/dmy/solution/367.md): 入门 · 模拟
+- [#368 [R59C] 淘汰赛](https://competitive.awesomecangjie.com/dmy/solution/368.md): 普及- · 模拟/排序/贪心
+- [#369 [R59D] 数组查询](https://competitive.awesomecangjie.com/dmy/solution/369.md): 普及+/提高 · 前缀和/位运算
+- [#370 [R59E] 01序列](https://competitive.awesomecangjie.com/dmy/solution/370.md): 中等 · 前缀和/组合计数
+- [#371 [R59F] 数汉堡](https://competitive.awesomecangjie.com/dmy/solution/371.md): 普及+/提高 · 数位 DP
+- [#372 [R59G] 拓扑排序](https://competitive.awesomecangjie.com/dmy/solution/372.md): 普及+/提高 · 树形 DP/数学
+- [#373 [R60A] 喝牛奶](https://competitive.awesomecangjie.com/dmy/solution/373.md): 入门 · 数学
+- [#374 [R60B] 均摊](https://competitive.awesomecangjie.com/dmy/solution/374.md): 入门 · 前缀和
+- [#375 [R60C] 加](https://competitive.awesomecangjie.com/dmy/solution/375.md): 普及 · 枚举/前缀和
+- [#376 [R60D] 药品](https://competitive.awesomecangjie.com/dmy/solution/376.md): 普及 · 二分答案/贪心
+- [#377 [R60E] 折叠](https://competitive.awesomecangjie.com/dmy/solution/377.md): 普及/提高- · 区间 DP
+- [#378 [R60F] 最短路](https://competitive.awesomecangjie.com/dmy/solution/378.md): 普及+/提高 · 最短路/分层图
+- [#379 [R61A] 四季](https://competitive.awesomecangjie.com/dmy/solution/379.md): 入门 · 模拟
+- [#380 [R61B] 墙](https://competitive.awesomecangjie.com/dmy/solution/380.md): 入门 · 模拟
+- [#381 [R61C] 灯](https://competitive.awesomecangjie.com/dmy/solution/381.md): 普及 · 枚举/前缀和
+- [#382 [R61D] 01串分割](https://competitive.awesomecangjie.com/dmy/solution/382.md): 普及/提高- · 动态规划
+- [#383 [R61E] 树](https://competitive.awesomecangjie.com/dmy/solution/383.md): 普及+/提高 · 质因子/LCA
+- [#384 [R61F] 图](https://competitive.awesomecangjie.com/dmy/solution/384.md): 普及+/提高 · 补图/二分图/分组背包
+- [#385 [R62A] 比较大小](https://competitive.awesomecangjie.com/dmy/solution/385.md): 入门 · 数学
+- [#386 [R62B] 字符串判断](https://competitive.awesomecangjie.com/dmy/solution/386.md): 入门 · 字符串
+- [#387 [R62C] 机器人巡逻](https://competitive.awesomecangjie.com/dmy/solution/387.md): 普及 · 模拟/差分
+- [#388 [R62D] 好子串](https://competitive.awesomecangjie.com/dmy/solution/388.md): 普及/提高- · 双指针
+- [#389 [R62E] 树](https://competitive.awesomecangjie.com/dmy/solution/389.md): 普及+/提高 · 树形 DP
+- [#390 [R62F] 因数](https://competitive.awesomecangjie.com/dmy/solution/390.md): 普及+/提高 · 矩阵快速幂/质因数分解
+- [#391 [R63A] 宝物](https://competitive.awesomecangjie.com/dmy/solution/391.md): 入门 · 数学
+- [#392 [R63B] 升级包](https://competitive.awesomecangjie.com/dmy/solution/392.md): 入门 · 贪心/排序
+- [#393 [R63C] 这是一个01串题1](https://competitive.awesomecangjie.com/dmy/solution/393.md): 普及 · 贪心/差分数组
+- [#394 [R63D] 区间缩小](https://competitive.awesomecangjie.com/dmy/solution/394.md): 普及/提高- · 动态规划/背包
+- [#395 [R63E] 这是一个01串题2](https://competitive.awesomecangjie.com/dmy/solution/395.md): 普及+/提高 · 贪心/前缀和
+- [#396 [R63F] 这是一个01串题3](https://competitive.awesomecangjie.com/dmy/solution/396.md): 普及+/提高 · 贪心/离线查询/树状数组
+- [#397 [R64A] 10](https://competitive.awesomecangjie.com/dmy/solution/397.md): 入门 · 数学
+- [#398 [R64B] 方形靶](https://competitive.awesomecangjie.com/dmy/solution/398.md): 入门 · 模拟
+- [#399 [R64C] 盆栽](https://competitive.awesomecangjie.com/dmy/solution/399.md): 普及 · 模拟
+- [#400 [R64D] 路灯](https://competitive.awesomecangjie.com/dmy/solution/400.md): 普及+/提高 · 树状数组/离散化
+- [#401 [R64E] 4的倍数](https://competitive.awesomecangjie.com/dmy/solution/401.md): 普及+/提高 · 组合计数/逆元
+- [#402 [R64F] 购买](https://competitive.awesomecangjie.com/dmy/solution/402.md): 普及+/提高 · 线段树
+- [#403 [R65A] 考场编号](https://competitive.awesomecangjie.com/dmy/solution/403.md): 入门 · 数学
+- [#404 [R65B] 卡片](https://competitive.awesomecangjie.com/dmy/solution/404.md): 普及- · 枚举
+- [#405 [R65C] 登山](https://competitive.awesomecangjie.com/dmy/solution/405.md): 普及- · 前缀和
+- [#406 [R65D] 构造树](https://competitive.awesomecangjie.com/dmy/solution/406.md): 普及/提高- · 贪心/排序
+- [#407 [R65E] 运动的点](https://competitive.awesomecangjie.com/dmy/solution/407.md): 普及+/提高 · 排序/二分
+- [#408 [R65F] lcp计数](https://competitive.awesomecangjie.com/dmy/solution/408.md): 提高 · 动态规划/前缀和
+- [#409 [R66A] Accepted](https://competitive.awesomecangjie.com/dmy/solution/409.md): 入门 · 模拟
+- [#410 [R66B] 游戏装备](https://competitive.awesomecangjie.com/dmy/solution/410.md): 入门 · 模拟
+- [#411 [R66C] 打怪](https://competitive.awesomecangjie.com/dmy/solution/411.md): 入门 · 排序/模拟
+- [#412 [R66D] 刷题计划](https://competitive.awesomecangjie.com/dmy/solution/412.md): 普及/提高- · 动态规划
+- [#413 [R66E] 安检](https://competitive.awesomecangjie.com/dmy/solution/413.md): 普及/提高- · 动态规划/组合数学
+- [#414 [R66F] 集训](https://competitive.awesomecangjie.com/dmy/solution/414.md): 普及+/提高 · 线段树/组合数学
+- [#415 [R67A] 贴纸](https://competitive.awesomecangjie.com/dmy/solution/415.md): 入门 · 模拟
+- [#416 [R67B] 朝向](https://competitive.awesomecangjie.com/dmy/solution/416.md): 入门 · 模拟
+- [#417 [R67C] 排列](https://competitive.awesomecangjie.com/dmy/solution/417.md): 普及 · 模拟
+- [#418 [R67D] 有趣值](https://competitive.awesomecangjie.com/dmy/solution/418.md): 普及+/提高 · 排序/数学
+- [#419 [R67E] 活动1](https://competitive.awesomecangjie.com/dmy/solution/419.md): 提高 · 状压 DP/子集枚举
+- [#420 [R67F] 活动2](https://competitive.awesomecangjie.com/dmy/solution/420.md): 提高 · 线段树/BFS
+- [#421 [R68A] 发车](https://competitive.awesomecangjie.com/dmy/solution/421.md): 入门 · 数学
+- [#422 [R68B] 插入图片](https://competitive.awesomecangjie.com/dmy/solution/422.md): 入门 · 字符串
+- [#423 [R68C] 这是一道01串题3](https://competitive.awesomecangjie.com/dmy/solution/423.md): 入门 · 贪心
+- [#424 [R68D] 树的高度](https://competitive.awesomecangjie.com/dmy/solution/424.md): 普及/提高- · 树/树形 DP
+- [#425 [R68E] 尖塔](https://competitive.awesomecangjie.com/dmy/solution/425.md): 普及+/提高 · 贪心/数据结构
+- [#426 [R68F] 求和](https://competitive.awesomecangjie.com/dmy/solution/426.md): 提高+/省选- · 组合数学/容斥原理
+- [#427 [R69A] 包装](https://competitive.awesomecangjie.com/dmy/solution/427.md): 入门 · 数学
+- [#428 [R69B] osu!](https://competitive.awesomecangjie.com/dmy/solution/428.md): 入门 · 模拟
+- [#429 [R69C] 这是一个01串题4](https://competitive.awesomecangjie.com/dmy/solution/429.md): 入门 · 滑动窗口
+- [#430 [R69D] 卡牌游戏](https://competitive.awesomecangjie.com/dmy/solution/430.md): 普及/提高- · 动态规划/背包
+- [#431 [R69E] 协调串](https://competitive.awesomecangjie.com/dmy/solution/431.md): 普及/提高- · 枚举/贪心
+- [#432 [R69F] 数组相同](https://competitive.awesomecangjie.com/dmy/solution/432.md): 普及+/提高 · 构造/折半枚举
+- [#433 [R70A] 天平](https://competitive.awesomecangjie.com/dmy/solution/433.md): 入门 · 模拟
+- [#434 [R70B] 寻觅](https://competitive.awesomecangjie.com/dmy/solution/434.md): 入门 · 哈希表
+- [#435 [R70C] 弱化](https://competitive.awesomecangjie.com/dmy/solution/435.md): 入门 · 构造
+- [#436 [R70D] 溯源](https://competitive.awesomecangjie.com/dmy/solution/436.md): 普及/提高- · 数学/位运算
+- [#437 [R70E] 裁决](https://competitive.awesomecangjie.com/dmy/solution/437.md): 普及/提高- · 数学/字符串
+- [#438 [R70F] 锚点](https://competitive.awesomecangjie.com/dmy/solution/438.md): 普及/提高- · 单调栈/离线/线段树
+- [#439 [R71A] 跬步千里](https://competitive.awesomecangjie.com/dmy/solution/439.md): 入门 · 模拟
+- [#440 [R71B] 层层叠叠](https://competitive.awesomecangjie.com/dmy/solution/440.md): 入门 · 模拟
+- [#441 [R71C] 区间校温](https://competitive.awesomecangjie.com/dmy/solution/441.md): 入门 · 枚举/前缀最值
+- [#442 [R71D] 择邻定向](https://competitive.awesomecangjie.com/dmy/solution/442.md): 普及- · 图论/连通分量/构造
+- [#443 [R71E] 果肆连赠](https://competitive.awesomecangjie.com/dmy/solution/443.md): 普及/提高- · 动态规划
+- [#444 [R71F] 高塔传讯](https://competitive.awesomecangjie.com/dmy/solution/444.md): 普及+/提高 · 树/笛卡尔树/贪心
+- [#445 [R72A] 暴力出奇迹](https://competitive.awesomecangjie.com/dmy/solution/445.md): 普及- · 枚举/模拟
+- [#446 [R72B] 爱吃白饭的大肥鱼](https://competitive.awesomecangjie.com/dmy/solution/446.md): 入门 · 枚举/数组
+- [#447 [R72C] 协调](https://competitive.awesomecangjie.com/dmy/solution/447.md): 普及 · 数学/模拟
+- [#448 [R72D] 过滤](https://competitive.awesomecangjie.com/dmy/solution/448.md): 普及/提高- · 差分/回文
+- [#449 [R72E] 集群](https://competitive.awesomecangjie.com/dmy/solution/449.md): 提高 · 并查集/排序
+- [#450 [R72F] 划分](https://competitive.awesomecangjie.com/dmy/solution/450.md): 提高 · 动态规划/组合计数
+- [#451 [R73A] 小方块](https://competitive.awesomecangjie.com/dmy/solution/451.md): 入门 · 数学
+- [#452 [R73B] 爱吃白饭的大肥鱼2](https://competitive.awesomecangjie.com/dmy/solution/452.md): 入门 · 模拟
+- [#453 [R73C] 贴纸机](https://competitive.awesomecangjie.com/dmy/solution/453.md): 简单 · 贪心
+- [#454 [R73D] 计数器](https://competitive.awesomecangjie.com/dmy/solution/454.md): 提高 · 构造/数学
+- [#455 [R73E] 跳跳棋](https://competitive.awesomecangjie.com/dmy/solution/455.md): 中等 · 数论/构造
+- [#456 [R73F] 无根树](https://competitive.awesomecangjie.com/dmy/solution/456.md): 提高 · 树/LCA（倍增）/差分
+- [#457 [R74A] 这一场的标题很长](https://competitive.awesomecangjie.com/dmy/solution/457.md): 入门 · 字符串/模拟
+- [#458 [R74B] 字符队列整理](https://competitive.awesomecangjie.com/dmy/solution/458.md): 入门 · 枚举/模拟/字符串
+- [#459 [R74C] 中继站迁移方案](https://competitive.awesomecangjie.com/dmy/solution/459.md): 入门 · 枚举/模拟/排序
+- [#460 [R74D] 爱吃白饭的大肥鱼3](https://competitive.awesomecangjie.com/dmy/solution/460.md): 普及- · 搜索/回溯/模拟
+- [#461 [R74E] 三角形具有稳定性](https://competitive.awesomecangjie.com/dmy/solution/461.md): 普及+/提高 · 排序/双指针/鸽巢原理
+- [#462 [R74F] 编号筛选装置](https://competitive.awesomecangjie.com/dmy/solution/462.md): 提高+ · 排列/单调性/线段树
+- [#463 [R75A] 灯](https://competitive.awesomecangjie.com/dmy/solution/463.md): 入门 · 模拟/计数
+- [#464 [R75B] 串移位](https://competitive.awesomecangjie.com/dmy/solution/464.md): 入门 · 字符串/模拟
+- [#465 [R75C] 站点](https://competitive.awesomecangjie.com/dmy/solution/465.md): 普及 · 前缀和/差分
+- [#466 [R75D] 频道校准](https://competitive.awesomecangjie.com/dmy/solution/466.md): 提高 · 数论/枚举/约数
+- [#467 [R75E] 网络重启](https://competitive.awesomecangjie.com/dmy/solution/467.md): 提高+ · 图论/Kruskal 重构树/并查集/贪心
+- [#468 [R75F] 旋律编排](https://competitive.awesomecangjie.com/dmy/solution/468.md): 提高+ · 动态规划/计数
+- [#469 [R76A] 还是灯](https://competitive.awesomecangjie.com/dmy/solution/469.md): 入门 · 数学/模拟
+- [#470 [R76B] 还是串移位](https://competitive.awesomecangjie.com/dmy/solution/470.md): 入门 · 模拟/枚举
+- [#471 [R76C] 这回不是站点了](https://competitive.awesomecangjie.com/dmy/solution/471.md): 普及− · 数学/枚举
+- [#472 [R76D] 检修顺序](https://competitive.awesomecangjie.com/dmy/solution/472.md): 提高 · 贪心/前缀和
+- [#473 [R76E] 灯带](https://competitive.awesomecangjie.com/dmy/solution/473.md): 提高 · 动态规划/计数/组合数学
+- [#474 [R76F] 信号分区](https://competitive.awesomecangjie.com/dmy/solution/474.md): 提高+ · 树形 DP/动态规划/贪心
+- [#475 [R77A] 穿越了？](https://competitive.awesomecangjie.com/dmy/solution/475.md): 入门 · 模拟
+- [#476 [R77B] 传球](https://competitive.awesomecangjie.com/dmy/solution/476.md): 入门 · 模拟
+- [#477 [R77C] 文件](https://competitive.awesomecangjie.com/dmy/solution/477.md): 普及 · 栈/模拟
+- [#478 [R77D] 归并](https://competitive.awesomecangjie.com/dmy/solution/478.md): 提高 · 数据结构/堆/链表
+- [#479 [R77E] 联络](https://competitive.awesomecangjie.com/dmy/solution/479.md): 提高+ · 图论/BFS
+- [#480 [R77F] 巡检](https://competitive.awesomecangjie.com/dmy/solution/480.md): 提高+ · 分治/双指针
+- [#481 [R78A] 删除字符](https://competitive.awesomecangjie.com/dmy/solution/481.md): 入门 · 模拟/字符串
+- [#482 [R78B] 国王收金币啦](https://competitive.awesomecangjie.com/dmy/solution/482.md): 入门 · 模拟
+- [#483 [R78C] 删除字符2](https://competitive.awesomecangjie.com/dmy/solution/483.md): 普及- · 枚举/字符串
+- [#484 [R78D] 摄影](https://competitive.awesomecangjie.com/dmy/solution/484.md): 普及+/提高 · 差分/离散化
+- [#485 [R78E] 递增](https://competitive.awesomecangjie.com/dmy/solution/485.md): 提高 · 动态规划
+- [#486 [R78F] 归零](https://competitive.awesomecangjie.com/dmy/solution/486.md): 提高+ · 前缀和/树状数组/离散化
+- [#487 [R78G] 信标](https://competitive.awesomecangjie.com/dmy/solution/487.md): 提高+ · 基环树/前后缀最小值/二分/DFS
+- [#488 [R79A] 通行证](https://competitive.awesomecangjie.com/dmy/solution/488.md): 入门 · 模拟
+- [#489 [R79B] 砝码](https://competitive.awesomecangjie.com/dmy/solution/489.md): 入门 · 枚举
+- [#490 [R79C] 卡片](https://competitive.awesomecangjie.com/dmy/solution/490.md): 入门 · 贪心
+- [#491 [R79D] 分装](https://competitive.awesomecangjie.com/dmy/solution/491.md): 提高 · 排序/数学
+- [#492 [R79E] 这是一道01串题5](https://competitive.awesomecangjie.com/dmy/solution/492.md): 入门 · 贪心/思维
+- [#493 [R79F] 展品](https://competitive.awesomecangjie.com/dmy/solution/493.md): 提高+ · 线段树/思维
+- [#494 青蛙跳石头](https://competitive.awesomecangjie.com/dmy/solution/494.md): 入门 · 线性 DP
+- [#495 青蛙跳石头 2](https://competitive.awesomecangjie.com/dmy/solution/495.md): 入门 · 线性 DP
+- [#496 假期计划](https://competitive.awesomecangjie.com/dmy/solution/496.md): 入门 · 线性 DP
+- [#497 选择元素](https://competitive.awesomecangjie.com/dmy/solution/497.md): 入门 · 线性 DP
+- [#498 篮球训练](https://competitive.awesomecangjie.com/dmy/solution/498.md): 普及− · 线性 DP
+- [#499 石头剪刀布](https://competitive.awesomecangjie.com/dmy/solution/499.md): 普及− · 线性 DP
+- [#500 跳跃选择](https://competitive.awesomecangjie.com/dmy/solution/500.md): 入门 · 线性 DP/背包 DP
+- [#501 带权选数](https://competitive.awesomecangjie.com/dmy/solution/501.md): 普及− · 线性 DP
+- [#502 彩带切割](https://competitive.awesomecangjie.com/dmy/solution/502.md): 入门 · 线性 DP/完全背包
+- [#503 数字消除游戏](https://competitive.awesomecangjie.com/dmy/solution/503.md): 普及− · 线性 DP
+- [#504 长跳跃](https://competitive.awesomecangjie.com/dmy/solution/504.md): 入门 · 线性 DP
+- [#505 回家的路](https://competitive.awesomecangjie.com/dmy/solution/505.md): 入门 · 线性 DP/单调队列
+- [#506 卡片翻面](https://competitive.awesomecangjie.com/dmy/solution/506.md): 普及− · 线性 DP/背包 DP
+- [#507 踏步机器人](https://competitive.awesomecangjie.com/dmy/solution/507.md): 入门 · 线性 DP
+- [#508 模型选择](https://competitive.awesomecangjie.com/dmy/solution/508.md): 入门 · 线性 DP/枚举
+- [#510 [R80E] 陈列记录](https://competitive.awesomecangjie.com/dmy/solution/510.md): 提高+ · 构造/拓扑排序
+- [#511 [R80F] 标签](https://competitive.awesomecangjie.com/dmy/solution/511.md): 提高+/省选- · 字符串/计数
+- [#512 [R80A] 染色](https://competitive.awesomecangjie.com/dmy/solution/512.md): 入门 · 数学/模拟
+- [#513 [R80B] 发糖果](https://competitive.awesomecangjie.com/dmy/solution/513.md): 入门 · 数学
+- [#514 [R80C] 删除球](https://competitive.awesomecangjie.com/dmy/solution/514.md): 普及+/提高 · 前缀和/枚举
+- [#515 [R80D] 三元组计数](https://competitive.awesomecangjie.com/dmy/solution/515.md): 普及+/提高 · 枚举/前缀和/计数
+- [#516 [R81E] 均值](https://competitive.awesomecangjie.com/dmy/solution/516.md): 提高+ · 构造/贪心
+- [#517 [R81F] 营地](https://competitive.awesomecangjie.com/dmy/solution/517.md): 提高+/省选- · 树形 DP/计数
+- [#518 [R81G] 展板](https://competitive.awesomecangjie.com/dmy/solution/518.md): 提高+/省选- · 字符串/数论/平衡树
+- [#519 [R81A] 吃什么？](https://competitive.awesomecangjie.com/dmy/solution/519.md): 入门 · 模拟
+- [#520 [R81B] 文件同步](https://competitive.awesomecangjie.com/dmy/solution/520.md): 入门 · 字符串/模拟
+- [#521 [R81C] 取餐](https://competitive.awesomecangjie.com/dmy/solution/521.md): 普及- · 差分/前缀和
+- [#522 [R81D] 货物](https://competitive.awesomecangjie.com/dmy/solution/522.md): 普及+/提高 · 双指针/计数
+- [#523 [R82A] 邮票](https://competitive.awesomecangjie.com/dmy/solution/523.md): 入门 · 数学
+- [#524 [R82B] 键盘](https://competitive.awesomecangjie.com/dmy/solution/524.md): 入门 · 模拟
+- [#525 [R82C] 取饼干](https://competitive.awesomecangjie.com/dmy/solution/525.md): 普及 · 贪心/排序
+- [#526 [R82D] 控制](https://competitive.awesomecangjie.com/dmy/solution/526.md): 提高 · 计数/哈希
+- [#528 [R82F] 擂台](https://competitive.awesomecangjie.com/dmy/solution/528.md): 提高+ · 区间 DP/计数
+- [#529 [R83A] 串](https://competitive.awesomecangjie.com/dmy/solution/529.md): 入门 · 模拟
+- [#530 [R82E] 计算器](https://competitive.awesomecangjie.com/dmy/solution/530.md): 普及 · 前缀和/数学
+- [#531 [R83B] 巡逻](https://competitive.awesomecangjie.com/dmy/solution/531.md): 普及- · 模拟
+- [#532 [R83C] 手套](https://competitive.awesomecangjie.com/dmy/solution/532.md): 普及 · 模拟
+- [#533 [R83D] 检查](https://competitive.awesomecangjie.com/dmy/solution/533.md): 普及+ · 动态规划/计数
+- [#534 [R83E] 顺序](https://competitive.awesomecangjie.com/dmy/solution/534.md): 提高+/省选- · 图论/拓扑排序/贪心
+- [#535 [R83F] 构造全球化](https://competitive.awesomecangjie.com/dmy/solution/535.md): 提高+/省选- · 数论/中国剩余定理/构造
+- [#536 体育节](https://competitive.awesomecangjie.com/dmy/solution/536.md): 提高 · 区间 DP
+- [#537 洪水染色](https://competitive.awesomecangjie.com/dmy/solution/537.md): 提高+ · 区间 DP
+- [#538 祖玛](https://competitive.awesomecangjie.com/dmy/solution/538.md): 提高+ · 区间 DP
+- [#539 树上区间取值](https://competitive.awesomecangjie.com/dmy/solution/539.md): 提高+ · 树形 DP
+- [#540 最佳加油路径](https://competitive.awesomecangjie.com/dmy/solution/540.md): 提高+ · 树形 DP
+- [#541 黑白树分割](https://competitive.awesomecangjie.com/dmy/solution/541.md): 提高 · 树形 DP
+- [#542 最大白色连通子树](https://competitive.awesomecangjie.com/dmy/solution/542.md): 提高+ · 换根 DP
+- [#543 昂贵的旅途](https://competitive.awesomecangjie.com/dmy/solution/543.md): 提高 · 换根 DP
+- [#544 连通染色](https://competitive.awesomecangjie.com/dmy/solution/544.md): 提高+ · 换根 DP
+- [#545 特殊二进制数](https://competitive.awesomecangjie.com/dmy/solution/545.md): 提高 · 数位 DP
+- [#546 数位和整除](https://competitive.awesomecangjie.com/dmy/solution/546.md): 提高 · 数位 DP
+- [#547 数位乘积](https://competitive.awesomecangjie.com/dmy/solution/547.md): 提高+ · 数位 DP
+- [#548 序列粘贴](https://competitive.awesomecangjie.com/dmy/solution/548.md): 提高 · 线性 DP
+- [#549 排列与不等号](https://competitive.awesomecangjie.com/dmy/solution/549.md): 提高 · 前缀和优化/动态规划
+- [#550 属性检查](https://competitive.awesomecangjie.com/dmy/solution/550.md): 提高+ · 差分优化 DP
+- [#551 香料配菜](https://competitive.awesomecangjie.com/dmy/solution/551.md): 提高 · 单调队列优化 DP
+- [#552 小猫照片](https://competitive.awesomecangjie.com/dmy/solution/552.md): 提高 · 单调队列优化 DP
+- [#553 序列分段](https://competitive.awesomecangjie.com/dmy/solution/553.md): 提高 · 单调队列优化 DP
+- [#554 石头剪刀布 3](https://competitive.awesomecangjie.com/dmy/solution/554.md): 普及 · 线性 DP
+- [#555 抛硬币奖励](https://competitive.awesomecangjie.com/dmy/solution/555.md): 提高 · 线性 DP
+- [#556 字符串袋子](https://competitive.awesomecangjie.com/dmy/solution/556.md): 普及+ · 线性 DP
+- [#557 朱鹮对怪兽](https://competitive.awesomecangjie.com/dmy/solution/557.md): 普及+ · 完全背包
+- [#558 自助餐](https://competitive.awesomecangjie.com/dmy/solution/558.md): 提高 · 背包 DP
+- [#559 工作还是休息](https://competitive.awesomecangjie.com/dmy/solution/559.md): 提高 · 环形 DP
+- [#560 挑战塔](https://competitive.awesomecangjie.com/dmy/solution/560.md): 普及+ · 线性 DP
+- [#561 数组行走](https://competitive.awesomecangjie.com/dmy/solution/561.md): 提高 · 线性 DP
+- [#562 连锁反应](https://competitive.awesomecangjie.com/dmy/solution/562.md): 提高 · 线性 DP
+- [#563 简单字符串](https://competitive.awesomecangjie.com/dmy/solution/563.md): 提高 · 线性 DP
+- [#564 座椅搬迁](https://competitive.awesomecangjie.com/dmy/solution/564.md): 提高 · 线性 DP
+- [#565 活跃的幼儿](https://competitive.awesomecangjie.com/dmy/solution/565.md): 提高 · 区间 DP
+- [#566 山丘建房](https://competitive.awesomecangjie.com/dmy/solution/566.md): 提高 · 线性 DP
+- [#567 心愿清单](https://competitive.awesomecangjie.com/dmy/solution/567.md): 提高 · 线性 DP
+- [#568 鼠标输入密码](https://competitive.awesomecangjie.com/dmy/solution/568.md): 提高 · 线性 DP
+- [#569 纸条](https://competitive.awesomecangjie.com/dmy/solution/569.md): 入门 · 模拟
+- [#570 骨牌](https://competitive.awesomecangjie.com/dmy/solution/570.md): 入门 · 枚举/暴力
+- [#571 怪物](https://competitive.awesomecangjie.com/dmy/solution/571.md): 普及- · 贪心/滑动窗口
+- [#572 剪掉](https://competitive.awesomecangjie.com/dmy/solution/572.md): 普及+ · 结论/枚举
+- [#573 灯光师](https://competitive.awesomecangjie.com/dmy/solution/573.md): 普及+/提高 · 位运算/贪心/构造
+- [#574 书签](https://competitive.awesomecangjie.com/dmy/solution/574.md): 提高 · 字符串/枚举/后缀和
+- [#575 [R85A]画框](https://competitive.awesomecangjie.com/dmy/solution/575.md): 普及 · 数学
+- [#576 [R85B]黑板](https://competitive.awesomecangjie.com/dmy/solution/576.md): 普及 · 枚举
+- [#577 [R85C]商店](https://competitive.awesomecangjie.com/dmy/solution/577.md): 普及 · 贪心/并查集
+- [#578 [R85D]无懈可击](https://competitive.awesomecangjie.com/dmy/solution/578.md): 提高 · 模拟/链表
+- [#580 [R85F]峰](https://competitive.awesomecangjie.com/dmy/solution/580.md): 提高 · 动态规划/树状数组/计数
+- [#581 [R85E]交换](https://competitive.awesomecangjie.com/dmy/solution/581.md): 提高 · 模拟/排序/组合计数
+- [#582 雪橇出发](https://competitive.awesomecangjie.com/dmy/solution/582.md): 普及- · 二分/贪心/前缀和
+- [#583 水族箱加水](https://competitive.awesomecangjie.com/dmy/solution/583.md): 普及- · 二分/前缀和
+- [#584 没被写下的数](https://competitive.awesomecangjie.com/dmy/solution/584.md): 普及 · 二分
+- [#585 两份新年礼物](https://competitive.awesomecangjie.com/dmy/solution/585.md): 入门 · 二分
+- [#586 计数器校准](https://competitive.awesomecangjie.com/dmy/solution/586.md): 入门 · 二分/前缀和
+- [#587 翻找编号卡](https://competitive.awesomecangjie.com/dmy/solution/587.md): 入门 · 二分
+- [#588 双人组队](https://competitive.awesomecangjie.com/dmy/solution/588.md): 入门 · 二分/双指针
+- [#589 睡了多久](https://competitive.awesomecangjie.com/dmy/solution/589.md): 入门 · 二分/前缀和
+- [#590 数字复制机](https://competitive.awesomecangjie.com/dmy/solution/590.md): 普及 · 二分
+- [#591 表情接龙](https://competitive.awesomecangjie.com/dmy/solution/591.md): 入门 · 二分
+- [#592 毒效倒计时](https://competitive.awesomecangjie.com/dmy/solution/592.md): 入门 · 二分
+- [#593 木料怎么切](https://competitive.awesomecangjie.com/dmy/solution/593.md): 普及 · 二分
+- [#594 还要比几轮](https://competitive.awesomecangjie.com/dmy/solution/594.md): 普及 · 二分
+- [#595 两张倍数表](https://competitive.awesomecangjie.com/dmy/solution/595.md): 普及 · 二分
+- [#596 数轴跳格子](https://competitive.awesomecangjie.com/dmy/solution/596.md): 普及 · 二分
+- [#597 蜗蜗修台阶](https://competitive.awesomecangjie.com/dmy/solution/597.md): 普及 · 贪心
+- [#598 正负接力](https://competitive.awesomecangjie.com/dmy/solution/598.md): 普及- · 贪心
+- [#599 最后一个箱子](https://competitive.awesomecangjie.com/dmy/solution/599.md): 入门 · 贪心/排序
+- [#601 祭坛上的双色石](https://competitive.awesomecangjie.com/dmy/solution/601.md): 普及− · 贪心/枚举
+- [#602 一枚印章](https://competitive.awesomecangjie.com/dmy/solution/602.md): 普及 · 贪心
+- [#603 长高的花圃](https://competitive.awesomecangjie.com/dmy/solution/603.md): 普及 · 贪心/差分
+- [#604 棋子巡线](https://competitive.awesomecangjie.com/dmy/solution/604.md): 普及 · 贪心/排序
+- [#605 争取选票](https://competitive.awesomecangjie.com/dmy/solution/605.md): 普及 · 贪心/排序
+- [#606 力量训练营](https://competitive.awesomecangjie.com/dmy/solution/606.md): 普及 · 贪心/二分
+- [#607 赶工清单](https://competitive.awesomecangjie.com/dmy/solution/607.md): 普及 · 贪心
+- [#608 从一个 1 开始](https://competitive.awesomecangjie.com/dmy/solution/608.md): 普及 · 贪心
+- [#609 怪兽挡路](https://competitive.awesomecangjie.com/dmy/solution/609.md): 普及+ · 贪心/二分答案
+- [#610 相邻的糖果盒](https://competitive.awesomecangjie.com/dmy/solution/610.md): 普及- · 贪心
+- [#611 最后一次写入](https://competitive.awesomecangjie.com/dmy/solution/611.md): 普及- · 贪心
+- [#612 圆桌座次](https://competitive.awesomecangjie.com/dmy/solution/612.md): 普及- · 贪心
+- [#613 史莱姆工坊](https://competitive.awesomecangjie.com/dmy/solution/613.md): 普及- · 贪心
+- [#614 群岛断桥](https://competitive.awesomecangjie.com/dmy/solution/614.md): 普及- · 贪心
+- [#615 诗与地狱犬](https://competitive.awesomecangjie.com/dmy/solution/615.md): 普及- · 贪心
+- [#616 成对变号](https://competitive.awesomecangjie.com/dmy/solution/616.md): 普及- · 贪心
+- [#617 羊羹怎么切](https://competitive.awesomecangjie.com/dmy/solution/617.md): 普及 · 二分
+- [#618 [R86A]打点计时器](https://competitive.awesomecangjie.com/dmy/solution/618.md): 入门 · 模拟
+- [#619 [R86B]笔记](https://competitive.awesomecangjie.com/dmy/solution/619.md): 入门 · 模拟/BFS
+- [#620 [R86C]磁带](https://competitive.awesomecangjie.com/dmy/solution/620.md): 入门 · 模拟/栈
+- [#621 [R86D]抽牌](https://competitive.awesomecangjie.com/dmy/solution/621.md): 提高 · 动态规划/概率/前缀和/逆元
+- [#622 [R86E]路灯](https://competitive.awesomecangjie.com/dmy/solution/622.md): 普及 · 扫描线/排序
+- [#623 [R86F]跨界值](https://competitive.awesomecangjie.com/dmy/solution/623.md): 提高 · 扫描线/线段树/差分
+- [#624 字盘](https://competitive.awesomecangjie.com/dmy/solution/624.md): 提高 · 组合计数/字符串
+- [#626 拿牌](https://competitive.awesomecangjie.com/dmy/solution/626.md): 提高 · 博弈论/单调栈/稀疏表
+- [#627 树上的约数](https://competitive.awesomecangjie.com/dmy/solution/627.md): 省选/NOI- · 树形 DP/数论/质因数分解
+- [#628 [R87A]书本校验](https://competitive.awesomecangjie.com/dmy/solution/628.md): 普及 · 模拟
+- [#629 对称图案](https://competitive.awesomecangjie.com/dmy/solution/629.md): 入门 · 枚举/模拟
+- [#630 [R87D]字符串修改](https://competitive.awesomecangjie.com/dmy/solution/630.md): 提高 · 字符串/模拟
+- [#631 队伍分配](https://competitive.awesomecangjie.com/dmy/solution/631.md): 提高 · 贪心/双指针/排序
