@@ -49,7 +49,7 @@ const jsonLd = buildCollectionJsonLd(`${adapter.displayName} 仓颉题解目录`
       {adapter.displayName}
     </h1>
     <p class="mt-1 font-mono text-xs" style="color: var(--text-faint);">
-      [{adapter.id}] · {pagination.total} 题
+      [{adapter.id}] · {pagination.total} 题{adapter.cangjie && ` · Cangjie ${adapter.cangjie.version}`}
     </p>
   </header>
 

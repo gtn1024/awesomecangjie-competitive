@@ -23,6 +23,7 @@ export interface UiStrings {
   timeLimit: string;
   memoryLimit: string;
   date: string;
+  compiler: string;
   sourceProblem: string;
   editPage: string;
   backToOj: (ojName: string) => string;
@@ -43,6 +44,7 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
     timeLimit: '时限',
     memoryLimit: '空限',
     date: '日期',
+    compiler: '编译器',
     sourceProblem: '原题',
     editPage: '编辑此页',
     backToOj: (ojName) => `返回 ${ojName}`,
@@ -61,6 +63,7 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
     timeLimit: 'Time Limit',
     memoryLimit: 'Memory Limit',
     date: 'Date',
+    compiler: 'Compiler',
     sourceProblem: 'Problem',
     editPage: 'Edit',
     backToOj: (ojName) => `Back to ${ojName}`,

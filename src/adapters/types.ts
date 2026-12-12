@@ -1,5 +1,12 @@
 import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
 
+export type CangjieChannel = 'lts' | 'sts' | 'nightly';
+
+export interface OjCangjieConfig {
+  channel: CangjieChannel;
+  version: string;
+}
+
 export interface ProblemMetadata {
   title: string;
   difficulty?: string;
@@ -13,6 +20,7 @@ export interface OjAdapter {
   id: string;
   displayName: string;
   displayNames?: Partial<Record<Locale, string>>;
+  cangjie?: OjCangjieConfig;
   normalizeId(raw: string): string;
   validateId(id: string): boolean;
   problemUrl(id: string): string;

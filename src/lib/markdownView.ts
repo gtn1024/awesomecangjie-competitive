@@ -21,17 +21,21 @@ export function renderProblemMarkdown(view: ProblemView, siteBase: URL): string 
     siteBase,
   );
 
+  const cangjieLabel = adapter.cangjie
+    ? `Cangjie ${adapter.cangjie.version}`
+    : 'Cangjie';
+
   const metaLines: string[] =
     locale === 'en'
       ? [
           `- OJ: ${ojName} (${adapter.id})`,
           `- Problem ID: #${view.pid}`,
-          '- Programming Language: Cangjie',
+          `- Programming Language: ${cangjieLabel}`,
         ]
       : [
           `- OJ: ${ojName} (${adapter.id})`,
           `- 题号: #${view.pid}`,
-          '- 编程语言: 仓颉 (Cangjie)',
+          `- 编程语言: 仓颉 (${cangjieLabel})`,
         ];
 
   if (view.difficulty) {

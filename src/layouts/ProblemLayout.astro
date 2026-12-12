@@ -162,6 +162,9 @@ const alternates =
         {isoDate && (
           <li><span style="color: var(--text-faint);">{ui.date}</span> <time datetime={isoDate}>{isoDate}</time></li>
         )}
+        {adapter.cangjie && (
+          <li><span style="color: var(--text-faint);">{ui.compiler}</span> Cangjie {adapter.cangjie.version}</li>
+        )}
         {view.tags.length > 0 && (
           <li class="flex gap-1.5">
             {view.tags.map((tag) => (

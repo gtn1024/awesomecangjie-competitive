@@ -57,7 +57,7 @@ const jsonLd = buildCollectionJsonLd(`${adapter.displayName} 仓颉题解 · 第
       {adapter.displayName}
     </h1>
     <p class="mt-1 font-mono text-xs" style="color: var(--text-faint);">
-      [{adapter.id}] · 第 {pagination.page} / {pagination.totalPages} 页
+      [{adapter.id}] · 第 {pagination.page} / {pagination.totalPages} 页{adapter.cangjie && ` · Cangjie ${adapter.cangjie.version}`}
     </p>
   </header>
 

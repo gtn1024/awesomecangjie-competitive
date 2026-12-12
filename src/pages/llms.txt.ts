@@ -43,7 +43,8 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     ...adapters.map((a) => {
       const count = byOj.get(a.id)?.length ?? 0;
-      return `- [${a.displayName} (${a.id})](${canonicalUrl(`/${a.id}/`, base)}): 共 ${count} 题`;
+      const ver = a.cangjie ? ` (Cangjie ${a.cangjie.version})` : '';
+      return `- [${a.displayName} (${a.id})](${canonicalUrl(`/${a.id}/`, base)}): 共 ${count} 题${ver}`;
     }),
     '',
     '## 核心算法标签',
