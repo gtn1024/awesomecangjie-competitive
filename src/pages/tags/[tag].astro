@@ -1,8 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
 import {
   MIN_INDEXABLE_TAG_COUNT,
-  toProblemView,
+  loadProblemViews,
   groupProblemsByTag,
   groupProblemsByOj,
 } from '../../lib/problem';
@@ -10,10 +9,10 @@ import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../components/OjSidebar.astro';
 
-const allProblems = (await getCollection('problems')).map(toProblemView);
+const allProblems = await loadProblemViews('zh-CN');
 
 export async function getStaticPaths() {
-  const problems = (await getCollection('problems')).map(toProblemView);
+  const problems = await loadProblemViews('zh-CN');
   const byTag = groupProblemsByTag(problems);
   return [...byTag.keys()].map((tag) => ({
     params: { tag },

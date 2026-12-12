@@ -1,27 +1,26 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import ProblemLayout from '../../../layouts/ProblemLayout.astro';
-import { toProblemView, assertOjRegistered, groupProblemsByOj } from '../../../lib/problem';
+import { groupProblemsByOj, loadProblemViews, type ProblemView } from '../../../lib/problem';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('problems');
-  return entries.map((entry) => {
-    assertOjRegistered(entry.data.oj);
-    return {
-      params: { oj: entry.data.oj, pid: entry.data.pid },
-      props: { entry },
-    };
-  });
+  const views = await loadProblemViews('zh-CN');
+  return views.map((view) => ({
+    params: { oj: view.oj, pid: view.pid },
+    props: { view },
+  }));
 }
 
-const { entry } = Astro.props;
-const view = toProblemView(entry);
+interface Props {
+  view: ProblemView;
+}
 
-const allEntries = await getCollection('problems');
-const byOj = groupProblemsByOj(allEntries.map(toProblemView));
+const { view } = Astro.props;
+const allViews = await loadProblemViews('zh-CN');
+const byOj = groupProblemsByOj(allViews);
 const ojProblems = byOj.get(view.oj) ?? [];
 
-const Content = (await render(entry)).Content;
+const Content = (await render(view.entry)).Content;
 ---
 
 <ProblemLayout view={view} ojProblems={ojProblems}>

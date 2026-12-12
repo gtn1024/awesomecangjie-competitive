@@ -6,23 +6,28 @@ import {
   SITE_NAME,
   canonicalUrl,
 } from '../lib/seo';
+import { DEFAULT_LOCALE, ogLocale, type Locale } from '../lib/i18n';
 
 interface Props {
   title: string;
   description?: string;
+  lang?: Locale;
   ogType?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: string;
   markdownUrl?: string;
+  alternates?: Array<{ hreflang: string; href: string }>;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const {
   title,
   description,
+  lang = DEFAULT_LOCALE,
   ogType = 'website',
   noindex = false,
   publishedTime,
   markdownUrl,
+  alternates,
   jsonLd,
 } = Astro.props as Props;
 
@@ -31,7 +36,7 @@ const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,7 +58,7 @@ const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale" content={ogLocale(lang)} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDescription} />
@@ -64,6 +69,9 @@ const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={metaDescription} />
+    {alternates?.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
     {markdownUrl && (
       <link rel="alternate" type="text/markdown" href={markdownUrl} title={`${title} (Markdown)`} />
     )}

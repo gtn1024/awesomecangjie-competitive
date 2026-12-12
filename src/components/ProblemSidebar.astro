@@ -1,13 +1,23 @@
 ---
 import type { ProblemView } from '../lib/problem';
+import { DEFAULT_LOCALE, UI_TEXT, localePath, type Locale } from '../lib/i18n';
 
 interface Props {
   oj: string;
   ojDisplayName: string;
   activePid: string;
   problems: ProblemView[];
+  locale?: Locale;
 }
-const { oj, ojDisplayName, activePid, problems } = Astro.props;
+const {
+  oj,
+  ojDisplayName,
+  activePid,
+  problems,
+  locale = DEFAULT_LOCALE,
+} = Astro.props;
+const ui = UI_TEXT[locale];
+const solutionBase = localePath(locale, `/${oj}/solution/`);
 
 const WINDOW_RADIUS = 10;
 const WINDOW_SIZE = WINDOW_RADIUS * 2 + 1;
@@ -26,11 +36,18 @@ const windowed = problems.slice(start, end);
 const hasMore = problems.length > windowed.length;
 ---
 
-<nav class="ps-nav" aria-label="题目列表" data-oj={oj} data-active-pid={activePid}>
+<nav
+  class="ps-nav"
+  aria-label="题目列表"
+  data-oj={oj}
+  data-active-pid={activePid}
+  data-solution-base={solutionBase}
+  data-loading-text={ui.loading}
+>
   <div class="ps-nav__full">
     <a href={`/${oj}/`} class="ps-nav__back font-mono">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      返回 {ojDisplayName}
+      {ui.backToOj(ojDisplayName)}
     </a>
 
     <div class="ps-nav__list" data-ps-list>
@@ -38,7 +55,7 @@ const hasMore = problems.length > windowed.length;
         const isActive = p.pid === activePid;
         return (
           <a
-            href={`/${oj}/solution/${p.pid}/`}
+            href={`${solutionBase}${p.pid}/`}
             class="ps-nav__item"
             class:list={[{ 'ps-nav__item--active': isActive }]}
             aria-current={isActive ? 'page' : undefined}
@@ -56,18 +73,18 @@ const hasMore = problems.length > windowed.length;
         class="ps-nav__more font-mono"
         data-load-all-problems
       >
-        展开全部 {problems.length} 题
+        {ui.loadAll(problems.length)}
       </button>
     )}
   </div>
 
   <div class="ps-nav__icons">
-    <a href={`/${oj}/`} class="ps-nav__icon ps-nav__icon--back" title={`返回 ${ojDisplayName}`}>
+    <a href={`/${oj}/`} class="ps-nav__icon ps-nav__icon--back" title={ui.backToOj(ojDisplayName)}>
       ←
     </a>
     {activeProblem && (
       <a
-        href={`/${oj}/solution/${activeProblem.pid}/`}
+        href={`${solutionBase}${activeProblem.pid}/`}
         class="ps-nav__icon ps-nav__icon--active"
         title={activeProblem.title}
         aria-current="page"
@@ -86,12 +103,14 @@ const hasMore = problems.length > windowed.length;
   if (nav && btn && list) {
     const oj = nav.dataset.oj;
     const activePid = nav.dataset.activePid;
+    const solutionBase = nav.dataset.solutionBase ?? `/${oj}/solution/`;
+    const loadingText = nav.dataset.loadingText ?? 'Loading...';
 
     btn.addEventListener('click', async () => {
       if (!oj) return;
       btn.disabled = true;
       const prevText = btn.textContent;
-      btn.textContent = '加载中...';
+      btn.textContent = loadingText;
 
       try {
         const res = await fetch(`/${oj}/problems.json`);
@@ -104,7 +123,7 @@ const hasMore = problems.length > windowed.length;
         for (const item of items) {
           const isActive = item.pid === activePid;
           const a = document.createElement('a');
-          a.href = `/${oj}/solution/${item.pid}/`;
+          a.href = `${solutionBase}${item.pid}/`;
           a.className = isActive ? 'ps-nav__item ps-nav__item--active' : 'ps-nav__item';
           if (isActive) {
             a.setAttribute('aria-current', 'page');

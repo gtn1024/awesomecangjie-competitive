@@ -1,10 +1,8 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
-import { assertOjRegistered, groupProblemsByOj, toProblemView } from '../../lib/problem';
+import { assertOjRegistered, groupProblemsByOj, loadProblemViews } from '../../lib/problem';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('problems');
-  const byOj = groupProblemsByOj(entries.map(toProblemView));
+  const byOj = groupProblemsByOj(await loadProblemViews('zh-CN'));
   const paths = [];
 
   for (const [oj, list] of byOj) {

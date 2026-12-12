@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { DEFAULT_LOCALE, localePath } from '../lib/i18n';
 import {
   MIN_INDEXABLE_TAG_COUNT,
   PAGE_SIZE,
   groupProblemsByOj,
   groupProblemsByTag,
-  toProblemView,
+  loadAllProblemViews,
 } from '../lib/problem';
 import { SITE_URL, canonicalUrl } from '../lib/seo';
 
@@ -18,16 +18,23 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
+interface SitemapAlternate {
+  hreflang: string;
+  href: string;
+}
+
 interface SitemapEntry {
   loc: string;
   lastmod?: string;
+  alternates?: SitemapAlternate[];
 }
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(SITE_URL);
-  const problems = (await getCollection('problems')).map(toProblemView);
-  const byOj = groupProblemsByOj(problems);
-  const byTag = groupProblemsByTag(problems);
+  const allViews = await loadAllProblemViews();
+  const zhViews = allViews.filter((v) => v.locale === DEFAULT_LOCALE);
+  const byOj = groupProblemsByOj(zhViews);
+  const byTag = groupProblemsByTag(zhViews);
 
   const entries: SitemapEntry[] = [
     { loc: canonicalUrl('/', base) },
@@ -48,21 +55,53 @@ export const GET: APIRoute = async ({ site }) => {
     entries.push({ loc: canonicalUrl(`/tags/${encodeURIComponent(tag)}/`, base) });
   }
 
-  for (const p of problems) {
+  for (const p of allViews) {
+    const loc = canonicalUrl(localePath(p.locale, `/${p.oj}/solution/${p.pid}/`), base);
+    const alternates =
+      p.availableLocales.length > 1
+        ? [
+            ...p.availableLocales.map((locCode) => ({
+              hreflang: locCode,
+              href: canonicalUrl(localePath(locCode, `/${p.oj}/solution/${p.pid}/`), base),
+            })),
+            {
+              hreflang: 'x-default',
+              href: canonicalUrl(
+                localePath(
+                  p.availableLocales.includes(DEFAULT_LOCALE)
+                    ? DEFAULT_LOCALE
+                    : p.availableLocales[0],
+                  `/${p.oj}/solution/${p.pid}/`,
+                ),
+                base,
+              ),
+            },
+          ]
+        : undefined;
+
     entries.push({
-      loc: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, base),
+      loc,
       lastmod: p.date?.toISOString().slice(0, 10),
+      alternates,
     });
   }
 
   const urlsXml = entries
     .map((entry) => {
       const lastmodXml = entry.lastmod ? `<lastmod>${escapeXml(entry.lastmod)}</lastmod>` : '';
-      return `  <url><loc>${escapeXml(entry.loc)}</loc>${lastmodXml}</url>`;
+      const altsXml = entry.alternates
+        ? entry.alternates
+            .map(
+              (a) =>
+                `<xhtml:link rel="alternate" hreflang="${escapeXml(a.hreflang)}" href="${escapeXml(a.href)}" />`,
+            )
+            .join('')
+        : '';
+      return `  <url><loc>${escapeXml(entry.loc)}</loc>${lastmodXml}${altsXml}</url>`;
     })
     .join('\n');
 
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlsXml}\n</urlset>\n`;
 
   return new Response(body, {
     headers: {

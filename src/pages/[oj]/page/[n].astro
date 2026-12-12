@@ -1,18 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
-import { toProblemView, groupProblemsByOj, assertOjRegistered, paginate } from '../../../lib/problem';
+import { loadProblemViews, groupProblemsByOj, assertOjRegistered, paginate } from '../../../lib/problem';
 import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../../lib/seo';
 import SidebarLayout from '../../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../../components/OjSidebar.astro';
 import ProblemList from '../../../components/ProblemList.astro';
 
-const entries = await getCollection('problems');
-const problems = entries.map(toProblemView);
+const problems = await loadProblemViews('zh-CN');
 const byOj = groupProblemsByOj(problems);
 
 export async function getStaticPaths() {
-  const allEntries = await getCollection('problems');
-  const byOjForPaths = groupProblemsByOj(allEntries.map(toProblemView));
+  const byOjForPaths = groupProblemsByOj(await loadProblemViews('zh-CN'));
   const paths = [];
   for (const [oj, list] of byOjForPaths) {
     try {

@@ -1,11 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { listOjs } from '../adapters/registry';
 import {
   MIN_INDEXABLE_TAG_COUNT,
   groupProblemsByOj,
   groupProblemsByTag,
-  toProblemView,
+  loadProblemViews,
 } from '../lib/problem';
 import {
   DEFAULT_DESCRIPTION,
@@ -17,7 +16,7 @@ import {
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(SITE_URL);
-  const problems = (await getCollection('problems')).map(toProblemView);
+  const problems = await loadProblemViews('zh-CN');
   const byOj = groupProblemsByOj(problems);
   const byTag = groupProblemsByTag(problems);
   const adapters = listOjs().filter((a) => (byOj.get(a.id)?.length ?? 0) > 0);

@@ -1,15 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import { listOjs } from '../adapters/registry';
-import { toProblemView, groupProblemsByOj, groupProblemsByTag, recentSolutions } from '../lib/problem';
+import { loadProblemViews, groupProblemsByOj, groupProblemsByTag, recentSolutions } from '../lib/problem';
 import { SITE_URL, buildWebsiteJsonLd, canonicalUrl } from '../lib/seo';
 import SidebarLayout from '../layouts/SidebarLayout.astro';
 import OjSidebar from '../components/OjSidebar.astro';
 import RecentSolutions from '../components/RecentSolutions.astro';
 import TagCloud from '../components/TagCloud.astro';
 
-const entries = await getCollection('problems');
-const problems = entries.map(toProblemView);
+const problems = await loadProblemViews('zh-CN');
 const byOj = groupProblemsByOj(problems);
 const byTag = groupProblemsByTag(problems);
 const tagCounts = new Map([...byTag.entries()].map(([tag, list]) => [tag, list.length]));

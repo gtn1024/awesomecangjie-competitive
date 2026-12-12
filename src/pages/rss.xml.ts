@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
-import { recentSolutions, toProblemView } from '../lib/problem';
+import { loadProblemViews, recentSolutions } from '../lib/problem';
 import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
@@ -22,7 +21,7 @@ const RSS_LIMIT = 50;
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(SITE_URL);
-  const problems = (await getCollection('problems')).map(toProblemView);
+  const problems = await loadProblemViews('zh-CN');
   const latest = recentSolutions([...problems], RSS_LIMIT);
 
   const itemsXml = latest

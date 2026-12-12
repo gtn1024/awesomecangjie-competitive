@@ -19,12 +19,14 @@ function getRepoRoot(): string | undefined {
 }
 
 export function gitAddDate(filePath: string): Date | undefined {
-  if (cache.has(filePath)) return cache.get(filePath);
+  const absPath = path.resolve(process.cwd(), filePath);
+  const problemDir = path.dirname(absPath);
+  if (cache.has(problemDir)) return cache.get(problemDir);
 
   let date: Date | undefined;
   const root = getRepoRoot();
   if (root) {
-    const rel = path.relative(root, filePath);
+    const rel = path.relative(root, problemDir);
     try {
       const out = execFileSync(
         'git',
@@ -41,6 +43,6 @@ export function gitAddDate(filePath: string): Date | undefined {
       // ignore
     }
   }
-  cache.set(filePath, date);
+  cache.set(problemDir, date);
   return date;
 }

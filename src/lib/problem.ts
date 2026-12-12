@@ -1,14 +1,24 @@
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { getAdapter, listOjs } from '../adapters/registry';
 import type { OjAdapter } from '../adapters/types';
 import { gitAddDate } from './gitDate';
+import {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  isLocale,
+  type Locale,
+} from './i18n';
 
 export type ProblemEntry = CollectionEntry<'problems'>;
+export type ProblemMetaEntry = CollectionEntry<'problemMeta'>;
 
 export interface ProblemView {
   oj: string;
   pid: string;
+  locale: Locale;
+  availableLocales: Locale[];
   title: string;
+  description?: string;
   difficulty?: string;
   tags: string[];
   timeLimit?: string;
@@ -69,28 +79,109 @@ function normalizeTags(tags: string[]): string[] {
   return result;
 }
 
-export function toProblemView(entry: ProblemEntry): ProblemView {
-  const { oj, pid } = entry.data;
-  const adapter = assertOjRegistered(oj);
-  const sourceUrl = adapter.problemUrl(pid) ?? entry.data.sourceUrl;
-
-  return {
-    oj,
-    pid,
-    title: entry.data.title,
-    difficulty: entry.data.difficulty,
-    tags: normalizeTags(entry.data.tags),
-    timeLimit: entry.data.timeLimit,
-    memoryLimit: entry.data.memoryLimit,
-    sourceUrl,
-    date: entry.data.date ?? (entry.filePath ? gitAddDate(entry.filePath) : undefined),
-    adapter,
-    entry,
-  };
+function parseEntryId(id: string): { oj: string; pid: string; locale: Locale } {
+  const parts = id.split('/');
+  if (parts.length !== 3) {
+    throw new Error(
+      `Invalid problem entry id "${id}". Expected "<oj>/<pid>/<locale|index>".`,
+    );
+  }
+  const [oj, pid, stem] = parts;
+  if (stem === 'index') {
+    return { oj, pid, locale: DEFAULT_LOCALE };
+  }
+  if (!isLocale(stem)) {
+    throw new Error(
+      `Unsupported locale "${stem}" in "${id}". Expected one of: ${SUPPORTED_LOCALES.join(', ')}.`,
+    );
+  }
+  return { oj, pid, locale: stem };
 }
 
-export function slugFromEntry(entry: ProblemEntry): { oj: string; pid: string } {
-  return { oj: entry.data.oj, pid: entry.data.pid };
+export async function loadAllProblemViews(): Promise<ProblemView[]> {
+  const [metaEntries, mdEntries] = await Promise.all([
+    getCollection('problemMeta'),
+    getCollection('problems'),
+  ]);
+
+  const metaMap = new Map<string, ProblemMetaEntry>();
+  for (const meta of metaEntries) {
+    metaMap.set(meta.id, meta);
+  }
+
+  const parsedEntries: Array<{
+    key: string;
+    oj: string;
+    pid: string;
+    locale: Locale;
+    entry: ProblemEntry;
+  }> = [];
+  const localesByKey = new Map<string, Set<Locale>>();
+
+  for (const entry of mdEntries) {
+    const { oj, pid, locale } = parseEntryId(entry.id);
+    const key = `${oj}/${pid}`;
+    parsedEntries.push({ key, oj, pid, locale, entry });
+
+    let set = localesByKey.get(key);
+    if (!set) {
+      set = new Set<Locale>();
+      localesByKey.set(key, set);
+    }
+    set.add(locale);
+  }
+
+  return parsedEntries.map(({ key, oj, pid, locale, entry }) => {
+    const meta = metaMap.get(key);
+    if (meta) {
+      if (meta.data.oj !== oj || meta.data.pid !== pid) {
+        throw new Error(
+          `meta.yaml mismatch in "${key}": oj="${meta.data.oj}", pid="${meta.data.pid}".`,
+        );
+      }
+    } else if (!entry.data.oj || !entry.data.pid) {
+      throw new Error(
+        `Missing meta.yaml for "${key}" and entry "${entry.id}" has no fallback oj/pid.`,
+      );
+    }
+
+    const effectiveOj = meta?.data.oj ?? entry.data.oj!;
+    const effectivePid = meta?.data.pid ?? entry.data.pid!;
+    const adapter = assertOjRegistered(effectiveOj);
+    const rawTags = meta?.data.tags ?? entry.data.tags ?? [];
+    const customSourceUrl = meta?.data.sourceUrl ?? entry.data.sourceUrl;
+    const sourceUrl = adapter.problemUrl(effectivePid) ?? customSourceUrl;
+    const explicitDate = meta?.data.date ?? entry.data.date;
+    const date =
+      explicitDate ?? (entry.filePath ? gitAddDate(entry.filePath) : undefined);
+
+    const localeSet = localesByKey.get(key) ?? new Set([locale]);
+    const availableLocales = SUPPORTED_LOCALES.filter((l) => localeSet.has(l));
+
+    return {
+      oj: effectiveOj,
+      pid: effectivePid,
+      locale,
+      availableLocales,
+      title: entry.data.title,
+      description: entry.data.description,
+      difficulty: meta?.data.difficulty ?? entry.data.difficulty,
+      tags: normalizeTags(rawTags),
+      timeLimit: meta?.data.timeLimit ?? entry.data.timeLimit,
+      memoryLimit: meta?.data.memoryLimit ?? entry.data.memoryLimit,
+      sourceUrl,
+      date,
+      adapter,
+      entry,
+    };
+  });
+}
+
+export async function loadProblemViews(
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<ProblemView[]> {
+  const all = await loadAllProblemViews();
+  return all.filter((v) => v.locale === locale);
 }
 
 export function groupProblemsByOj(
@@ -164,7 +255,7 @@ export function recentSolutions(
   problems: ProblemView[],
   limit: number = RECENT_LIMIT,
 ): ProblemView[] {
-  return problems
+  return [...problems]
     .sort((a, b) => {
       if (!a.date && !b.date) return 0;
       if (!a.date) return 1;

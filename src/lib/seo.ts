@@ -1,4 +1,6 @@
 import type { ProblemView } from './problem';
+import { getOjDisplayName } from '../adapters/types';
+import { UI_TEXT, localePath } from './i18n';
 
 export const SITE_URL = 'https://competitive.awesomecangjie.com';
 export const SITE_NAME = 'Awesome Cangjie Competitive';
@@ -29,9 +31,26 @@ function stripMarkdownAndLatex(raw: string): string {
 }
 
 export function buildProblemDescription(view: ProblemView): string {
-  const prefix = `${view.adapter.displayName} #${view.pid}「${view.title}」仓颉语言题解`;
-  const tagsPart = view.tags.length > 0 ? `，标签：${view.tags.slice(0, 4).join('、')}` : '';
+  if (view.description) return view.description;
+
+  const ojName = getOjDisplayName(view.adapter, view.locale);
   const body = view.entry.body ?? '';
+
+  if (view.locale === 'en') {
+    const prefix = `${ojName} #${view.pid} "${view.title}" Cangjie solution`;
+    const tagsPart = view.tags.length > 0 ? ` (${view.tags.slice(0, 4).join(', ')})` : '';
+    const ideaMatch = body.match(/##\s*(?:Approach|Solution|Analysis|Idea)\s*\n+([\s\S]*?)(?=\n##\s|$)/i);
+    const rawParagraph = ideaMatch?.[1]?.split(/\n\s*\n/)[0] ?? '';
+    const summary = stripMarkdownAndLatex(rawParagraph);
+    const combined = summary
+      ? `${prefix}${tagsPart}. ${summary}`
+      : `${prefix}${tagsPart} with algorithm analysis, complexity bounds, and AC Cangjie code.`;
+    if (combined.length <= 160) return combined;
+    return `${combined.slice(0, 159).trimEnd()}…`;
+  }
+
+  const prefix = `${ojName} #${view.pid}「${view.title}」仓颉语言题解`;
+  const tagsPart = view.tags.length > 0 ? `，标签：${view.tags.slice(0, 4).join('、')}` : '';
 
   const ideaMatch = body.match(/##\s*思路\s*\n+([\s\S]*?)(?=\n##\s|$)/);
   const rawParagraph = ideaMatch?.[1]?.split(/\n\s*\n/)[0] ?? '';
@@ -86,14 +105,18 @@ export function buildProblemJsonLd(
   description: string,
   siteUrl: string,
 ): Record<string, unknown>[] {
+  const ojName = getOjDisplayName(view.adapter, view.locale);
+  const ui = UI_TEXT[view.locale];
+  const base = new URL(siteUrl);
+
   const article: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: `${view.title} (${view.adapter.displayName} #${view.pid}) 仓颉题解`,
+    headline: `${view.title} (${ojName} #${view.pid}) ${ui.solutionSuffix}`,
     description,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
-    inLanguage: 'zh-CN',
+    inLanguage: view.locale,
     programmingLanguage: 'Cangjie',
     isPartOf: {
       '@type': 'WebSite',
@@ -117,14 +140,14 @@ export function buildProblemJsonLd(
   if (view.sourceUrl) {
     article.about = {
       '@type': 'Thing',
-      name: `${view.adapter.displayName} #${view.pid} ${view.title}`,
+      name: `${ojName} #${view.pid} ${view.title}`,
       url: view.sourceUrl,
     };
   }
 
   const breadcrumbs = buildBreadcrumbJsonLd([
-    { name: '首页', url: canonicalUrl('/', new URL(siteUrl)) },
-    { name: view.adapter.displayName, url: canonicalUrl(`/${view.oj}/`, new URL(siteUrl)) },
+    { name: ui.home, url: canonicalUrl('/', base) },
+    { name: ojName, url: canonicalUrl(localePath('zh-CN', `/${view.oj}/`), base) },
     { name: `#${view.pid} ${view.title}`, url: pageUrl },
   ]);
 
