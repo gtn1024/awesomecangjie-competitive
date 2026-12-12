@@ -22,7 +22,7 @@ const { oj, ojDisplayName, activePid, problems } = Astro.props;
         const isActive = p.pid === activePid;
         return (
           <a
-            href={`/${oj}/solution/${p.pid}`}
+            href={`/${oj}/solution/${p.pid}/`}
             class="ps-nav__item"
             class:list={[{ 'ps-nav__item--active': isActive }]}
             aria-current={isActive ? 'page' : undefined}
@@ -41,7 +41,7 @@ const { oj, ojDisplayName, activePid, problems } = Astro.props;
     </a>
     {problems.map((p) => (
       <a
-        href={`/${oj}/solution/${p.pid}`}
+        href={`/${oj}/solution/${p.pid}/`}
         class="ps-nav__icon"
         class:list={[{ 'ps-nav__icon--active': p.pid === activePid }]}
         title={p.title}

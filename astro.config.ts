@@ -7,6 +7,7 @@ import cangjieGrammar from './src/grammars/cangjie.json';
 
 export default defineConfig({
   site: 'https://competitive.awesomecangjie.com',
+  trailingSlash: 'always',
   vite: {
     plugins: [tailwindcss()],
   },

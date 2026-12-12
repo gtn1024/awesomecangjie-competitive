@@ -9,7 +9,7 @@ const { oj, pagination } = Astro.props;
 const { items, page, totalPages } = pagination;
 const platformUrl = `/${oj}/`;
 const pageUrl = (target: number) =>
-  target === 1 ? platformUrl : `${platformUrl}page/${target}`;
+  target === 1 ? platformUrl : `${platformUrl}page/${target}/`;
 
 const firstNearbyPage = Math.max(2, Math.min(page - 1, totalPages - 3));
 const lastNearbyPage = Math.min(totalPages - 1, firstNearbyPage + 2);
@@ -30,7 +30,7 @@ if (totalPages > 1) visiblePages.push(totalPages);
       {items.map((p) => (
         <li>
           <a
-            href={`/${oj}/solution/${p.pid}`}
+            href={`/${oj}/solution/${p.pid}/`}
             class="group flex items-baseline gap-3 rounded-[var(--radius-tag)] px-3 py-2.5 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px"
           >
             <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
@@ -114,7 +114,7 @@ if (totalPages > 1) visiblePages.push(totalPages);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const target = pageInput.valueAsNumber;
-      window.location.assign(target === 1 ? platformUrl : `${platformUrl}page/${target}`);
+      window.location.assign(target === 1 ? platformUrl : `${platformUrl}page/${target}/`);
     });
     form.hidden = false;
   }
