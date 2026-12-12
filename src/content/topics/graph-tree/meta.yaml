@@ -1,0 +1,55 @@
+slug: graph-tree
+order: 3
+tags:
+  - 图论
+  - 树
+  - 最短路
+  - 分层图
+  - BFS
+  - DFS
+  - 并查集
+  - LCA
+  - 倍增
+  - 拓扑排序
+  - 拓扑排序计数
+  - 二分图
+  - Kruskal 重构树
+  - 图结构
+groups:
+  - title: 最短路与分层图
+    description: Dijkstra、多源与状态拆点分层图最短路。
+    tags:
+      - 最短路
+      - 分层图
+  - title: 并查集与连通性
+    description: 路径压缩并查集、连通块维护与 Kruskal 重构树。
+    tags:
+      - 并查集
+      - Kruskal 重构树
+  - title: 树上算法与 LCA / 倍增
+    description: 树的遍历、树上倍增、最近公共祖先（LCA）及树上结构维护。
+    tags:
+      - 树
+      - LCA
+      - 倍增
+  - title: 拓扑排序、二分图与搜索
+    description: DAG 拓扑序、二分图判定及 BFS/DFS 遍历模型。
+    tags:
+      - 拓扑排序
+      - 拓扑排序计数
+      - 二分图
+      - BFS
+      - DFS
+fallbackGroupTitle: 综合图论
+featured:
+  - key: dmy/24
+    note: 综合建图与手写二叉堆实现 Dijkstra 最短路，展示仓颉无内置优先队列时的标准写法。
+  - key: dmy/164
+    note: 分层图最短路经典题，体现状态打包建图的思路。
+  - key: dmy/189
+    note: 离线前缀/后缀合并结合非递归路径压缩并查集，代码极简稳定。
+  - key: dmy/249
+    note: 树上 DFS 与换根统计代表题，展示仓颉邻接表存树技巧。
+relatedTopics:
+  - dp
+  - range-query

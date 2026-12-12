@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import ProblemLayout from '../../../../layouts/ProblemLayout.astro';
 import { groupProblemsByOj, loadProblemViews, relatedProblems, type ProblemView } from '../../../../lib/problem';
+import { loadTopicViews, topicsForProblem } from '../../../../lib/topic';
 
 export async function getStaticPaths() {
   const views = await loadProblemViews('en');
@@ -16,14 +17,19 @@ interface Props {
 }
 
 const { view } = Astro.props;
-const allViews = await loadProblemViews('en');
+const [allViews, zhViews] = await Promise.all([
+  loadProblemViews('en'),
+  loadProblemViews('zh-CN'),
+]);
+const allTopics = await loadTopicViews('zh-CN', zhViews);
 const byOj = groupProblemsByOj(allViews);
 const ojProblems = byOj.get(view.oj) ?? [];
 const related = relatedProblems(view, allViews, 5);
+const problemTopics = topicsForProblem(view, allTopics);
 
 const Content = (await render(view.entry)).Content;
 ---
 
-<ProblemLayout view={view} ojProblems={ojProblems} related={related}>
+<ProblemLayout view={view} ojProblems={ojProblems} related={related} topics={problemTopics}>
   {Content && <Content />}
 </ProblemLayout>

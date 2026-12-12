@@ -1,0 +1,60 @@
+slug: dp
+order: 1
+tags:
+  - 动态规划
+  - 线性 DP
+  - 树形 DP
+  - 区间 DP
+  - 数位 DP
+  - 换根 DP
+  - 背包
+  - 背包 DP
+  - 完全背包
+  - 状压 DP
+  - 单调队列优化 DP
+  - 差分优化 DP
+  - 环形 DP
+  - 递推
+groups:
+  - title: 树形与换根 DP
+    description: 树上自底向上统计子树信息，以及两次遍历求全树答案的换根套路。
+    tags:
+      - 树形 DP
+      - 换根 DP
+  - title: 背包问题
+    description: 01 背包、完全背包及倒序/正序滚动压缩状态空间。
+    tags:
+      - 背包
+      - 背包 DP
+      - 完全背包
+  - title: 区间 DP
+    description: 按区间长度从小到大枚举断点，合并左右子区间状态。
+    tags:
+      - 区间 DP
+  - title: 数位与状压 DP
+    description: 按位限制上界或使用二进制位掩码压缩小规模集合状态。
+    tags:
+      - 数位 DP
+      - 状压 DP
+  - title: 线性 DP 与递推
+    description: 前缀状态转移、环形展开、单调队列与差分优化等线性模型。
+    tags:
+      - 线性 DP
+      - 单调队列优化 DP
+      - 差分优化 DP
+      - 环形 DP
+      - 递推
+fallbackGroupTitle: 综合动态规划
+featured:
+  - key: dmy/554
+    note: 线性 DP 入门范例，适合熟悉仓颉二维与滚动数组初始化写法。
+  - key: dmy/17
+    note: 经典树上分组背包，示范仓颉 `Array<ArrayList<Int64>>` 建树与二维数组合并。
+  - key: dmy/377
+    note: 区间 DP 典型状态设计与枚举顺序模板。
+  - key: dmy/371
+    note: 数位 DP 模板题，展示 `tight` 上界状态在仓颉中的清晰拆解。
+relatedTopics:
+  - range-query
+  - graph-tree
+  - binary-search

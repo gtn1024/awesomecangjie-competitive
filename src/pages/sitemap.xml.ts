@@ -8,6 +8,7 @@ import {
   loadAllProblemViews,
 } from '../lib/problem';
 import { SITE_URL, canonicalUrl } from '../lib/seo';
+import { loadTopicViews } from '../lib/topic';
 
 function escapeXml(value: string): string {
   return value
@@ -33,13 +34,22 @@ export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(SITE_URL);
   const allViews = await loadAllProblemViews();
   const zhViews = allViews.filter((v) => v.locale === DEFAULT_LOCALE);
+  const topics = await loadTopicViews(DEFAULT_LOCALE, zhViews);
   const byOj = groupProblemsByOj(zhViews);
   const byTag = groupProblemsByTag(zhViews);
 
   const entries: SitemapEntry[] = [
     { loc: canonicalUrl('/', base) },
+    { loc: canonicalUrl('/topics/', base) },
     { loc: canonicalUrl('/tags/', base) },
   ];
+
+  for (const topic of topics) {
+    entries.push({
+      loc: canonicalUrl(`/topics/${topic.slug}/`, base),
+      lastmod: topic.lastmod?.toISOString().slice(0, 10),
+    });
+  }
 
   for (const [oj, list] of byOj) {
     if (list.length === 0) continue;

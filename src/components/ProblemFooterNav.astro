@@ -1,5 +1,6 @@
 ---
 import type { ProblemView } from '../lib/problem';
+import type { TopicView } from '../lib/topic';
 import { getOjDisplayName } from '../adapters/types';
 import { UI_TEXT, localePath, translateDifficulty, type Locale } from '../lib/i18n';
 
@@ -8,14 +9,15 @@ interface Props {
   prev?: ProblemView;
   next?: ProblemView;
   related: ProblemView[];
+  topics?: TopicView[];
 }
 
-const { locale, prev, next, related } = Astro.props;
+const { locale, prev, next, related, topics = [] } = Astro.props;
 const ui = UI_TEXT[locale];
 const hasNeighbors = Boolean(prev || next);
 ---
 
-{(hasNeighbors || related.length > 0) && (
+{(hasNeighbors || related.length > 0 || topics.length > 0) && (
   <footer class="mt-12 pt-6 border-t space-y-8" style="border-color: var(--border);">
     {hasNeighbors && (
       <nav aria-label="上下题导航" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -53,6 +55,28 @@ const hasNeighbors = Boolean(prev || next);
           </a>
         )}
       </nav>
+    )}
+
+    {topics.length > 0 && (
+      <section aria-labelledby="problem-topics-heading">
+        <h2 id="problem-topics-heading" class="font-mono text-sm font-semibold mb-2.5" style="color: var(--text);">
+          {ui.belongsToTopics}
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {topics.map((topic) => (
+            <a
+              href={`/topics/${topic.slug}/`}
+              class="inline-flex items-baseline gap-1.5 rounded-[var(--radius-tag)] border px-2.5 py-1 text-xs transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--color-accent)]"
+              style="border-color: var(--border); background: var(--bg-elevated); color: var(--text); text-decoration: none;"
+            >
+              <span>{topic.shortTitle}</span>
+              <span class="font-mono text-[11px]" style="color: var(--text-faint);">
+                {topic.problems.length} 题
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
     )}
 
     {related.length > 0 && (

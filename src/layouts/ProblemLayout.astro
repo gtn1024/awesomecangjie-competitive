@@ -1,6 +1,7 @@
 ---
 import path from 'node:path';
 import type { ProblemView } from '../lib/problem';
+import type { TopicView } from '../lib/topic';
 import { getOjDisplayName } from '../adapters/types';
 import {
   DEFAULT_LOCALE,
@@ -22,8 +23,9 @@ interface Props {
   view: ProblemView;
   ojProblems: ProblemView[];
   related?: ProblemView[];
+  topics?: TopicView[];
 }
-const { view, ojProblems, related = [] } = Astro.props;
+const { view, ojProblems, related = [], topics = [] } = Astro.props;
 const currentIndex = ojProblems.findIndex((p) => p.pid === view.pid);
 const prevProblem = currentIndex > 0 ? ojProblems[currentIndex - 1] : undefined;
 const nextProblem =
@@ -169,7 +171,7 @@ const alternates =
           <li class="flex gap-1.5">
             {view.tags.map((tag) => (
               <a
-                href={`/tags/${tag}/`}
+                href={`/tags/${encodeURIComponent(tag)}/`}
                 class="rounded-[var(--radius-tag)] px-1.5 py-0.5 transition-colors hover:bg-[var(--bg-hover)]"
                 style="background: var(--bg-elevated); color: var(--text-dim); text-decoration: none;"
               >
@@ -192,6 +194,7 @@ const alternates =
       prev={prevProblem}
       next={nextProblem}
       related={related}
+      topics={topics}
     />
   </article>
 </SidebarLayout>

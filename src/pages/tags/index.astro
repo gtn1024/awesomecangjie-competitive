@@ -29,7 +29,7 @@ const jsonLd = buildCollectionJsonLd('算法标签', description, pageUrl, [
     {tags.map(([tag, list]) => (
       <li>
         <a
-          href={`/tags/${tag}/`}
+          href={`/tags/${encodeURIComponent(tag)}/`}
           class="inline-flex items-baseline gap-1.5 rounded-[var(--radius-tag)] px-2 py-1 transition-colors hover:bg-[var(--bg-hover)]"
           style="background: var(--bg-elevated); color: var(--text-dim);"
         >

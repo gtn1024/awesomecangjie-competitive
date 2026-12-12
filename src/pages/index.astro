@@ -2,11 +2,13 @@
 import { listOjs } from '../adapters/registry';
 import { loadProblemViews, groupProblemsByTag, recentSolutions } from '../lib/problem';
 import { SITE_URL, buildWebsiteJsonLd, canonicalUrl } from '../lib/seo';
+import { loadTopicViews } from '../lib/topic';
 import SidebarLayout from '../layouts/SidebarLayout.astro';
 import RecentSolutions from '../components/RecentSolutions.astro';
 import TagCloud from '../components/TagCloud.astro';
 
 const problems = await loadProblemViews('zh-CN');
+const topics = await loadTopicViews('zh-CN', problems);
 const byTag = groupProblemsByTag(problems);
 const tagCounts = new Map([...byTag.entries()].map(([tag, list]) => [tag, list.length]));
 const recent = recentSolutions(problems);
@@ -37,6 +39,38 @@ const jsonLd = buildWebsiteJsonLd(siteRoot);
     </div>
     <hr class="mt-6 border-0 border-t" style="border-color: var(--border);" />
   </header>
+
+  {topics.length > 0 && (
+    <section class="mb-12">
+      <h2 class="mb-4 flex items-baseline gap-2">
+        <span class="text-lg font-semibold" style="color: var(--text);">算法专题</span>
+        <a href="/topics/" class="font-mono text-xs transition-colors hover:text-[var(--color-accent)]" style="color: var(--text-faint);">
+          全部 →
+        </a>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {topics.map((topic) => (
+          <a
+            href={`/topics/${topic.slug}/`}
+            class="group flex flex-col gap-1 rounded-[var(--radius-card)] border px-3.5 py-3 transition-colors hover:bg-[var(--bg-hover)]"
+            style="border-color: var(--border); background: var(--bg-elevated); text-decoration: none;"
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-sm font-semibold group-hover:text-[var(--color-accent)] transition-colors" style="color: var(--text);">
+                {topic.shortTitle}
+              </span>
+              <span class="font-mono text-xs shrink-0 tabular-nums" style="color: var(--color-accent);">
+                {topic.problems.length} 题
+              </span>
+            </div>
+            <p class="text-xs leading-relaxed line-clamp-2" style="color: var(--text-dim);">
+              {topic.summary}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="mb-12">
     <h2 class="mb-4 flex items-baseline gap-2">

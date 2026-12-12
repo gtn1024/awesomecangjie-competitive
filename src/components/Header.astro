@@ -20,9 +20,11 @@ const isProblemsActive = adapters.some(
     pathname.startsWith(`/${a.id}/solution/`) ||
     pathname.startsWith(`/en/${a.id}/solution/`),
 );
+const isTopicsActive = pathname === '/topics/' || pathname.startsWith('/topics/');
 const isTagsActive = pathname === '/tags/' || pathname.startsWith('/tags/');
 
 const problemsLabel = lang === 'en' ? 'Problems' : '题库';
+const topicsLabel = lang === 'en' ? 'Topics' : '专题';
 const tagsLabel = lang === 'en' ? 'Tags' : '标签';
 ---
 
@@ -59,6 +61,14 @@ const tagsLabel = lang === 'en' ? 'Tags' : '标签';
           style={isProblemsActive ? 'color: var(--color-accent);' : 'color: var(--text-dim);'}
         >
           {problemsLabel}
+        </a>
+        <a
+          href="/topics/"
+          aria-current={isTopicsActive ? 'page' : undefined}
+          class="transition-colors hover:text-[var(--text)]"
+          style={isTopicsActive ? 'color: var(--color-accent);' : 'color: var(--text-dim);'}
+        >
+          {topicsLabel}
         </a>
         <a
           href="/tags/"

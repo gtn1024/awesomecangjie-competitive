@@ -34,6 +34,7 @@ export interface UiStrings {
   prevProblem: string;
   nextProblem: string;
   relatedProblems: string;
+  belongsToTopics: string;
 }
 
 export const UI_TEXT: Record<Locale, UiStrings> = {
@@ -55,6 +56,7 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
     prevProblem: '上一题',
     nextProblem: '下一题',
     relatedProblems: '相关题目',
+    belongsToTopics: '所属专题',
   },
   en: {
     home: 'Home',
@@ -74,6 +76,7 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
     prevProblem: 'Previous',
     nextProblem: 'Next',
     relatedProblems: 'Related Problems',
+    belongsToTopics: 'Topics',
   },
 };
 

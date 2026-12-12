@@ -1,0 +1,38 @@
+slug: binary-search
+order: 5
+tags:
+  - 二分
+  - 二分答案
+  - 双指针
+  - 滑动窗口
+  - 折半枚举
+  - 单调栈
+  - 单调队列
+groups:
+  - title: 二分查找与二分答案
+    description: 整数/实数二分边界模板、单调性判定与值域二分答案。
+    tags:
+      - 二分
+      - 二分答案
+  - title: 双指针与滑动窗口
+    description: 尺取法维护合法区间与定长/变长滑动窗口最值统计。
+    tags:
+      - 双指针
+      - 滑动窗口
+  - title: 单调栈、单调队列与折半枚举
+    description: 线性求左右最近更大/更小元素、队列维护窗口极值与 Meet-in-the-Middle。
+    tags:
+      - 单调栈
+      - 单调队列
+      - 折半枚举
+fallbackGroupTitle: 综合单调性与二分
+featured:
+  - key: dmy/56
+    note: 入门二分边界模板题，演示整数二分防死循环与防溢出的标准写法。
+  - key: dmy/30
+    note: 排序 + 折半枚举 + 二分查表，展示 `std.sort.*` 与手写 `lowerBound` 的配合。
+  - key: dmy/5
+    note: 双指针与二分结合维护区间合法性，适合练习区间单调性维护。
+relatedTopics:
+  - range-query
+  - dp

@@ -154,21 +154,39 @@ export function buildProblemJsonLd(
   return [article, breadcrumbs];
 }
 
+export interface CollectionItemEntry {
+  name: string;
+  url: string;
+}
+
 export function buildCollectionJsonLd(
   name: string,
   description: string,
   pageUrl: string,
   breadcrumbs: BreadcrumbItem[],
+  items?: CollectionItemEntry[],
 ): Record<string, unknown>[] {
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name,
-      description,
-      url: pageUrl,
-      inLanguage: 'zh-CN',
-    },
-    buildBreadcrumbJsonLd(breadcrumbs),
-  ];
+  const collection: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: pageUrl,
+    inLanguage: 'zh-CN',
+  };
+
+  if (items && items.length > 0) {
+    collection.mainEntity = {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.slice(0, 30).map((it, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: it.name,
+        url: it.url,
+      })),
+    };
+  }
+
+  return [collection, buildBreadcrumbJsonLd(breadcrumbs)];
 }

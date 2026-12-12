@@ -1,0 +1,345 @@
+---
+import { render } from 'astro:content';
+import SidebarLayout from '../../layouts/SidebarLayout.astro';
+import { getOjDisplayName } from '../../adapters/types';
+import { getDifficultyTier, loadProblemViews } from '../../lib/problem';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { loadTopicViews, type TopicView } from '../../lib/topic';
+
+export async function getStaticPaths() {
+  const allProblems = await loadProblemViews('zh-CN');
+  const topics = await loadTopicViews('zh-CN', allProblems);
+  return topics.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic, allTopics: topics },
+  }));
+}
+
+interface Props {
+  topic: TopicView;
+  allTopics: TopicView[];
+}
+
+const { topic, allTopics } = Astro.props;
+const Content = (await render(topic.entry)).Content;
+
+const topicBySlug = new Map(allTopics.map((t) => [t.slug, t]));
+const relatedTopics = topic.relatedTopicSlugs
+  .map((s) => topicBySlug.get(s))
+  .filter((t): t is TopicView => Boolean(t));
+
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const markdownUrl = new URL(`/topics/${topic.slug}.md`, siteBase).href;
+
+const listItems = (
+  topic.featured.length > 0
+    ? topic.featured.map((f) => f.problem)
+    : topic.problems.slice(0, 30)
+).map((p) => ({
+  name: `${getOjDisplayName(p.adapter, p.locale)} #${p.pid} ${p.title}`,
+  url: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, siteBase),
+}));
+
+const jsonLd = buildCollectionJsonLd(
+  topic.title,
+  topic.description,
+  pageUrl,
+  [
+    { name: '首页', url: canonicalUrl('/', siteBase) },
+    { name: '专题', url: canonicalUrl('/topics/', siteBase) },
+    { name: topic.shortTitle, url: pageUrl },
+  ],
+  listItems,
+);
+---
+
+<SidebarLayout
+  title={`${topic.title} · Awesome Cangjie`}
+  description={topic.description}
+  markdownUrl={markdownUrl}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="mb-8">
+      <nav aria-label="面包屑导航" class="font-mono text-xs mb-3 flex flex-wrap items-center gap-1.5" style="color: var(--text-faint);">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/topics/" class="hover:text-[var(--color-accent)] transition-colors">专题</a>
+        <span aria-hidden="true">/</span>
+        <span style="color: var(--text-dim);">{topic.shortTitle}</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold tracking-tight mb-3" style="color: var(--text);">
+        {topic.title}
+      </h1>
+
+      <p class="text-sm leading-relaxed mb-4" style="color: var(--text-dim);">
+        {topic.summary}
+      </p>
+
+      <div class="font-mono text-xs flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3" style="color: var(--text-faint);">
+        <span style="color: var(--color-accent);">{topic.problems.length} 题</span>
+        <span>·</span>
+        <span>Cangjie 1.0.5</span>
+        {topic.lastmod && (
+          <>
+            <span>·</span>
+            <span>更新于 <time datetime={topic.lastmod.toISOString().slice(0, 10)}>{topic.lastmod.toISOString().slice(0, 10)}</time></span>
+          </>
+        )}
+      </div>
+
+      <ul class="flex flex-wrap gap-1.5" aria-label="聚合标签">
+        {topic.tags.map((tag) => (
+          <li>
+            <a
+              href={`/tags/${encodeURIComponent(tag)}/`}
+              class="inline-block font-mono text-[11px] rounded-[var(--radius-tag)] px-1.5 py-0.5 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--color-accent)]"
+              style="background: var(--bg-elevated); color: var(--text-dim); text-decoration: none;"
+            >
+              {tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <hr class="mt-5 border-0 border-t" style="border-color: var(--border);" />
+    </header>
+
+    <section class="problem__body mb-10">
+      {Content && <Content />}
+    </section>
+
+    {topic.featured.length > 0 && (
+      <section class="mb-10" aria-labelledby="topic-featured-heading">
+        <h2 id="topic-featured-heading" class="font-mono text-base font-semibold mb-3 pb-1.5 border-b" style="color: var(--text); border-color: var(--border);">
+          精选代表题
+        </h2>
+        <ul class="space-y-2">
+          {topic.featured.map(({ problem: p, note }) => (
+            <li>
+              <a
+                href={`/${p.oj}/solution/${p.pid}/`}
+                class="group block rounded-[var(--radius-card)] border px-3.5 py-2.5 transition-colors hover:bg-[var(--bg-hover)]"
+                style="border-color: var(--border); background: var(--bg-elevated); text-decoration: none;"
+              >
+                <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <span class="font-mono text-xs shrink-0 tabular-nums" style="color: var(--color-accent);">
+                    {getOjDisplayName(p.adapter, p.locale)}#{p.pid}
+                  </span>
+                  <span class="text-sm font-medium group-hover:text-[var(--color-accent)] transition-colors" style="color: var(--text);">
+                    {p.title}
+                  </span>
+                  {p.difficulty && (
+                    <span class="font-mono text-xs ml-auto shrink-0" style="color: var(--text-faint);">
+                      {p.difficulty}
+                    </span>
+                  )}
+                </div>
+                <p class="mt-1 text-xs leading-relaxed" style="color: var(--text-dim);">
+                  {note}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="scroll-mt-20" aria-labelledby="topic-list-heading" data-topic-list-root>
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 pb-1.5 border-b" style="border-color: var(--border);">
+        <h2 id="topic-list-heading" class="font-mono text-base font-semibold" style="color: var(--text);">
+          分级题单
+        </h2>
+        <span class="font-mono text-xs" style="color: var(--text-faint);" data-topic-visible-total>
+          共 {topic.problems.length} 题
+        </span>
+      </div>
+
+      {topic.difficultyCounts.length > 0 && (
+        <div class="flex flex-wrap items-center gap-1.5 mb-6 font-mono text-xs" role="group" aria-label="按难度筛选">
+          <button
+            type="button"
+            class="diff-chip"
+            data-topic-diff=""
+            aria-pressed="true"
+          >
+            全部 <span class="diff-chip__count">{topic.problems.length}</span>
+          </button>
+          {topic.difficultyCounts.map(({ tier, count }) => (
+            <button
+              type="button"
+              class="diff-chip"
+              data-topic-diff={tier}
+              aria-pressed="false"
+            >
+              {tier} <span class="diff-chip__count">{count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div class="space-y-7">
+        {topic.groups.map((group) => (
+          <section data-topic-group>
+            <div class="flex items-baseline gap-2 mb-2">
+              <h3 class="font-mono text-sm font-semibold" style="color: var(--text);">
+                {group.title}
+              </h3>
+              <span class="font-mono text-xs" style="color: var(--text-faint);" data-group-count>
+                {group.items.length}
+              </span>
+            </div>
+            {group.description && (
+              <p class="text-xs mb-2.5" style="color: var(--text-dim);">
+                {group.description}
+              </p>
+            )}
+            <ul class="space-y-1">
+              {group.items.map((p) => {
+                const tier = getDifficultyTier(p.difficulty) ?? '';
+                return (
+                  <li data-topic-problem data-tier={tier}>
+                    <a
+                      href={`/${p.oj}/solution/${p.pid}/`}
+                      class="group flex items-baseline gap-2.5 rounded-[var(--radius-tag)] px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px"
+                    >
+                      <span
+                        class="font-mono text-xs shrink-0 min-w-[5.25rem] tabular-nums transition-colors group-hover:text-[var(--color-accent)]"
+                        style="color: var(--text-faint);"
+                      >
+                        {getOjDisplayName(p.adapter, p.locale)}#{p.pid}
+                      </span>
+                      <span class="text-sm flex-1 min-w-0 truncate" style="color: var(--text);">
+                        {p.title}
+                      </span>
+                      {p.tags.slice(0, 2).map((tag) => (
+                        <span
+                          class="hidden sm:inline font-mono text-[11px] px-1.5 py-0.5 rounded-[var(--radius-tag)] shrink-0"
+                          style="background: var(--bg-elevated); color: var(--text-dim);"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {p.difficulty && (
+                        <span class="font-mono text-xs shrink-0" style="color: var(--text-faint);">
+                          {p.difficulty}
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p class="font-mono text-sm py-4" style="color: var(--text-faint);" data-topic-empty hidden>
+        暂无符合该难度的题目
+      </p>
+    </section>
+
+    {relatedTopics.length > 0 && (
+      <footer class="mt-12 pt-6 border-t" style="border-color: var(--border);">
+        <h2 class="font-mono text-sm font-semibold mb-3" style="color: var(--text);">
+          相关专题
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {relatedTopics.map((rel) => (
+            <a
+              href={`/topics/${rel.slug}/`}
+              class="group flex flex-col gap-1 rounded-[var(--radius-card)] border px-3.5 py-2.5 transition-colors hover:bg-[var(--bg-hover)]"
+              style="border-color: var(--border); text-decoration: none;"
+            >
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-sm font-medium group-hover:text-[var(--color-accent)] transition-colors" style="color: var(--text);">
+                  {rel.shortTitle}
+                </span>
+                <span class="font-mono text-xs shrink-0" style="color: var(--text-faint);">
+                  {rel.problems.length} 题
+                </span>
+              </div>
+              <span class="text-xs truncate" style="color: var(--text-dim);">
+                {rel.summary}
+              </span>
+            </a>
+          ))}
+        </div>
+      </footer>
+    )}
+  </article>
+</SidebarLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-topic-list-root]');
+  if (root) {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-topic-diff]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-topic-group]')];
+    const totalEl = root.querySelector<HTMLElement>('[data-topic-visible-total]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-topic-empty]');
+
+    const applyTier = (selectedTier: string) => {
+      for (const chip of chips) {
+        chip.setAttribute('aria-pressed', String((chip.dataset.topicDiff ?? '') === selectedTier));
+      }
+
+      let visibleTotal = 0;
+      for (const group of groups) {
+        const items = [...group.querySelectorAll<HTMLElement>('[data-topic-problem]')];
+        let visibleInGroup = 0;
+        for (const item of items) {
+          const match = !selectedTier || (item.dataset.tier ?? '') === selectedTier;
+          item.hidden = !match;
+          if (match) visibleInGroup += 1;
+        }
+        visibleTotal += visibleInGroup;
+        group.hidden = visibleInGroup === 0;
+        const countEl = group.querySelector<HTMLElement>('[data-group-count]');
+        if (countEl) countEl.textContent = String(visibleInGroup);
+      }
+
+      if (totalEl) totalEl.textContent = `共 ${visibleTotal} 题`;
+      if (emptyEl) emptyEl.hidden = visibleTotal > 0;
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        applyTier(chip.dataset.topicDiff ?? '');
+      });
+    }
+  }
+</script>
+
+<style>
+  .diff-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tag);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .diff-chip:hover {
+    background-color: var(--bg-hover);
+    color: var(--text);
+  }
+  .diff-chip[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background-color: var(--bg-elevated);
+    color: var(--color-accent);
+  }
+  .diff-chip__count {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+  }
+  .diff-chip[aria-pressed='true'] .diff-chip__count {
+    color: var(--color-accent);
+    opacity: 0.85;
+  }
+</style>

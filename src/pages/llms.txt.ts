@@ -13,10 +13,12 @@ import {
   SITE_URL,
   canonicalUrl,
 } from '../lib/seo';
+import { loadTopicViews } from '../lib/topic';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(SITE_URL);
   const problems = await loadProblemViews('zh-CN');
+  const topics = await loadTopicViews('zh-CN', problems);
   const byOj = groupProblemsByOj(problems);
   const byTag = groupProblemsByTag(problems);
   const adapters = listOjs().filter((a) => (byOj.get(a.id)?.length ?? 0) > 0);
@@ -35,9 +37,17 @@ export const GET: APIRoute = async ({ site }) => {
     `- GitHub 仓库: ${REPO_URL}`,
     `- 题解总数: ${problems.length}`,
     `- 支持 OJ: ${adapters.map((a) => `${a.displayName} (${a.id})`).join('、')}`,
+    `- 纯 Markdown 专题端点: ${canonicalUrl('/', base)}topics/{slug}.md`,
     `- 纯 Markdown 题解端点: ${canonicalUrl('/', base)}{oj}/solution/{pid}.md`,
     `- RSS 订阅: ${canonicalUrl('/rss.xml', base)}`,
     `- Sitemap: ${canonicalUrl('/sitemap.xml', base)}`,
+    '',
+    '## 核心算法专题',
+    '',
+    ...topics.map(
+      (t) =>
+        `- [${t.title}](${new URL(`/topics/${t.slug}.md`, base).href}): ${t.problems.length} 题 — ${t.summary}`,
+    ),
     '',
     '## OJ 题库',
     '',

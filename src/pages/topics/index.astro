@@ -1,0 +1,94 @@
+---
+import SidebarLayout from '../../layouts/SidebarLayout.astro';
+import { loadProblemViews } from '../../lib/problem';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { loadTopicViews } from '../../lib/topic';
+
+const allProblems = await loadProblemViews('zh-CN');
+const topics = await loadTopicViews('zh-CN', allProblems);
+
+const coveredKeys = new Set<string>();
+for (const topic of topics) {
+  for (const p of topic.problems) {
+    coveredKeys.add(`${p.oj}/${p.pid}`);
+  }
+}
+
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const description = `仓颉语言（Cangjie）算法竞赛核心专题汇总，覆盖 ${topics.length} 个算法模块、共 ${coveredKeys.size} 道 AC 题解，含写法要点、避坑指南与分级题单。`;
+const jsonLd = buildCollectionJsonLd(
+  '算法专题 · 仓颉竞赛题解',
+  description,
+  pageUrl,
+  [
+    { name: '首页', url: canonicalUrl('/', siteBase) },
+    { name: '专题', url: pageUrl },
+  ],
+  topics.map((t) => ({
+    name: t.title,
+    url: canonicalUrl(`/topics/${t.slug}/`, siteBase),
+  })),
+);
+---
+
+<SidebarLayout
+  title="算法专题 · 仓颉竞赛题解 · Awesome Cangjie"
+  description={description}
+  jsonLd={jsonLd}
+>
+  <header class="mb-8">
+    <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text);">
+      算法专题
+    </h1>
+    <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-dim);">
+      按算法知识体系聚合仓颉（Cangjie 1.0.5）竞赛写法要点、常见踩坑与由易到难的 AC 题单。
+    </p>
+    <p class="mt-1.5 font-mono text-xs" style="color: var(--text-faint);">
+      {topics.length} 个专题 · 覆盖 {coveredKeys.size} / {allProblems.length} 题
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    {topics.map((topic) => (
+      <a
+        href={`/topics/${topic.slug}/`}
+        class="group flex flex-col justify-between gap-3 rounded-[var(--radius-card)] border p-4 transition-colors hover:bg-[var(--bg-hover)]"
+        style="border-color: var(--border); background: var(--bg-elevated); text-decoration: none;"
+      >
+        <div>
+          <div class="flex items-baseline justify-between gap-2 mb-1.5">
+            <h2
+              class="text-base font-semibold tracking-tight group-hover:text-[var(--color-accent)] transition-colors"
+              style="color: var(--text);"
+            >
+              {topic.shortTitle}
+            </h2>
+            <span class="font-mono text-xs shrink-0 tabular-nums" style="color: var(--color-accent);">
+              {topic.problems.length} 题
+            </span>
+          </div>
+          <p class="text-xs leading-relaxed line-clamp-2" style="color: var(--text-dim);">
+            {topic.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          {topic.tags.slice(0, 4).map((tag) => (
+            <span
+              class="font-mono text-[11px] px-1.5 py-0.5 rounded-[var(--radius-tag)] border"
+              style="border-color: var(--border); color: var(--text-faint);"
+            >
+              {tag}
+            </span>
+          ))}
+          {topic.tags.length > 4 && (
+            <span class="font-mono text-[11px] px-1 py-0.5" style="color: var(--text-faint);">
+              +{topic.tags.length - 4}
+            </span>
+          )}
+        </div>
+      </a>
+    ))}
+  </div>
+</SidebarLayout>

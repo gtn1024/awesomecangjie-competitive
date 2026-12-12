@@ -1,4 +1,5 @@
 import type { ProblemView } from './problem';
+import type { TopicView } from './topic';
 import { getOjDisplayName } from '../adapters/types';
 import { expandCodeIncludesInMarkdown } from './includeCode';
 import { localePath, translateDifficulty } from './i18n';
@@ -71,4 +72,67 @@ export function renderProblemMarkdown(view: ProblemView, siteBase: URL): string 
   );
   const body = unwrapDetailsBlocks(expanded);
   return `# ${view.title}\n\n${metaLines.join('\n')}\n\n${body}\n`;
+}
+
+export function renderTopicMarkdown(topic: TopicView, siteBase: URL): string {
+  const webUrl = canonicalUrl(`/topics/${topic.slug}/`, siteBase);
+  const diffSummary = topic.difficultyCounts
+    .map((d) => `${d.tier} ${d.count}`)
+    .join(' / ');
+
+  const metaLines: string[] = [
+    `- 专题简介: ${topic.summary}`,
+    `- 覆盖题数: ${topic.problems.length} 题`,
+  ];
+  if (diffSummary) {
+    metaLines.push(`- 难度分布: ${diffSummary}`);
+  }
+  metaLines.push(`- 涵盖标签: ${topic.tags.join(', ')}`);
+  metaLines.push(`- 网页版链接: ${webUrl}`);
+
+  const expanded = expandCodeIncludesInMarkdown(
+    topic.entry.body ?? '',
+    topic.entry.filePath,
+  );
+  const body = unwrapDetailsBlocks(expanded);
+
+  const sections: string[] = [
+    `# ${topic.title}`,
+    metaLines.join('\n'),
+    body,
+  ];
+
+  if (topic.featured.length > 0) {
+    const featLines = ['## 精选代表题', ''];
+    for (const { problem: p, note } of topic.featured) {
+      const mdUrl = new URL(`/${p.oj}/solution/${p.pid}.md`, siteBase).href;
+      const ojName = getOjDisplayName(p.adapter, p.locale);
+      const diff = p.difficulty ? ` (${p.difficulty})` : '';
+      featLines.push(`- [${ojName} #${p.pid} ${p.title}](${mdUrl})${diff}: ${note}`);
+    }
+    sections.push(featLines.join('\n'));
+  }
+
+  if (topic.groups.length > 0) {
+    const groupLines = ['## 分组题单', ''];
+    for (const group of topic.groups) {
+      groupLines.push(`### ${group.title} (${group.items.length})`, '');
+      if (group.description) {
+        groupLines.push(group.description, '');
+      }
+      for (const p of group.items) {
+        const mdUrl = new URL(`/${p.oj}/solution/${p.pid}.md`, siteBase).href;
+        const ojName = getOjDisplayName(p.adapter, p.locale);
+        const meta: string[] = [];
+        if (p.difficulty) meta.push(p.difficulty);
+        if (p.tags.length > 0) meta.push(p.tags.slice(0, 3).join('/'));
+        const suffix = meta.length > 0 ? ` (${meta.join(' · ')})` : '';
+        groupLines.push(`- [${ojName} #${p.pid} ${p.title}](${mdUrl})${suffix}`);
+      }
+      groupLines.push('');
+    }
+    sections.push(groupLines.join('\n').trimEnd());
+  }
+
+  return `${sections.filter(Boolean).join('\n\n')}\n`;
 }

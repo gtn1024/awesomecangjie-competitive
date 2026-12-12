@@ -1,0 +1,54 @@
+slug: range-query
+order: 2
+tags:
+  - 线段树
+  - 懒标记
+  - 树状数组
+  - 稀疏表
+  - 平衡树
+  - 分块
+  - 莫队
+  - 离散化
+  - 离线
+  - 离线查询
+  - 扫描线
+  - 逆序对
+groups:
+  - title: 线段树与懒标记
+    description: 支持区间维护、信息合并与懒标记下传的通用区间树结构。
+    tags:
+      - 线段树
+      - 懒标记
+  - title: 树状数组与逆序对
+    description: 轻量单点修改、前缀求和、树状数组二分与逆序对统计。
+    tags:
+      - 树状数组
+      - 逆序对
+  - title: ST 表、分块与平衡树
+    description: 静态 RMQ 稀疏表、根号分治与有序集合维护。
+    tags:
+      - 稀疏表
+      - 分块
+      - 平衡树
+  - title: 离线查询、离散化与扫描线
+    description: 排序离散化坐标、莫队与离线按时间/右端点回答查询。
+    tags:
+      - 离线
+      - 离线查询
+      - 离散化
+      - 扫描线
+      - 莫队
+fallbackGroupTitle: 其他区间数据结构
+featured:
+  - key: dmy/12
+    note: 树状数组经典进阶题，展示 `i & (-i)` 低位操作与树状数组上倍增二分。
+  - key: dmy/18
+    note: 坐标离散化 + 树状数组统计区间均值问题，仓颉数组写法的标准范例。
+  - key: dmy/60
+    note: 线段树维护仿射变换，演示扁平数组下标与元组返回值 `(Int64, Int64)`。
+  - key: dmy/215
+    note: 结合贪心与树状数组/线段树求最小逆序对的典型应用。
+relatedTopics:
+  - dp
+  - binary-search
+  - graph-tree

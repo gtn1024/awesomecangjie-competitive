@@ -1,0 +1,27 @@
+slug: string
+order: 6
+tags:
+  - 字符串
+  - 哈希
+groups:
+  - title: 字符串哈希与匹配
+    description: 多项式滚动哈希、前缀哈希切片对比与模式串匹配。
+    tags:
+      - 哈希
+  - title: 字符串处理与计数
+    description: ASCII 字节流扫描、字符频次统计与子串构造问题。
+    tags:
+      - 字符串
+fallbackGroupTitle: 综合字符串
+featured:
+  - key: dmy/31
+    note: 轻量字符串入门题，适合对比仓颉字节下标与字符遍历的写法。
+  - key: dmy/45
+    note: 字符串计数与频次统计范例。
+  - key: dmy/310
+    note: 结合 `HashMap<UInt8, Int64>` 与 `s[0]` 字节索引高效还原拼接顺序。
+  - key: dmy/207
+    note: 前缀和与字符串哈希综合应用，示范区间相等性 $O(1)$ 判定。
+relatedTopics:
+  - math-combinatorics
+  - binary-search

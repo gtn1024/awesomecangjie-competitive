@@ -5,9 +5,11 @@ import {
   groupProblemsByTag,
 } from '../../lib/problem';
 import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { loadTopicViews, topicsForTag } from '../../lib/topic';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 
 const allProblems = await loadProblemViews('zh-CN');
+const allTopics = await loadTopicViews('zh-CN', allProblems);
 
 export async function getStaticPaths() {
   const problems = await loadProblemViews('zh-CN');
@@ -21,6 +23,7 @@ export async function getStaticPaths() {
 const { tag } = Astro.props;
 const byTag = groupProblemsByTag(allProblems);
 const items = byTag.get(tag) ?? [];
+const parentTopics = topicsForTag(tag, allTopics);
 const noindex = items.length < MIN_INDEXABLE_TAG_COUNT;
 const description = `「${tag}」算法标签下的仓颉语言竞赛题解汇总，共 ${items.length} 题，包含思路分析、复杂度与完整仓颉实现。`;
 const siteBase = Astro.site ?? new URL(SITE_URL);
@@ -44,6 +47,24 @@ const jsonLd = buildCollectionJsonLd(`${tag} · 仓颉算法题解`, description
     <p class="mt-1 font-mono text-xs" style="color: var(--text-faint);">
       {items.length} 题
     </p>
+    {parentTopics.length > 0 && (
+      <div
+        class="mt-4 flex flex-wrap items-center gap-2 rounded-[var(--radius-card)] border px-3.5 py-2.5 text-xs"
+        style="border-color: var(--border); background: var(--bg-elevated); color: var(--text-dim);"
+      >
+        <span class="font-mono" style="color: var(--text-faint);">所属专题</span>
+        {parentTopics.map((topic) => (
+          <a
+            href={`/topics/${topic.slug}/`}
+            class="inline-flex items-center gap-1 font-medium hover:text-[var(--color-accent)] transition-colors"
+            style="color: var(--text);"
+          >
+            <span>{topic.title}</span>
+            <span aria-hidden="true" style="color: var(--color-accent);">→</span>
+          </a>
+        ))}
+      </div>
+    )}
   </header>
 
   {items.length === 0 ? (
