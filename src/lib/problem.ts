@@ -300,3 +300,54 @@ export function recentSolutions(
     })
     .slice(0, limit);
 }
+
+export function relatedProblems(
+  current: ProblemView,
+  pool: ProblemView[],
+  limit = 5,
+): ProblemView[] {
+  if (current.tags.length === 0) return [];
+
+  const tagFreq = new Map<string, number>();
+  for (const p of pool) {
+    for (const tag of p.tags) {
+      tagFreq.set(tag, (tagFreq.get(tag) ?? 0) + 1);
+    }
+  }
+
+  const currentTags = new Set(current.tags);
+  const currentTier = getDifficultyTier(current.difficulty);
+  const scored: Array<{ item: ProblemView; score: number }> = [];
+
+  for (const candidate of pool) {
+    if (candidate.oj === current.oj && candidate.pid === current.pid) continue;
+
+    let tagScore = 0;
+    for (const tag of candidate.tags) {
+      if (currentTags.has(tag)) {
+        const freq = tagFreq.get(tag) ?? 1;
+        tagScore += 1 / Math.log2(freq + 1);
+      }
+    }
+    if (tagScore === 0) continue;
+
+    let score = tagScore;
+    if (currentTier && getDifficultyTier(candidate.difficulty) === currentTier) {
+      score += 0.15;
+    }
+    if (candidate.oj === current.oj) {
+      score += 0.05;
+    }
+    scored.push({ item: candidate, score });
+  }
+
+  scored.sort(
+    (a, b) =>
+      b.score - a.score ||
+      (a.item.oj === b.item.oj
+        ? a.item.pid.localeCompare(b.item.pid, 'en', { numeric: true })
+        : a.item.oj.localeCompare(b.item.oj, 'en')),
+  );
+
+  return scored.slice(0, limit).map((s) => s.item);
+}

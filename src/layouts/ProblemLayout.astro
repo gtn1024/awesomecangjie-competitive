@@ -16,12 +16,20 @@ import {
 } from '../lib/seo';
 import SidebarLayout from './SidebarLayout.astro';
 import ProblemSidebar from '../components/ProblemSidebar.astro';
+import ProblemFooterNav from '../components/ProblemFooterNav.astro';
 
 interface Props {
   view: ProblemView;
   ojProblems: ProblemView[];
+  related?: ProblemView[];
 }
-const { view, ojProblems } = Astro.props;
+const { view, ojProblems, related = [] } = Astro.props;
+const currentIndex = ojProblems.findIndex((p) => p.pid === view.pid);
+const prevProblem = currentIndex > 0 ? ojProblems[currentIndex - 1] : undefined;
+const nextProblem =
+  currentIndex >= 0 && currentIndex + 1 < ojProblems.length
+    ? ojProblems[currentIndex + 1]
+    : undefined;
 const { adapter, locale } = view;
 const ojDisplayName = getOjDisplayName(adapter, locale);
 const ui = UI_TEXT[locale];
@@ -175,6 +183,13 @@ const alternates =
     <section class="problem__body" data-locale={locale}>
       <slot />
     </section>
+
+    <ProblemFooterNav
+      locale={locale}
+      prev={prevProblem}
+      next={nextProblem}
+      related={related}
+    />
   </article>
 </SidebarLayout>
 

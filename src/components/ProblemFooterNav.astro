@@ -1,0 +1,98 @@
+---
+import type { ProblemView } from '../lib/problem';
+import { UI_TEXT, localePath, translateDifficulty, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  prev?: ProblemView;
+  next?: ProblemView;
+  related: ProblemView[];
+}
+
+const { locale, prev, next, related } = Astro.props;
+const ui = UI_TEXT[locale];
+const hasNeighbors = Boolean(prev || next);
+---
+
+{(hasNeighbors || related.length > 0) && (
+  <footer class="mt-12 pt-6 border-t space-y-8" style="border-color: var(--border);">
+    {hasNeighbors && (
+      <nav aria-label="上下题导航" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {prev ? (
+          <a
+            href={localePath(locale, `/${prev.oj}/solution/${prev.pid}/`)}
+            rel="prev"
+            class="group flex flex-col gap-1 rounded-[var(--radius-card)] border px-3.5 py-2.5 transition-colors hover:bg-[var(--bg-hover)]"
+            style="border-color: var(--border); text-decoration: none;"
+          >
+            <span class="font-mono text-xs flex items-center gap-1" style="color: var(--text-faint);">
+              <span aria-hidden="true">←</span> {ui.prevProblem}
+            </span>
+            <span class="text-sm truncate group-hover:text-[var(--color-accent)] transition-colors" style="color: var(--text);">
+              <span class="font-mono" style="color: var(--color-accent);">#{prev.pid}</span> {prev.title}
+            </span>
+          </a>
+        ) : (
+          <div class="hidden sm:block" aria-hidden="true" />
+        )}
+
+        {next && (
+          <a
+            href={localePath(locale, `/${next.oj}/solution/${next.pid}/`)}
+            rel="next"
+            class="group flex flex-col gap-1 sm:items-end rounded-[var(--radius-card)] border px-3.5 py-2.5 transition-colors hover:bg-[var(--bg-hover)]"
+            style="border-color: var(--border); text-decoration: none;"
+          >
+            <span class="font-mono text-xs flex items-center gap-1" style="color: var(--text-faint);">
+              {ui.nextProblem} <span aria-hidden="true">→</span>
+            </span>
+            <span class="text-sm truncate max-w-full group-hover:text-[var(--color-accent)] transition-colors" style="color: var(--text);">
+              <span class="font-mono" style="color: var(--color-accent);">#{next.pid}</span> {next.title}
+            </span>
+          </a>
+        )}
+      </nav>
+    )}
+
+    {related.length > 0 && (
+      <section aria-labelledby="related-problems-heading">
+        <h2 id="related-problems-heading" class="font-mono text-sm font-semibold mb-3" style="color: var(--text);">
+          {ui.relatedProblems}
+        </h2>
+        <ul class="space-y-1">
+          {related.map((p) => (
+            <li>
+              <a
+                href={localePath(locale, `/${p.oj}/solution/${p.pid}/`)}
+                class="group flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[var(--radius-tag)] px-3 py-2 transition-colors hover:bg-[var(--bg-hover)]"
+              >
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded-[var(--radius-tag)] shrink-0" style="background: var(--bg-elevated); color: var(--text-faint);">
+                  {p.oj}
+                </span>
+                <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
+                  #{p.pid}
+                </span>
+                <span class="text-sm flex-1 min-w-0 truncate" style="color: var(--text);">
+                  {p.title}
+                </span>
+                {p.difficulty && (
+                  <span class="font-mono text-xs shrink-0" style="color: var(--text-faint);">
+                    {translateDifficulty(p.difficulty, locale)}
+                  </span>
+                )}
+                {p.tags.slice(0, 3).map((tag) => (
+                  <span
+                    class="hidden sm:inline font-mono text-[11px] px-1.5 py-0.5 rounded-[var(--radius-tag)] shrink-0"
+                    style="background: var(--bg-elevated); color: var(--text-dim);"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </footer>
+)}

@@ -30,6 +30,9 @@ export interface UiStrings {
   loading: string;
   solutionSuffix: string;
   languageLabel: string;
+  prevProblem: string;
+  nextProblem: string;
+  relatedProblems: string;
 }
 
 export const UI_TEXT: Record<Locale, UiStrings> = {
@@ -47,6 +50,9 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
     loading: '加载中...',
     solutionSuffix: '仓颉题解',
     languageLabel: '中文',
+    prevProblem: '上一题',
+    nextProblem: '下一题',
+    relatedProblems: '相关题目',
   },
   en: {
     home: 'Home',
@@ -62,6 +68,9 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
     loading: 'Loading...',
     solutionSuffix: 'Cangjie Solution',
     languageLabel: 'EN',
+    prevProblem: 'Previous',
+    nextProblem: 'Next',
+    relatedProblems: 'Related Problems',
   },
 };
 
