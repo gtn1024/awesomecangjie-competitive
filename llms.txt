@@ -14,7 +14,7 @@
 
 ## OJ 题库
 
-- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 624 题
+- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 624 题 (Cangjie 1.0.5)
 
 ## 核心算法标签
 
