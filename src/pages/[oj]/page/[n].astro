@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { toProblemView, groupProblemsByOj, assertOjRegistered, paginate } from '../../../lib/problem';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../../lib/seo';
 import SidebarLayout from '../../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../../components/OjSidebar.astro';
 import ProblemList from '../../../components/ProblemList.astro';
@@ -33,9 +34,16 @@ const page = Number(n);
 const fullList = byOj.get(oj!) ?? [];
 const pagination = paginate(fullList, page);
 const description = `${adapter.displayName}（${adapter.id}）仓颉语言算法竞赛题解目录第 ${pagination.page} 页（共 ${pagination.totalPages} 页，${pagination.total} 篇题解）。`;
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const jsonLd = buildCollectionJsonLd(`${adapter.displayName} 仓颉题解 · 第 ${page} 页`, description, pageUrl, [
+  { name: '首页', url: canonicalUrl('/', siteBase) },
+  { name: adapter.displayName, url: canonicalUrl(`/${oj}/`, siteBase) },
+  { name: `第 ${page} 页`, url: pageUrl },
+]);
 ---
 
-<SidebarLayout title={`${adapter.displayName} 仓颉题解 · 第 ${page} 页 · Awesome Cangjie`} description={description}>
+<SidebarLayout title={`${adapter.displayName} 仓颉题解 · 第 ${page} 页 · Awesome Cangjie`} description={description} jsonLd={jsonLd}>
   <Fragment slot="sidebar">
     <OjSidebar activeOj={oj} counts={byOj} />
   </Fragment>

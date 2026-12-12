@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { toProblemView, groupProblemsByTag, groupProblemsByOj } from '../../lib/problem';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../components/OjSidebar.astro';
 
@@ -10,9 +11,15 @@ const byOj = groupProblemsByOj(problems);
 const byTag = groupProblemsByTag(problems);
 const tags = [...byTag.entries()].sort((a, b) => b[1].length - a[1].length);
 const description = `按算法与数据结构标签浏览全部 ${tags.length} 个标签、共 ${problems.length} 篇仓颉语言竞赛题解。`;
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const jsonLd = buildCollectionJsonLd('算法标签', description, pageUrl, [
+  { name: '首页', url: canonicalUrl('/', siteBase) },
+  { name: '标签', url: pageUrl },
+]);
 ---
 
-<SidebarLayout title="算法标签 · 仓颉竞赛题解 · Awesome Cangjie" description={description}>
+<SidebarLayout title="算法标签 · 仓颉竞赛题解 · Awesome Cangjie" description={description} jsonLd={jsonLd}>
   <Fragment slot="sidebar">
     <OjSidebar counts={byOj} />
   </Fragment>

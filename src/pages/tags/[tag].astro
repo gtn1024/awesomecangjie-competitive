@@ -6,6 +6,7 @@ import {
   groupProblemsByTag,
   groupProblemsByOj,
 } from '../../lib/problem';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../components/OjSidebar.astro';
 
@@ -26,9 +27,16 @@ const byOj = groupProblemsByOj(allProblems);
 const items = byTag.get(tag) ?? [];
 const noindex = items.length < MIN_INDEXABLE_TAG_COUNT;
 const description = `「${tag}」算法标签下的仓颉语言竞赛题解汇总，共 ${items.length} 题，包含思路分析、复杂度与完整仓颉实现。`;
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const jsonLd = buildCollectionJsonLd(`${tag} · 仓颉算法题解`, description, pageUrl, [
+  { name: '首页', url: canonicalUrl('/', siteBase) },
+  { name: '标签', url: canonicalUrl('/tags/', siteBase) },
+  { name: tag, url: pageUrl },
+]);
 ---
 
-<SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description} noindex={noindex}>
+<SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description} noindex={noindex} jsonLd={jsonLd}>
   <Fragment slot="sidebar">
     <OjSidebar counts={byOj} />
   </Fragment>

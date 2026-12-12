@@ -1,7 +1,7 @@
 ---
 import path from 'node:path';
 import type { ProblemView } from '../lib/problem';
-import { buildProblemDescription } from '../lib/seo';
+import { SITE_URL, buildProblemDescription, buildProblemJsonLd, canonicalUrl } from '../lib/seo';
 import SidebarLayout from './SidebarLayout.astro';
 import ProblemSidebar from '../components/ProblemSidebar.astro';
 
@@ -16,6 +16,9 @@ const editUrl = view.entry.filePath
   : undefined;
 const description = buildProblemDescription(view);
 const isoDate = view.date ? view.date.toISOString().slice(0, 10) : undefined;
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const jsonLd = buildProblemJsonLd(view, pageUrl, description, canonicalUrl('/', siteBase));
 ---
 
 <SidebarLayout
@@ -23,6 +26,7 @@ const isoDate = view.date ? view.date.toISOString().slice(0, 10) : undefined;
   description={description}
   ogType="article"
   publishedTime={view.date?.toISOString()}
+  jsonLd={jsonLd}
 >
   <Fragment slot="sidebar">
     <ProblemSidebar oj={view.oj} ojDisplayName={adapter.displayName} activePid={view.pid} problems={ojProblems} />

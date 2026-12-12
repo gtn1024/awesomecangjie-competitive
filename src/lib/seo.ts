@@ -41,3 +41,111 @@ export function buildProblemDescription(view: ProblemView): string {
   if (combined.length <= 155) return combined;
   return `${combined.slice(0, 154).trimEnd()}…`;
 }
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown>[] {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      alternateName: SITE_SHORT_NAME,
+      url: siteUrl,
+      inLanguage: 'zh-CN',
+      description: DEFAULT_DESCRIPTION,
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_SHORT_NAME,
+        url: siteUrl,
+        sameAs: [REPO_URL],
+      },
+    },
+  ];
+}
+
+export function buildProblemJsonLd(
+  view: ProblemView,
+  pageUrl: string,
+  description: string,
+  siteUrl: string,
+): Record<string, unknown>[] {
+  const article: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${view.title} (${view.adapter.displayName} #${view.pid}) 仓颉题解`,
+    description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'zh-CN',
+    programmingLanguage: 'Cangjie',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_SHORT_NAME,
+      url: siteUrl,
+      sameAs: [REPO_URL],
+    },
+  };
+
+  if (view.tags.length > 0) {
+    article.keywords = view.tags;
+  }
+  if (view.date) {
+    article.datePublished = view.date.toISOString();
+  }
+  if (view.sourceUrl) {
+    article.about = {
+      '@type': 'Thing',
+      name: `${view.adapter.displayName} #${view.pid} ${view.title}`,
+      url: view.sourceUrl,
+    };
+  }
+
+  const breadcrumbs = buildBreadcrumbJsonLd([
+    { name: '首页', url: canonicalUrl('/', new URL(siteUrl)) },
+    { name: view.adapter.displayName, url: canonicalUrl(`/${view.oj}/`, new URL(siteUrl)) },
+    { name: `#${view.pid} ${view.title}`, url: pageUrl },
+  ]);
+
+  return [article, breadcrumbs];
+}
+
+export function buildCollectionJsonLd(
+  name: string,
+  description: string,
+  pageUrl: string,
+  breadcrumbs: BreadcrumbItem[],
+): Record<string, unknown>[] {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name,
+      description,
+      url: pageUrl,
+      inLanguage: 'zh-CN',
+    },
+    buildBreadcrumbJsonLd(breadcrumbs),
+  ];
+}
