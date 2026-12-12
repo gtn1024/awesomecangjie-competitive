@@ -1,5 +1,11 @@
 ---
-import { loadProblemViews, groupProblemsByOj, assertOjRegistered, paginate } from '../../lib/problem';
+import {
+  loadProblemViews,
+  groupProblemsByOj,
+  assertOjRegistered,
+  paginate,
+  countDifficultyTiers,
+} from '../../lib/problem';
 import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../components/OjSidebar.astro';
@@ -23,6 +29,7 @@ const { oj } = Astro.params;
 const adapter = assertOjRegistered(oj!);
 const fullList = byOj.get(oj!) ?? [];
 const pagination = paginate(fullList, 1);
+const difficultyCounts = countDifficultyTiers(fullList);
 const description = `${adapter.displayName}（${adapter.id}）仓颉语言算法竞赛题解目录，共收录 ${pagination.total} 篇题解，含思路分析、复杂度与完整 AC 代码。`;
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
@@ -46,5 +53,5 @@ const jsonLd = buildCollectionJsonLd(`${adapter.displayName} 仓颉题解目录`
     </p>
   </header>
 
-  <ProblemList oj={oj!} pagination={pagination} />
+  <ProblemList oj={oj!} pagination={pagination} difficultyCounts={difficultyCounts} />
 </SidebarLayout>

@@ -1,5 +1,10 @@
 import type { APIRoute } from 'astro';
-import { assertOjRegistered, groupProblemsByOj, loadProblemViews } from '../../lib/problem';
+import {
+  assertOjRegistered,
+  getDifficultyTier,
+  groupProblemsByOj,
+  loadProblemViews,
+} from '../../lib/problem';
 
 export async function getStaticPaths() {
   const byOj = groupProblemsByOj(await loadProblemViews('zh-CN'));
@@ -11,7 +16,12 @@ export async function getStaticPaths() {
     paths.push({
       params: { oj },
       props: {
-        items: list.map((p) => ({ pid: p.pid, title: p.title })),
+        items: list.map((p) => ({
+          pid: p.pid,
+          title: p.title,
+          difficulty: p.difficulty,
+          tier: getDifficultyTier(p.difficulty),
+        })),
       },
     });
   }
@@ -20,7 +30,7 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  items: Array<{ pid: string; title: string }>;
+  items: Array<{ pid: string; title: string; difficulty?: string; tier?: string }>;
 }
 
 export const GET: APIRoute = ({ props }) => {

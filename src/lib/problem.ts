@@ -66,6 +66,53 @@ export function normalizeTag(raw: string): string {
   return TAG_ALIASES[trimmed] ?? trimmed;
 }
 
+export const DIFFICULTY_TIERS = ['入门', '普及', '提高', '省选 / NOI'] as const;
+export type DifficultyTier = (typeof DIFFICULTY_TIERS)[number];
+
+const DIFFICULTY_TIER_MAP: Record<string, DifficultyTier> = {
+  入门: '入门',
+  简单: '入门',
+  '入门/普及-': '入门',
+  '普及-': '普及',
+  普及: '普及',
+  '普及+': '普及',
+  '普及/普及+': '普及',
+  '普及/提高-': '普及',
+  中等: '普及',
+  '普及+/提高': '提高',
+  提高: '提高',
+  '提高+': '提高',
+  '提高+/省选-': '省选 / NOI',
+  省选: '省选 / NOI',
+  '省选/NOI-': '省选 / NOI',
+  NOI: '省选 / NOI',
+};
+
+export function normalizeDifficulty(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const normalized = raw.trim().replace(/\u2212/g, '-');
+  return normalized || undefined;
+}
+
+export function getDifficultyTier(difficulty?: string): DifficultyTier | undefined {
+  const norm = normalizeDifficulty(difficulty);
+  return norm ? DIFFICULTY_TIER_MAP[norm] : undefined;
+}
+
+export function countDifficultyTiers(
+  problems: ProblemView[],
+): Array<{ tier: DifficultyTier; count: number }> {
+  const counts = new Map<DifficultyTier, number>();
+  for (const tier of DIFFICULTY_TIERS) counts.set(tier, 0);
+  for (const p of problems) {
+    const tier = getDifficultyTier(p.difficulty);
+    if (tier) counts.set(tier, (counts.get(tier) ?? 0) + 1);
+  }
+  return DIFFICULTY_TIERS
+    .map((tier) => ({ tier, count: counts.get(tier) ?? 0 }))
+    .filter((entry) => entry.count > 0);
+}
+
 function normalizeTags(tags: string[]): string[] {
   const seen = new Set<string>();
   const result: string[] = [];
@@ -154,7 +201,7 @@ export async function loadAllProblemViews(): Promise<ProblemView[]> {
       availableLocales,
       title: entry.data.title,
       description: entry.data.description,
-      difficulty: meta.data.difficulty,
+      difficulty: normalizeDifficulty(meta.data.difficulty),
       tags: normalizeTags(meta.data.tags),
       timeLimit: meta.data.timeLimit,
       memoryLimit: meta.data.memoryLimit,

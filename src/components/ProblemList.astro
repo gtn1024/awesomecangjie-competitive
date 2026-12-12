@@ -1,12 +1,13 @@
 ---
-import type { Pagination } from '../lib/problem';
+import { PAGE_SIZE, type DifficultyTier, type Pagination } from '../lib/problem';
 
 interface Props {
   oj: string;
   pagination: Pagination;
+  difficultyCounts?: Array<{ tier: DifficultyTier; count: number }>;
 }
-const { oj, pagination } = Astro.props;
-const { items, page, totalPages } = pagination;
+const { oj, pagination, difficultyCounts = [] } = Astro.props;
+const { items, page, totalPages, total } = pagination;
 const platformUrl = `/${oj}/`;
 const pageUrl = (target: number) =>
   target === 1 ? platformUrl : `${platformUrl}page/${target}/`;
@@ -25,8 +26,31 @@ if (totalPages > 1) visiblePages.push(totalPages);
 {items.length === 0 ? (
   <p class="font-mono text-sm" style="color: var(--text-faint);">暂无题目</p>
 ) : (
-  <Fragment>
-    <ul class="space-y-1 mb-8">
+  <div data-problem-list-root data-oj={oj} data-page-size={PAGE_SIZE}>
+    {difficultyCounts.length > 0 && (
+      <div class="flex flex-wrap items-center gap-1.5 mb-5 font-mono text-xs" role="group" aria-label="按难度筛选">
+        <button
+          type="button"
+          class="diff-chip"
+          data-diff-filter=""
+          aria-pressed="true"
+        >
+          全部 <span class="diff-chip__count">{total}</span>
+        </button>
+        {difficultyCounts.map(({ tier, count }) => (
+          <button
+            type="button"
+            class="diff-chip"
+            data-diff-filter={tier}
+            aria-pressed="false"
+          >
+            {tier} <span class="diff-chip__count">{count}</span>
+          </button>
+        ))}
+      </div>
+    )}
+
+    <ul class="space-y-1 mb-8" data-ssr-list>
       {items.map((p) => (
         <li>
           <a
@@ -36,16 +60,23 @@ if (totalPages > 1) visiblePages.push(totalPages);
             <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
               #{p.pid}
             </span>
-            <span class="text-sm flex-1" style="color: var(--text);">
+            <span class="text-sm flex-1 truncate" style="color: var(--text);">
               {p.title}
             </span>
+            {p.difficulty && (
+              <span class="font-mono text-xs shrink-0" style="color: var(--text-faint);">
+                {p.difficulty}
+              </span>
+            )}
           </a>
         </li>
       ))}
     </ul>
 
+    <ul class="space-y-1 mb-8" data-filtered-list hidden></ul>
+
     {totalPages > 1 && (
-      <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs" aria-label="分页">
+      <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs" aria-label="分页" data-ssr-pagination>
         <div class="flex flex-wrap items-center gap-1">
           {page > 1 ? (
             <a href={pageUrl(page - 1)} class="page-control gap-1" rel="prev">
@@ -102,7 +133,9 @@ if (totalPages > 1) visiblePages.push(totalPages);
         </form>
       </nav>
     )}
-  </Fragment>
+
+    <nav class="flex flex-wrap items-center gap-1 font-mono text-xs" aria-label="筛选结果分页" data-filtered-pagination hidden></nav>
+  </div>
 )}
 
 <script>
@@ -118,9 +151,228 @@ if (totalPages > 1) visiblePages.push(totalPages);
     });
     form.hidden = false;
   }
+
+  interface ProblemIndexItem {
+    pid: string;
+    title: string;
+    difficulty?: string;
+    tier?: string;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-problem-list-root]');
+  const oj = root?.dataset.oj;
+  const pageSize = Number(root?.dataset.pageSize ?? '30');
+  const ssrList = root?.querySelector<HTMLElement>('[data-ssr-list]');
+  const ssrPagination = root?.querySelector<HTMLElement>('[data-ssr-pagination]');
+  const filteredList = root?.querySelector<HTMLElement>('[data-filtered-list]');
+  const filteredPagination = root?.querySelector<HTMLElement>('[data-filtered-pagination]');
+  const filterBtns = root ? [...root.querySelectorAll<HTMLButtonElement>('[data-diff-filter]')] : [];
+
+  let cachedProblems: ProblemIndexItem[] | null = null;
+  let fetchPromise: Promise<ProblemIndexItem[]> | null = null;
+
+  async function loadOjProblems(): Promise<ProblemIndexItem[]> {
+    if (!oj) return [];
+    if (cachedProblems) return cachedProblems;
+    if (!fetchPromise) {
+      fetchPromise = fetch(`/${oj}/problems.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json() as Promise<ProblemIndexItem[]>;
+        })
+        .then((data) => {
+          cachedProblems = data;
+          return data;
+        })
+        .catch((err) => {
+          fetchPromise = null;
+          throw err;
+        });
+    }
+    return fetchPromise;
+  }
+
+  function setActiveChip(selectedTier: string) {
+    for (const btn of filterBtns) {
+      btn.setAttribute('aria-pressed', String((btn.dataset.diffFilter ?? '') === selectedTier));
+    }
+  }
+
+  function syncUrlDifficulty(tier: string) {
+    const url = new URL(window.location.href);
+    if (tier) url.searchParams.set('difficulty', tier);
+    else url.searchParams.delete('difficulty');
+    window.history.replaceState(null, '', url.toString());
+  }
+
+  function renderFilteredPage(items: ProblemIndexItem[], page: number, selectedTier: string) {
+    if (!filteredList || !filteredPagination || !oj) return;
+
+    const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+    const safePage = Math.min(Math.max(1, page), totalPages);
+    const start = (safePage - 1) * pageSize;
+    const slice = items.slice(start, start + pageSize);
+
+    const frag = document.createDocumentFragment();
+    if (slice.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'font-mono text-sm py-4';
+      empty.style.color = 'var(--text-faint)';
+      empty.textContent = '暂无符合该难度的题目';
+      frag.appendChild(empty);
+    } else {
+      for (const p of slice) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/${oj}/solution/${p.pid}/`;
+        a.className =
+          'group flex items-baseline gap-3 rounded-[var(--radius-tag)] px-3 py-2.5 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px';
+
+        const pidSpan = document.createElement('span');
+        pidSpan.className = 'font-mono text-sm shrink-0';
+        pidSpan.style.color = 'var(--color-accent)';
+        pidSpan.textContent = `#${p.pid}`;
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'text-sm flex-1 truncate';
+        titleSpan.style.color = 'var(--text)';
+        titleSpan.textContent = p.title;
+
+        a.append(pidSpan, titleSpan);
+
+        if (p.difficulty) {
+          const diffSpan = document.createElement('span');
+          diffSpan.className = 'font-mono text-xs shrink-0';
+          diffSpan.style.color = 'var(--text-faint)';
+          diffSpan.textContent = p.difficulty;
+          a.appendChild(diffSpan);
+        }
+
+        li.appendChild(a);
+        frag.appendChild(li);
+      }
+    }
+    filteredList.replaceChildren(frag);
+
+    if (totalPages <= 1) {
+      filteredPagination.hidden = true;
+      filteredPagination.replaceChildren();
+      return;
+    }
+
+    const navFrag = document.createDocumentFragment();
+    const makeBtn = (label: string, target: number, disabled = false, current = false) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'page-control cursor-pointer';
+      btn.textContent = label;
+      if (current) {
+        btn.setAttribute('aria-current', 'page');
+      } else if (disabled) {
+        btn.disabled = true;
+        btn.classList.add('opacity-40');
+      } else {
+        btn.addEventListener('click', () => {
+          renderFilteredPage(items, target, selectedTier);
+          root?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+      }
+      return btn;
+    };
+
+    navFrag.appendChild(makeBtn('←', safePage - 1, safePage <= 1));
+    for (let t = 1; t <= totalPages; t++) {
+      navFrag.appendChild(makeBtn(String(t), t, false, t === safePage));
+    }
+    navFrag.appendChild(makeBtn('→', safePage + 1, safePage >= totalPages));
+
+    filteredPagination.replaceChildren(navFrag);
+    filteredPagination.hidden = false;
+  }
+
+  async function applyFilter(selectedTier: string, updateUrl = true) {
+    if (!ssrList || !filteredList || !filteredPagination) return;
+    setActiveChip(selectedTier);
+    if (updateUrl) syncUrlDifficulty(selectedTier);
+
+    if (!selectedTier) {
+      filteredList.hidden = true;
+      filteredPagination.hidden = true;
+      ssrList.hidden = false;
+      if (ssrPagination) ssrPagination.hidden = false;
+      return;
+    }
+
+    ssrList.hidden = true;
+    if (ssrPagination) ssrPagination.hidden = true;
+    filteredList.hidden = false;
+
+    if (!cachedProblems) {
+      const loading = document.createElement('li');
+      loading.className = 'font-mono text-xs py-4';
+      loading.style.color = 'var(--text-faint)';
+      loading.textContent = '加载筛选数据中...';
+      filteredList.replaceChildren(loading);
+    }
+
+    try {
+      const all = await loadOjProblems();
+      const matched = all.filter((item) => item.tier === selectedTier);
+      renderFilteredPage(matched, 1, selectedTier);
+    } catch {
+      const errLi = document.createElement('li');
+      errLi.className = 'font-mono text-xs py-4';
+      errLi.style.color = 'var(--text-faint)';
+      errLi.textContent = '加载失败，请重试';
+      filteredList.replaceChildren(errLi);
+    }
+  }
+
+  if (root && filterBtns.length > 0) {
+    for (const btn of filterBtns) {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.diffFilter ?? '');
+      });
+    }
+
+    const initialTier = new URL(window.location.href).searchParams.get('difficulty') ?? '';
+    if (initialTier && filterBtns.some((b) => (b.dataset.diffFilter ?? '') === initialTier)) {
+      applyFilter(initialTier, false);
+    }
+  }
 </script>
 
 <style>
+  .diff-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tag);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .diff-chip:hover {
+    background-color: var(--bg-hover);
+    color: var(--text);
+  }
+  .diff-chip[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background-color: var(--bg-elevated);
+    color: var(--color-accent);
+  }
+  .diff-chip__count {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+  }
+  .diff-chip[aria-pressed='true'] .diff-chip__count {
+    color: var(--color-accent);
+    opacity: 0.85;
+  }
+
   .page-control {
     display: inline-flex;
     align-items: center;
@@ -135,7 +387,7 @@ if (totalPages > 1) visiblePages.push(totalPages);
   }
 
   a.page-control:hover,
-  button.page-control:hover {
+  button.page-control:hover:not(:disabled) {
     background-color: var(--bg-hover);
   }
 
