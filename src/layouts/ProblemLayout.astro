@@ -18,6 +18,7 @@ const description = buildProblemDescription(view);
 const isoDate = view.date ? view.date.toISOString().slice(0, 10) : undefined;
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const markdownUrl = new URL(`/${view.oj}/solution/${view.pid}.md`, siteBase).href;
 const jsonLd = buildProblemJsonLd(view, pageUrl, description, canonicalUrl('/', siteBase));
 ---
 
@@ -26,6 +27,7 @@ const jsonLd = buildProblemJsonLd(view, pageUrl, description, canonicalUrl('/', 
   description={description}
   ogType="article"
   publishedTime={view.date?.toISOString()}
+  markdownUrl={markdownUrl}
   jsonLd={jsonLd}
 >
   <Fragment slot="sidebar">
