@@ -1,5 +1,5 @@
 ---
-import { PAGE_SIZE, type DifficultyTier, type Pagination } from '../lib/problem';
+import { PAGE_SIZE, assertOjRegistered, type DifficultyTier, type Pagination } from '../lib/problem';
 
 interface Props {
   oj: string;
@@ -8,6 +8,7 @@ interface Props {
 }
 const { oj, pagination, difficultyCounts = [] } = Astro.props;
 const { items, page, totalPages, total } = pagination;
+const ojName = assertOjRegistered(oj).displayName;
 const platformUrl = `/${oj}/`;
 const pageUrl = (target: number) =>
   target === 1 ? platformUrl : `${platformUrl}page/${target}/`;
@@ -26,7 +27,7 @@ if (totalPages > 1) visiblePages.push(totalPages);
 {items.length === 0 ? (
   <p class="font-mono text-sm" style="color: var(--text-faint);">暂无题目</p>
 ) : (
-  <div data-problem-list-root data-oj={oj} data-page-size={PAGE_SIZE}>
+  <div data-problem-list-root data-oj={oj} data-oj-name={ojName} data-page-size={PAGE_SIZE}>
     {difficultyCounts.length > 0 && (
       <div class="flex flex-wrap items-center gap-1.5 mb-5 font-mono text-xs" role="group" aria-label="按难度筛选">
         <button
@@ -57,8 +58,11 @@ if (totalPages > 1) visiblePages.push(totalPages);
             href={`/${oj}/solution/${p.pid}/`}
             class="group flex items-baseline gap-3 rounded-[var(--radius-tag)] px-3 py-2.5 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px"
           >
-            <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
-              #{p.pid}
+            <span
+              class="font-mono text-xs shrink-0 min-w-[5.25rem] tabular-nums transition-colors group-hover:text-[var(--color-accent)]"
+              style="color: var(--text-faint);"
+            >
+              {ojName}#{p.pid}
             </span>
             <span class="text-sm flex-1 truncate" style="color: var(--text);">
               {p.title}
@@ -161,6 +165,7 @@ if (totalPages > 1) visiblePages.push(totalPages);
 
   const root = document.querySelector<HTMLElement>('[data-problem-list-root]');
   const oj = root?.dataset.oj;
+  const ojName = root?.dataset.ojName ?? oj ?? '';
   const pageSize = Number(root?.dataset.pageSize ?? '30');
   const ssrList = root?.querySelector<HTMLElement>('[data-ssr-list]');
   const ssrPagination = root?.querySelector<HTMLElement>('[data-ssr-pagination]');
@@ -229,9 +234,10 @@ if (totalPages > 1) visiblePages.push(totalPages);
           'group flex items-baseline gap-3 rounded-[var(--radius-tag)] px-3 py-2.5 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px';
 
         const pidSpan = document.createElement('span');
-        pidSpan.className = 'font-mono text-sm shrink-0';
-        pidSpan.style.color = 'var(--color-accent)';
-        pidSpan.textContent = `#${p.pid}`;
+        pidSpan.className =
+          'font-mono text-xs shrink-0 min-w-[5.25rem] tabular-nums transition-colors group-hover:text-[var(--color-accent)]';
+        pidSpan.style.color = 'var(--text-faint)';
+        pidSpan.textContent = `${ojName}#${p.pid}`;
 
         const titleSpan = document.createElement('span');
         titleSpan.className = 'text-sm flex-1 truncate';

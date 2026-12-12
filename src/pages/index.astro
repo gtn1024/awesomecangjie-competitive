@@ -1,31 +1,23 @@
 ---
 import { listOjs } from '../adapters/registry';
-import { loadProblemViews, groupProblemsByOj, groupProblemsByTag, recentSolutions } from '../lib/problem';
+import { loadProblemViews, groupProblemsByTag, recentSolutions } from '../lib/problem';
 import { SITE_URL, buildWebsiteJsonLd, canonicalUrl } from '../lib/seo';
 import SidebarLayout from '../layouts/SidebarLayout.astro';
-import OjSidebar from '../components/OjSidebar.astro';
 import RecentSolutions from '../components/RecentSolutions.astro';
 import TagCloud from '../components/TagCloud.astro';
 
 const problems = await loadProblemViews('zh-CN');
-const byOj = groupProblemsByOj(problems);
 const byTag = groupProblemsByTag(problems);
 const tagCounts = new Map([...byTag.entries()].map(([tag, list]) => [tag, list.length]));
 const recent = recentSolutions(problems);
-const ojNames = listOjs()
-  .filter((a) => (byOj.get(a.id)?.length ?? 0) > 0)
-  .map((a) => a.displayName)
-  .join('、');
-const description = `使用华为仓颉编程语言（Cangjie）编写的算法竞赛开源题解库，已收录 ${problems.length} 篇题解（覆盖 ${ojNames}），提供数据规模、思路推导、复杂度分析与可 AC 实现。`;
+const firstOj = listOjs()[0]?.id;
+const problemsHref = firstOj ? `/${firstOj}/` : '/';
+const description = `使用华为仓颉编程语言（Cangjie）编写的算法竞赛开源题解库，已收录 ${problems.length} 篇题解，提供数据规模、思路推导、复杂度分析与可 AC 实现。`;
 const siteRoot = canonicalUrl('/', Astro.site ?? new URL(SITE_URL));
 const jsonLd = buildWebsiteJsonLd(siteRoot);
 ---
 
 <SidebarLayout title="Awesome Cangjie Competitive · 仓颉语言算法竞赛题解库" description={description} jsonLd={jsonLd}>
-  <Fragment slot="sidebar">
-    <OjSidebar counts={byOj} />
-  </Fragment>
-
   <header class="mb-12">
     <h1 class="text-3xl font-bold tracking-tight" style="color: var(--text);">
       Awesome Cangjie
@@ -34,7 +26,7 @@ const jsonLd = buildWebsiteJsonLd(siteRoot);
       用仓颉，刷竞赛。
     </p>
     <p class="mt-3 text-xs leading-relaxed" style="color: var(--text-faint);">
-      面向华为仓颉编程语言（Cangjie）的开源算法竞赛题解库（Open-Source Competitive Programming Solutions in Cangjie）。目前已收录 {problems.length} 篇题解（覆盖 {ojNames}），每篇均提供数据规模、思路推导、复杂度分析与可 AC 仓颉代码实现。
+      面向华为仓颉编程语言（Cangjie）的开源算法竞赛题解库（Open-Source Competitive Programming Solutions in Cangjie）。目前已收录 {problems.length} 篇题解，每篇均提供数据规模、思路推导、复杂度分析与可 AC 仓颉代码实现。
     </p>
     <div class="mt-3 flex flex-wrap items-center gap-3 font-mono text-xs" style="color: var(--text-faint);">
       <a href="/rss.xml" class="hover:text-[var(--color-accent)] transition-colors">RSS</a>
@@ -59,9 +51,9 @@ const jsonLd = buildWebsiteJsonLd(siteRoot);
   <section>
     <h2 class="mb-4 flex items-baseline gap-2">
       <span class="text-lg font-semibold" style="color: var(--text);">最新题解</span>
-      <span class="font-mono text-xs" style="color: var(--text-faint);">
-        {recent.length} 篇
-      </span>
+      <a href={problemsHref} class="font-mono text-xs transition-colors hover:text-[var(--color-accent)]" style="color: var(--text-faint);">
+        全部 →
+      </a>
     </h2>
     <RecentSolutions items={recent} />
   </section>

@@ -3,11 +3,9 @@ import {
   MIN_INDEXABLE_TAG_COUNT,
   loadProblemViews,
   groupProblemsByTag,
-  groupProblemsByOj,
 } from '../../lib/problem';
 import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
-import OjSidebar from '../../components/OjSidebar.astro';
 
 const allProblems = await loadProblemViews('zh-CN');
 
@@ -22,7 +20,6 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.props;
 const byTag = groupProblemsByTag(allProblems);
-const byOj = groupProblemsByOj(allProblems);
 const items = byTag.get(tag) ?? [];
 const noindex = items.length < MIN_INDEXABLE_TAG_COUNT;
 const description = `「${tag}」算法标签下的仓颉语言竞赛题解汇总，共 ${items.length} 题，包含思路分析、复杂度与完整仓颉实现。`;
@@ -36,10 +33,6 @@ const jsonLd = buildCollectionJsonLd(`${tag} · 仓颉算法题解`, description
 ---
 
 <SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description} noindex={noindex} jsonLd={jsonLd}>
-  <Fragment slot="sidebar">
-    <OjSidebar counts={byOj} />
-  </Fragment>
-
   <header class="mb-8">
     <div class="font-mono text-xs mb-3 flex items-center gap-2" style="color: var(--text-faint);">
       <a href="/tags/" class="hover:text-[var(--color-accent)] transition-colors">标签</a>
@@ -63,15 +56,20 @@ const jsonLd = buildCollectionJsonLd(`${tag} · 仓颉算法题解`, description
             href={`/${p.oj}/solution/${p.pid}/`}
             class="group flex items-baseline gap-3 rounded-[var(--radius-tag)] px-3 py-2.5 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px"
           >
-            <span class="font-mono text-xs shrink-0 px-1.5 py-0.5 rounded-[var(--radius-tag)]" style="background: var(--bg-elevated); color: var(--text-faint);">
-              {p.oj}
+            <span
+              class="font-mono text-xs shrink-0 min-w-[5.25rem] tabular-nums transition-colors group-hover:text-[var(--color-accent)]"
+              style="color: var(--text-faint);"
+            >
+              {p.adapter.displayName}#{p.pid}
             </span>
-            <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
-              #{p.pid}
-            </span>
-            <span class="text-sm flex-1" style="color: var(--text);">
+            <span class="text-sm flex-1 truncate" style="color: var(--text);">
               {p.title}
             </span>
+            {p.difficulty && (
+              <span class="font-mono text-xs shrink-0" style="color: var(--text-faint);">
+                {p.difficulty}
+              </span>
+            )}
           </a>
         </li>
       ))}

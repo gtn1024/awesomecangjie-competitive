@@ -34,6 +34,7 @@ const {
 
 const metaDescription = description ?? DEFAULT_DESCRIPTION;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+const hasSidebar = Astro.slots.has('sidebar');
 ---
 
 <!doctype html>
@@ -79,45 +80,53 @@ const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
     {jsonLd && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
     )}
-    <script is:inline>
-      (function () {
-        try {
-          if (localStorage.getItem('sidebar') === 'collapsed') {
-            document.documentElement.classList.add('sidebar-collapsed');
-          }
-        } catch (e) {}
-      })();
-    </script>
+    {hasSidebar && (
+      <script is:inline>
+        (function () {
+          try {
+            if (localStorage.getItem('sidebar') === 'collapsed') {
+              document.documentElement.classList.add('sidebar-collapsed');
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
   <body>
-    <Header />
+    <Header hasSidebar={hasSidebar} lang={lang} />
     <SearchModal />
 
-    <div class="shell">
-      <div class="main">
-        <main class="max-w-3xl mx-auto px-4 py-10">
-          <slot />
-        </main>
-      </div>
-
-      <aside class="layout-sidebar" id="site-sidebar">
-        <div class="layout-sidebar__inner">
-          <slot name="sidebar" />
+    {hasSidebar ? (
+      <div class="shell">
+        <div class="main">
+          <main class="max-w-3xl mx-auto px-4 py-10">
+            <slot />
+          </main>
         </div>
 
-        <button
-          type="button"
-          data-sidebar-toggle
-          aria-label="折叠侧边栏"
-          class="layout-sidebar__toggle"
-        >
-          <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </aside>
+        <aside class="layout-sidebar" id="site-sidebar">
+          <div class="layout-sidebar__inner">
+            <slot name="sidebar" />
+          </div>
 
-      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-    </div>
+          <button
+            type="button"
+            data-sidebar-toggle
+            aria-label="折叠侧边栏"
+            class="layout-sidebar__toggle"
+          >
+            <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+      </div>
+    ) : (
+      <main class="max-w-3xl mx-auto px-4 py-10">
+        <slot />
+      </main>
+    )}
 
     <style is:global>
       .shell {

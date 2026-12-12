@@ -1,29 +1,74 @@
 ---
+import { listOjs } from '../adapters/registry';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+
+interface Props {
+  hasSidebar?: boolean;
+  lang?: Locale;
+}
+
+const { hasSidebar = false, lang = DEFAULT_LOCALE } = Astro.props;
 const repoUrl = 'https://github.com/gtn1024/awesomecangjie-competitive';
+
+const adapters = listOjs();
+const problemsHref = adapters.length > 0 ? `/${adapters[0].id}/` : '/';
+const pathname = Astro.url.pathname;
+const isProblemsActive = adapters.some(
+  (a) =>
+    pathname === `/${a.id}/` ||
+    pathname.startsWith(`/${a.id}/page/`) ||
+    pathname.startsWith(`/${a.id}/solution/`) ||
+    pathname.startsWith(`/en/${a.id}/solution/`),
+);
+const isTagsActive = pathname === '/tags/' || pathname.startsWith('/tags/');
+
+const problemsLabel = lang === 'en' ? 'Problems' : '题库';
+const tagsLabel = lang === 'en' ? 'Tags' : '标签';
 ---
 
 <header
   class="sticky top-0 z-50 backdrop-blur-md border-b"
   style="background: color-mix(in oklab, var(--bg) 80%, transparent); border-color: var(--border);"
 >
-  <nav class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        data-sidebar-toggle
-        aria-label="切换侧边栏"
-        class="lg:hidden w-8 h-8 flex items-center justify-center rounded-[var(--radius-tag)] border transition-colors hover:bg-[var(--bg-hover)]"
-        style="border-color: var(--border); color: var(--text-dim);"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-      </button>
+  <nav class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+      {hasSidebar && (
+        <button
+          type="button"
+          data-sidebar-toggle
+          aria-label="切换侧边栏"
+          class="lg:hidden w-8 h-8 shrink-0 flex items-center justify-center rounded-[var(--radius-tag)] border transition-colors hover:bg-[var(--bg-hover)]"
+          style="border-color: var(--border); color: var(--text-dim);"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      )}
       <a
         href="/"
-        class="font-mono text-sm font-semibold tracking-tight hover:text-[var(--color-accent)] transition-colors"
+        class="font-mono text-sm font-semibold tracking-tight whitespace-nowrap shrink-0 hover:text-[var(--color-accent)] transition-colors"
         style="color: var(--text);"
       >
         <span class="text-[var(--color-accent)]">◆</span> awesome-cangjie
       </a>
+
+      <div class="flex items-center gap-3 sm:gap-4 font-mono text-xs whitespace-nowrap" aria-label="主导航">
+        <a
+          href={problemsHref}
+          aria-current={isProblemsActive ? 'page' : undefined}
+          class="transition-colors hover:text-[var(--text)]"
+          style={isProblemsActive ? 'color: var(--color-accent);' : 'color: var(--text-dim);'}
+        >
+          {problemsLabel}
+        </a>
+        <a
+          href="/tags/"
+          aria-current={isTagsActive ? 'page' : undefined}
+          class="transition-colors hover:text-[var(--text)]"
+          style={isTagsActive ? 'color: var(--color-accent);' : 'color: var(--text-dim);'}
+        >
+          {tagsLabel}
+        </a>
+      </div>
     </div>
 
     <div class="flex items-center gap-1">

@@ -1,5 +1,6 @@
 ---
 import type { ProblemView } from '../lib/problem';
+import { getOjDisplayName } from '../adapters/types';
 import { UI_TEXT, localePath, translateDifficulty, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -66,11 +67,11 @@ const hasNeighbors = Boolean(prev || next);
                 href={localePath(locale, `/${p.oj}/solution/${p.pid}/`)}
                 class="group flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[var(--radius-tag)] px-3 py-2 transition-colors hover:bg-[var(--bg-hover)]"
               >
-                <span class="font-mono text-xs px-1.5 py-0.5 rounded-[var(--radius-tag)] shrink-0" style="background: var(--bg-elevated); color: var(--text-faint);">
-                  {p.oj}
-                </span>
-                <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
-                  #{p.pid}
+                <span
+                  class="font-mono text-xs shrink-0 min-w-[5.25rem] tabular-nums transition-colors group-hover:text-[var(--color-accent)]"
+                  style="color: var(--text-faint);"
+                >
+                  {getOjDisplayName(p.adapter, locale)}#{p.pid}
                 </span>
                 <span class="text-sm flex-1 min-w-0 truncate" style="color: var(--text);">
                   {p.title}

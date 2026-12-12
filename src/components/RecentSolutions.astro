@@ -24,15 +24,20 @@ function formatDate(d: Date): string {
           href={`/${p.oj}/solution/${p.pid}/`}
           class="group flex items-baseline gap-3 rounded-[var(--radius-tag)] px-3 py-2.5 transition-colors hover:bg-[var(--bg-hover)] active:translate-y-px"
         >
-          <span class="font-mono text-xs shrink-0" style="color: var(--text-dim);">
-            {p.adapter.displayName}
-          </span>
-          <span class="font-mono text-sm shrink-0" style="color: var(--color-accent);">
-            #{p.pid}
+          <span
+            class="font-mono text-xs shrink-0 min-w-[5.25rem] tabular-nums transition-colors group-hover:text-[var(--color-accent)]"
+            style="color: var(--text-faint);"
+          >
+            {p.adapter.displayName}#{p.pid}
           </span>
           <span class="text-sm flex-1 truncate" style="color: var(--text);">
             {p.title}
           </span>
+          {p.difficulty && (
+            <span class="font-mono text-xs shrink-0" style="color: var(--text-faint);">
+              {p.difficulty}
+            </span>
+          )}
           {p.date && (
             <span class="font-mono text-[10px] shrink-0" style="color: var(--text-faint);">
               {formatDate(p.date)}
