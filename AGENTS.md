@@ -17,6 +17,7 @@ pnpm dev        # 本地开发
 pnpm build      # 类型检查（astro check）+ 生产构建
 pnpm preview    # 预览生产构建
 pnpm astro      # 直接调用 astro CLI
+node scripts/check-cangjie.mjs --oj dmy  # 编译校验指定 OJ 下的仓颉题解源码
 ```
 
 修改代码后建议运行 `pnpm build` 确认类型检查与构建通过。
@@ -51,7 +52,7 @@ pnpm astro      # 直接调用 astro CLI
 
 新增 OJ：
 
-- 在 `src/adapters/` 新建 `<oj>.ts`，用 `defineOjAdapter` 导出实现。必填字段：`id`、`displayName`、`normalizeId`、`validateId`、`problemUrl`；可选：`displayNames`、`fetchMetadata`。
+- 在 `src/adapters/` 新建 `<oj>.ts`，用 `defineOjAdapter` 导出实现。必填字段：`id`、`displayName`、`normalizeId`、`validateId`、`problemUrl`；可选：`displayNames`、`cangjie`（`channel` + `version`，供 CI 与页面展示同步）、`fetchMetadata`。
 
 ## 代码风格
 
