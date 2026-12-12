@@ -8,17 +8,33 @@ interface Props {
   problems: ProblemView[];
 }
 const { oj, ojDisplayName, activePid, problems } = Astro.props;
+
+const WINDOW_RADIUS = 10;
+const WINDOW_SIZE = WINDOW_RADIUS * 2 + 1;
+const activeIndex = problems.findIndex((p) => p.pid === activePid);
+const activeProblem = activeIndex >= 0 ? problems[activeIndex] : undefined;
+
+let start = 0;
+let end = problems.length;
+if (problems.length > WINDOW_SIZE) {
+  const center = activeIndex >= 0 ? activeIndex : 0;
+  start = Math.max(0, center - WINDOW_RADIUS);
+  end = Math.min(problems.length, start + WINDOW_SIZE);
+  start = Math.max(0, end - WINDOW_SIZE);
+}
+const windowed = problems.slice(start, end);
+const hasMore = problems.length > windowed.length;
 ---
 
-<nav class="ps-nav" aria-label="题目列表">
+<nav class="ps-nav" aria-label="题目列表" data-oj={oj} data-active-pid={activePid}>
   <div class="ps-nav__full">
     <a href={`/${oj}/`} class="ps-nav__back font-mono">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       返回 {ojDisplayName}
     </a>
 
-    <div class="ps-nav__list">
-      {problems.map((p) => {
+    <div class="ps-nav__list" data-ps-list>
+      {windowed.map((p) => {
         const isActive = p.pid === activePid;
         return (
           <a
@@ -33,25 +49,90 @@ const { oj, ojDisplayName, activePid, problems } = Astro.props;
         );
       })}
     </div>
+
+    {hasMore && (
+      <button
+        type="button"
+        class="ps-nav__more font-mono"
+        data-load-all-problems
+      >
+        展开全部 {problems.length} 题
+      </button>
+    )}
   </div>
 
   <div class="ps-nav__icons">
     <a href={`/${oj}/`} class="ps-nav__icon ps-nav__icon--back" title={`返回 ${ojDisplayName}`}>
       ←
     </a>
-    {problems.map((p) => (
+    {activeProblem && (
       <a
-        href={`/${oj}/solution/${p.pid}/`}
-        class="ps-nav__icon"
-        class:list={[{ 'ps-nav__icon--active': p.pid === activePid }]}
-        title={p.title}
-        aria-current={p.pid === activePid ? 'page' : undefined}
+        href={`/${oj}/solution/${activeProblem.pid}/`}
+        class="ps-nav__icon ps-nav__icon--active"
+        title={activeProblem.title}
+        aria-current="page"
       >
-        {p.pid}
+        {activeProblem.pid}
       </a>
-    ))}
+    )}
   </div>
 </nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.ps-nav[data-oj]');
+  const btn = nav?.querySelector<HTMLButtonElement>('[data-load-all-problems]');
+  const list = nav?.querySelector<HTMLElement>('[data-ps-list]');
+
+  if (nav && btn && list) {
+    const oj = nav.dataset.oj;
+    const activePid = nav.dataset.activePid;
+
+    btn.addEventListener('click', async () => {
+      if (!oj) return;
+      btn.disabled = true;
+      const prevText = btn.textContent;
+      btn.textContent = '加载中...';
+
+      try {
+        const res = await fetch(`/${oj}/problems.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const items: Array<{ pid: string; title: string }> = await res.json();
+
+        const frag = document.createDocumentFragment();
+        let activeEl: HTMLAnchorElement | null = null;
+
+        for (const item of items) {
+          const isActive = item.pid === activePid;
+          const a = document.createElement('a');
+          a.href = `/${oj}/solution/${item.pid}/`;
+          a.className = isActive ? 'ps-nav__item ps-nav__item--active' : 'ps-nav__item';
+          if (isActive) {
+            a.setAttribute('aria-current', 'page');
+            activeEl = a;
+          }
+
+          const pidSpan = document.createElement('span');
+          pidSpan.className = 'ps-nav__pid font-mono';
+          pidSpan.textContent = `#${item.pid}`;
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'ps-nav__title';
+          titleSpan.textContent = item.title;
+
+          a.append(pidSpan, titleSpan);
+          frag.appendChild(a);
+        }
+
+        list.replaceChildren(frag);
+        btn.remove();
+        activeEl?.scrollIntoView({ block: 'center' });
+      } catch {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    });
+  }
+</script>
 
 <style>
   .ps-nav {
@@ -84,7 +165,28 @@ const { oj, ojDisplayName, activePid, problems } = Astro.props;
     flex-direction: column;
     gap: 0.125rem;
   }
-  .ps-nav__item {
+  .ps-nav__more {
+    margin-top: 0.25rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tag);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .ps-nav__more:hover:not(:disabled) {
+    color: var(--color-accent);
+    background: var(--bg-hover);
+    border-color: var(--color-accent);
+  }
+  .ps-nav__more:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  :global(.ps-nav__item) {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
@@ -94,24 +196,24 @@ const { oj, ojDisplayName, activePid, problems } = Astro.props;
     text-decoration: none;
     transition: background 0.15s, color 0.15s;
   }
-  .ps-nav__item:hover {
+  :global(.ps-nav__item:hover) {
     background: var(--bg-hover);
     color: var(--text);
   }
-  .ps-nav__item--active {
+  :global(.ps-nav__item--active) {
     background: var(--bg-elevated);
     color: var(--text);
   }
-  .ps-nav__item--active .ps-nav__pid {
+  :global(.ps-nav__item--active .ps-nav__pid) {
     color: var(--color-accent);
   }
-  .ps-nav__pid {
+  :global(.ps-nav__pid) {
     color: var(--text-faint);
     font-size: 0.75rem;
     flex-shrink: 0;
     min-width: 2rem;
   }
-  .ps-nav__title {
+  :global(.ps-nav__title) {
     flex: 1;
     font-size: 0.8rem;
     line-height: 1.4;
