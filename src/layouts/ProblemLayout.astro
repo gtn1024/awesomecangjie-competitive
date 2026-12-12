@@ -95,11 +95,17 @@ const alternates =
 
   <article>
     <header class="mb-6">
-      <div class="font-mono text-xs flex items-center gap-2 mb-3" style="color: var(--text-faint);">
-        <span class="rounded-[var(--radius-tag)] border px-1.5 py-0.5" style="border-color: var(--border);">
-          {adapter.id}
-        </span>
-        <span style="color: var(--color-accent);">#{view.pid}</span>
+      <div class="font-mono text-xs flex flex-wrap items-center gap-x-2 gap-y-2 mb-3" style="color: var(--text-faint);">
+        <nav
+          aria-label={locale === 'en' ? 'Breadcrumb' : '面包屑导航'}
+          class="flex flex-wrap items-center gap-1.5"
+        >
+          <a href="/" class="hover:text-[var(--color-accent)] transition-colors">{ui.home}</a>
+          <span aria-hidden="true">/</span>
+          <a href={`/${view.oj}/`} class="hover:text-[var(--color-accent)] transition-colors">{ojDisplayName}</a>
+          <span aria-hidden="true">/</span>
+          <span style="color: var(--color-accent);">#{view.pid}</span>
+        </nav>
         <div class="ml-auto flex items-center gap-3">
           {view.availableLocales.length > 1 && (
             <div class="flex items-center gap-1" aria-label="Language switch">
@@ -199,72 +205,3 @@ const alternates =
     />
   </article>
 </SidebarLayout>
-
-<script>
-  const body = document.querySelector<HTMLElement>('.problem__body');
-  if (body) {
-    const isEn = body.dataset.locale === 'en';
-    const copyLabel = isEn ? 'Copy' : '复制';
-    const copiedLabel = isEn ? 'Copied' : '已复制';
-
-    const fallbackCopy = (text: string): boolean => {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch {
-        ok = false;
-      }
-      textarea.remove();
-      return ok;
-    };
-
-    for (const pre of body.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
-      if (pre.parentElement?.classList.contains('code-block')) continue;
-
-      const wrapper = document.createElement('div');
-      wrapper.className = 'code-block';
-      pre.parentNode?.insertBefore(wrapper, pre);
-      wrapper.appendChild(pre);
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'code-copy-btn font-mono';
-      btn.setAttribute('aria-label', isEn ? 'Copy code' : '复制代码');
-      btn.textContent = copyLabel;
-
-      let timer: number | undefined;
-      btn.addEventListener('click', async () => {
-        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
-        let ok = false;
-        if (navigator.clipboard?.writeText) {
-          try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-          } catch {
-            ok = fallbackCopy(text);
-          }
-        } else {
-          ok = fallbackCopy(text);
-        }
-        if (!ok) return;
-
-        btn.textContent = copiedLabel;
-        btn.dataset.copied = 'true';
-        if (timer !== undefined) window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          btn.textContent = copyLabel;
-          delete btn.dataset.copied;
-        }, 1800);
-      });
-
-      wrapper.appendChild(btn);
-    }
-  }
-</script>

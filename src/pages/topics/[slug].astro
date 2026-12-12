@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import { getOjDisplayName } from '../../adapters/types';
 import { getDifficultyTier, loadProblemViews } from '../../lib/problem';
-import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl, getDefaultCangjieVersion } from '../../lib/seo';
 import { loadTopicViews, type TopicView } from '../../lib/topic';
 
 export async function getStaticPaths() {
@@ -28,6 +28,7 @@ const relatedTopics = topic.relatedTopicSlugs
   .map((s) => topicBySlug.get(s))
   .filter((t): t is TopicView => Boolean(t));
 
+const cangjieVersion = getDefaultCangjieVersion();
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
 const markdownUrl = new URL(`/topics/${topic.slug}.md`, siteBase).href;
@@ -81,7 +82,7 @@ const jsonLd = buildCollectionJsonLd(
       <div class="font-mono text-xs flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3" style="color: var(--text-faint);">
         <span style="color: var(--color-accent);">{topic.problems.length} 题</span>
         <span>·</span>
-        <span>Cangjie 1.0.5</span>
+        <span>Cangjie {cangjieVersion}</span>
         {topic.lastmod && (
           <>
             <span>·</span>

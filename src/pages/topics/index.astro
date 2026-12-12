@@ -1,7 +1,7 @@
 ---
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import { loadProblemViews } from '../../lib/problem';
-import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl, getDefaultCangjieVersion } from '../../lib/seo';
 import { loadTopicViews } from '../../lib/topic';
 
 const allProblems = await loadProblemViews('zh-CN');
@@ -14,6 +14,7 @@ for (const topic of topics) {
   }
 }
 
+const cangjieVersion = getDefaultCangjieVersion();
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
 const description = `仓颉语言（Cangjie）算法竞赛核心专题汇总，覆盖 ${topics.length} 个算法模块、共 ${coveredKeys.size} 道 AC 题解，含写法要点、避坑指南与分级题单。`;
@@ -42,7 +43,7 @@ const jsonLd = buildCollectionJsonLd(
       算法专题
     </h1>
     <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-dim);">
-      按算法知识体系聚合仓颉（Cangjie 1.0.5）竞赛写法要点、常见踩坑与由易到难的 AC 题单。
+      按算法知识体系聚合仓颉（Cangjie {cangjieVersion}）竞赛写法要点、常见踩坑与由易到难的 AC 题单。
     </p>
     <p class="mt-1.5 font-mono text-xs" style="color: var(--text-faint);">
       {topics.length} 个专题 · 覆盖 {coveredKeys.size} / {allProblems.length} 题
