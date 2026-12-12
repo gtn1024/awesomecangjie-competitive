@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getOjDisplayName } from '../adapters/types';
-import { gitLastModified } from './gitDate';
+import { gitDirLastModified } from './gitDate';
 import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
@@ -207,10 +207,11 @@ export async function loadTopicViews(
 
     const difficultyCounts = countDifficultyTiers(matched);
 
-    let lastmod = entry.filePath ? gitLastModified(entry.filePath) : undefined;
+    let lastmod = entry.filePath ? gitDirLastModified(entry.filePath) : undefined;
     for (const p of matched) {
-      if (p.date && (!lastmod || p.date.getTime() > lastmod.getTime())) {
-        lastmod = p.date;
+      const pMod = p.lastModified ?? p.date;
+      if (pMod && (!lastmod || pMod.getTime() > lastmod.getTime())) {
+        lastmod = pMod;
       }
     }
 

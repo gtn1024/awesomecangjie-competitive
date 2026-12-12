@@ -59,6 +59,14 @@ export function renderProblemMarkdown(view: ProblemView, siteBase: URL): string 
     const label = locale === 'en' ? 'Published' : '发布日期';
     metaLines.push(`- ${label}: ${view.date.toISOString().slice(0, 10)}`);
   }
+  if (view.lastModified) {
+    const modStr = view.lastModified.toISOString().slice(0, 10);
+    const pubStr = view.date?.toISOString().slice(0, 10);
+    if (modStr !== pubStr) {
+      const label = locale === 'en' ? 'Updated' : '更新日期';
+      metaLines.push(`- ${label}: ${modStr}`);
+    }
+  }
   if (view.sourceUrl) {
     const label = locale === 'en' ? 'Problem URL' : '原题链接';
     metaLines.push(`- ${label}: ${view.sourceUrl}`);

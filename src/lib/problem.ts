@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getAdapter, listOjs } from '../adapters/registry';
 import type { OjAdapter } from '../adapters/types';
-import { gitAddDate } from './gitDate';
+import { gitDirDates } from './gitDate';
 import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
@@ -25,6 +25,7 @@ export interface ProblemView {
   memoryLimit?: string;
   sourceUrl?: string;
   date?: Date;
+  lastModified?: Date;
   adapter: OjAdapter;
   entry: ProblemEntry;
 }
@@ -188,8 +189,9 @@ export async function loadAllProblemViews(): Promise<ProblemView[]> {
 
     const adapter = assertOjRegistered(meta.data.oj);
     const sourceUrl = adapter.problemUrl(meta.data.pid) ?? meta.data.sourceUrl;
-    const date =
-      meta.data.date ?? (entry.filePath ? gitAddDate(entry.filePath) : undefined);
+    const dirDates = entry.filePath ? gitDirDates(entry.filePath) : {};
+    const date = meta.data.date ?? dirDates.added;
+    const lastModified = dirDates.modified ?? date;
 
     const localeSet = localesByKey.get(key) ?? new Set([locale]);
     const availableLocales = SUPPORTED_LOCALES.filter((l) => localeSet.has(l));
@@ -207,6 +209,7 @@ export async function loadAllProblemViews(): Promise<ProblemView[]> {
       memoryLimit: meta.data.memoryLimit,
       sourceUrl,
       date,
+      lastModified,
       adapter,
       entry,
     };

@@ -28,11 +28,20 @@ const noindex = items.length < MIN_INDEXABLE_TAG_COUNT;
 const description = `「${tag}」算法标签下的仓颉语言竞赛题解汇总，共 ${items.length} 题，包含思路分析、复杂度与完整仓颉实现。`;
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
-const jsonLd = buildCollectionJsonLd(`${tag} · 仓颉算法题解`, description, pageUrl, [
-  { name: '首页', url: canonicalUrl('/', siteBase) },
-  { name: '标签', url: canonicalUrl('/tags/', siteBase) },
-  { name: tag, url: pageUrl },
-]);
+const jsonLd = buildCollectionJsonLd(
+  `${tag} · 仓颉算法题解`,
+  description,
+  pageUrl,
+  [
+    { name: '首页', url: canonicalUrl('/', siteBase) },
+    { name: '标签', url: canonicalUrl('/tags/', siteBase) },
+    { name: tag, url: pageUrl },
+  ],
+  items.map((p) => ({
+    name: `${p.adapter.displayName} #${p.pid} ${p.title}`,
+    url: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, siteBase),
+  })),
+);
 ---
 
 <SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description} noindex={noindex} jsonLd={jsonLd}>

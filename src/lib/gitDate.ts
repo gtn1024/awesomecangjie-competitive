@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
-const cache = new Map<string, Date | undefined>();
+const dirDatesCache = new Map<string, { added?: Date; modified?: Date }>();
 const lastModCache = new Map<string, Date | undefined>();
 let repoRoot: string | undefined;
 
@@ -19,33 +19,48 @@ function getRepoRoot(): string | undefined {
   return repoRoot;
 }
 
-export function gitAddDate(filePath: string): Date | undefined {
+export function gitDirDates(filePath: string): { added?: Date; modified?: Date } {
   const absPath = path.resolve(process.cwd(), filePath);
   const problemDir = path.dirname(absPath);
-  if (cache.has(problemDir)) return cache.get(problemDir);
+  const cached = dirDatesCache.get(problemDir);
+  if (cached) return cached;
 
-  let date: Date | undefined;
+  let result: { added?: Date; modified?: Date } = {};
   const root = getRepoRoot();
   if (root) {
     const rel = path.relative(root, problemDir);
     try {
       const out = execFileSync(
         'git',
-        ['log', '--diff-filter=A', '--format=%ct', '--', rel],
+        ['log', '--format=%ct', '--', rel],
         { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
       );
       const stamps = out
         .split('\n')
         .map((l) => l.trim())
         .filter(Boolean);
-      const first = stamps.pop();
-      if (first) date = new Date(Number(first) * 1000);
+      if (stamps.length > 0) {
+        const latestTs = Number(stamps[0]);
+        const firstTs = Number(stamps[stamps.length - 1]);
+        result = {
+          added: Number.isFinite(firstTs) && firstTs > 0 ? new Date(firstTs * 1000) : undefined,
+          modified: Number.isFinite(latestTs) && latestTs > 0 ? new Date(latestTs * 1000) : undefined,
+        };
+      }
     } catch {
       // ignore
     }
   }
-  cache.set(problemDir, date);
-  return date;
+  dirDatesCache.set(problemDir, result);
+  return result;
+}
+
+export function gitAddDate(filePath: string): Date | undefined {
+  return gitDirDates(filePath).added;
+}
+
+export function gitDirLastModified(filePath: string): Date | undefined {
+  return gitDirDates(filePath).modified;
 }
 
 export function gitLastModified(filePath: string): Date | undefined {

@@ -34,10 +34,19 @@ const difficultyCounts = countDifficultyTiers(fullList);
 const description = `${adapter.displayName}（${adapter.id}）仓颉语言算法竞赛题解目录，共收录 ${pagination.total} 篇题解，含思路分析、复杂度与完整 AC 代码。`;
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
-const jsonLd = buildCollectionJsonLd(`${adapter.displayName} 仓颉题解目录`, description, pageUrl, [
-  { name: '首页', url: canonicalUrl('/', siteBase) },
-  { name: adapter.displayName, url: pageUrl },
-]);
+const jsonLd = buildCollectionJsonLd(
+  `${adapter.displayName} 仓颉题解目录`,
+  description,
+  pageUrl,
+  [
+    { name: '首页', url: canonicalUrl('/', siteBase) },
+    { name: adapter.displayName, url: pageUrl },
+  ],
+  pagination.items.map((p) => ({
+    name: `${adapter.displayName} #${p.pid} ${p.title}`,
+    url: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, siteBase),
+  })),
+);
 ---
 
 <SidebarLayout title={`${adapter.displayName} 仓颉题解目录 · Awesome Cangjie`} description={description} jsonLd={jsonLd}>

@@ -1,13 +1,27 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { ProblemView } from './problem';
+import { listOjs } from '../adapters/registry';
 import { getOjDisplayName } from '../adapters/types';
-import { UI_TEXT, localePath } from './i18n';
+import { UI_TEXT, localePath, type Locale } from './i18n';
 
 export const SITE_URL = 'https://competitive.awesomecangjie.com';
 export const SITE_NAME = 'Awesome Cangjie Competitive';
 export const SITE_SHORT_NAME = 'Awesome Cangjie';
 export const REPO_URL = 'https://github.com/gtn1024/awesomecangjie-competitive';
+export const CANGJIE_SITE_URL = 'https://cangjie-lang.cn/';
+export const DEFAULT_OG_IMAGE_PATH = '/og-default.png';
+export const DEFAULT_OG_IMAGE_WIDTH = 1200;
+export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 export const DEFAULT_DESCRIPTION =
   '用华为仓颉编程语言（Cangjie）刷算法竞赛题的开源题解库，包含思路分析、复杂度推导与可 AC 仓颉代码实现。';
+
+export function getDefaultCangjieVersion(): string {
+  for (const adapter of listOjs()) {
+    if (adapter.cangjie?.version) return adapter.cangjie.version;
+  }
+  return '1.0.5';
+}
 
 export function canonicalUrl(pathname: string, site?: URL): string {
   const base = site ?? new URL(SITE_URL);
@@ -80,6 +94,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, u
 }
 
 export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown>[] {
+  const base = new URL(siteUrl);
   return [
     {
       '@context': 'https://schema.org',
@@ -87,16 +102,26 @@ export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown>[] {
       name: SITE_NAME,
       alternateName: SITE_SHORT_NAME,
       url: siteUrl,
-      inLanguage: 'zh-CN',
+      inLanguage: ['zh-CN', 'en'],
       description: DEFAULT_DESCRIPTION,
+      image: canonicalUrl(DEFAULT_OG_IMAGE_PATH, base),
       publisher: {
         '@type': 'Organization',
         name: SITE_SHORT_NAME,
         url: siteUrl,
+        logo: canonicalUrl('/favicon-192.png', base),
         sameAs: [REPO_URL],
       },
     },
   ];
+}
+
+function resolveSolutionCodeUrl(filePath: string | undefined, pageUrl: string): string {
+  if (!filePath) return pageUrl;
+  const solutionPath = path.join(path.dirname(path.resolve(process.cwd(), filePath)), 'solution.cj');
+  if (!fs.existsSync(solutionPath)) return pageUrl;
+  const relPosix = path.relative(process.cwd(), solutionPath).split(path.sep).join('/');
+  return `${REPO_URL}/blob/master/${relPosix}`;
 }
 
 export function buildProblemJsonLd(
@@ -108,6 +133,30 @@ export function buildProblemJsonLd(
   const ojName = getOjDisplayName(view.adapter, view.locale);
   const ui = UI_TEXT[view.locale];
   const base = new URL(siteUrl);
+  const orgPublisher = {
+    '@type': 'Organization',
+    name: SITE_SHORT_NAME,
+    url: siteUrl,
+    logo: canonicalUrl('/favicon-192.png', base),
+    sameAs: [REPO_URL],
+  };
+
+  const sourceCode: Record<string, unknown> = {
+    '@type': 'SoftwareSourceCode',
+    name: `${view.title} (${ojName} #${view.pid}) Cangjie Source Code`,
+    programmingLanguage: {
+      '@type': 'ComputerLanguage',
+      name: 'Cangjie',
+      alternateName: '仓颉',
+      url: CANGJIE_SITE_URL,
+    },
+    codeRepository: REPO_URL,
+    url: resolveSolutionCodeUrl(view.entry.filePath, pageUrl),
+  };
+
+  if (view.adapter.cangjie) {
+    sourceCode.runtimePlatform = `Cangjie ${view.adapter.cangjie.version}`;
+  }
 
   const article: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -117,18 +166,15 @@ export function buildProblemJsonLd(
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     inLanguage: view.locale,
-    programmingLanguage: 'Cangjie',
+    image: canonicalUrl(DEFAULT_OG_IMAGE_PATH, base),
+    author: orgPublisher,
     isPartOf: {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: siteUrl,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_SHORT_NAME,
-      url: siteUrl,
-      sameAs: [REPO_URL],
-    },
+    publisher: orgPublisher,
+    hasPart: sourceCode,
   };
 
   if (view.tags.length > 0) {
@@ -136,6 +182,9 @@ export function buildProblemJsonLd(
   }
   if (view.date) {
     article.datePublished = view.date.toISOString();
+  }
+  if (view.lastModified) {
+    article.dateModified = view.lastModified.toISOString();
   }
   if (view.sourceUrl) {
     article.about = {
@@ -165,6 +214,7 @@ export function buildCollectionJsonLd(
   pageUrl: string,
   breadcrumbs: BreadcrumbItem[],
   items?: CollectionItemEntry[],
+  inLanguage: Locale = 'zh-CN',
 ): Record<string, unknown>[] {
   const collection: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -172,7 +222,7 @@ export function buildCollectionJsonLd(
     name,
     description,
     url: pageUrl,
-    inLanguage: 'zh-CN',
+    inLanguage,
   };
 
   if (items && items.length > 0) {

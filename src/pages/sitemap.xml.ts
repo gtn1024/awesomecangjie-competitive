@@ -6,9 +6,20 @@ import {
   groupProblemsByOj,
   groupProblemsByTag,
   loadAllProblemViews,
+  paginate,
 } from '../lib/problem';
 import { SITE_URL, canonicalUrl } from '../lib/seo';
 import { loadTopicViews } from '../lib/topic';
+
+function maxIsoDate(dates: Array<Date | undefined>): string | undefined {
+  let latest: Date | undefined;
+  for (const d of dates) {
+    if (d && (!latest || d.getTime() > latest.getTime())) {
+      latest = d;
+    }
+  }
+  return latest?.toISOString().slice(0, 10);
+}
 
 function escapeXml(value: string): string {
   return value
@@ -38,10 +49,13 @@ export const GET: APIRoute = async ({ site }) => {
   const byOj = groupProblemsByOj(zhViews);
   const byTag = groupProblemsByTag(zhViews);
 
+  const allProblemDates = zhViews.map((p) => p.lastModified ?? p.date);
+  const allTopicDates = topics.map((t) => t.lastmod);
+
   const entries: SitemapEntry[] = [
-    { loc: canonicalUrl('/', base) },
-    { loc: canonicalUrl('/topics/', base) },
-    { loc: canonicalUrl('/tags/', base) },
+    { loc: canonicalUrl('/', base), lastmod: maxIsoDate([...allProblemDates, ...allTopicDates]) },
+    { loc: canonicalUrl('/topics/', base), lastmod: maxIsoDate(allTopicDates) },
+    { loc: canonicalUrl('/tags/', base), lastmod: maxIsoDate(allProblemDates) },
   ];
 
   for (const topic of topics) {
@@ -53,16 +67,26 @@ export const GET: APIRoute = async ({ site }) => {
 
   for (const [oj, list] of byOj) {
     if (list.length === 0) continue;
-    entries.push({ loc: canonicalUrl(`/${oj}/`, base) });
+    entries.push({
+      loc: canonicalUrl(`/${oj}/`, base),
+      lastmod: maxIsoDate(list.map((p) => p.lastModified ?? p.date)),
+    });
     const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     for (let page = 2; page <= totalPages; page++) {
-      entries.push({ loc: canonicalUrl(`/${oj}/page/${page}/`, base) });
+      const pageItems = paginate(list, page).items;
+      entries.push({
+        loc: canonicalUrl(`/${oj}/page/${page}/`, base),
+        lastmod: maxIsoDate(pageItems.map((p) => p.lastModified ?? p.date)),
+      });
     }
   }
 
   for (const [tag, list] of byTag) {
     if (list.length < MIN_INDEXABLE_TAG_COUNT) continue;
-    entries.push({ loc: canonicalUrl(`/tags/${encodeURIComponent(tag)}/`, base) });
+    entries.push({
+      loc: canonicalUrl(`/tags/${encodeURIComponent(tag)}/`, base),
+      lastmod: maxIsoDate(list.map((p) => p.lastModified ?? p.date)),
+    });
   }
 
   for (const p of allViews) {
@@ -91,7 +115,7 @@ export const GET: APIRoute = async ({ site }) => {
 
     entries.push({
       loc,
-      lastmod: p.date?.toISOString().slice(0, 10),
+      lastmod: (p.lastModified ?? p.date)?.toISOString().slice(0, 10),
       alternates,
     });
   }
