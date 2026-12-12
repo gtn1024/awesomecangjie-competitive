@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { listOjs } from '../adapters/registry';
 import { toProblemView, groupProblemsByOj, groupProblemsByTag, recentSolutions } from '../lib/problem';
 import SidebarLayout from '../layouts/SidebarLayout.astro';
 import OjSidebar from '../components/OjSidebar.astro';
@@ -12,9 +13,14 @@ const byOj = groupProblemsByOj(problems);
 const byTag = groupProblemsByTag(problems);
 const tagCounts = new Map([...byTag.entries()].map(([tag, list]) => [tag, list.length]));
 const recent = recentSolutions(problems);
+const ojNames = listOjs()
+  .filter((a) => (byOj.get(a.id)?.length ?? 0) > 0)
+  .map((a) => a.displayName)
+  .join('、');
+const description = `使用华为仓颉编程语言（Cangjie）编写的算法竞赛开源题解库，已收录 ${problems.length} 篇题解（覆盖 ${ojNames}），提供数据规模、思路推导、复杂度分析与可 AC 实现。`;
 ---
 
-<SidebarLayout title="Awesome Cangjie Competitive">
+<SidebarLayout title="Awesome Cangjie Competitive · 仓颉语言算法竞赛题解库" description={description}>
   <Fragment slot="sidebar">
     <OjSidebar counts={byOj} />
   </Fragment>

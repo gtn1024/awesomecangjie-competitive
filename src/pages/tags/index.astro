@@ -9,9 +9,10 @@ const problems = entries.map(toProblemView);
 const byOj = groupProblemsByOj(problems);
 const byTag = groupProblemsByTag(problems);
 const tags = [...byTag.entries()].sort((a, b) => b[1].length - a[1].length);
+const description = `按算法与数据结构标签浏览全部 ${tags.length} 个标签、共 ${problems.length} 篇仓颉语言竞赛题解。`;
 ---
 
-<SidebarLayout title="标签 · Awesome Cangjie">
+<SidebarLayout title="算法标签 · 仓颉竞赛题解 · Awesome Cangjie" description={description}>
   <Fragment slot="sidebar">
     <OjSidebar counts={byOj} />
   </Fragment>

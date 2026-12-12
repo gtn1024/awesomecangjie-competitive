@@ -1,6 +1,7 @@
 ---
 import path from 'node:path';
 import type { ProblemView } from '../lib/problem';
+import { buildProblemDescription } from '../lib/seo';
 import SidebarLayout from './SidebarLayout.astro';
 import ProblemSidebar from '../components/ProblemSidebar.astro';
 
@@ -13,9 +14,16 @@ const { adapter } = view;
 const editUrl = view.entry.filePath
   ? `https://github.com/gtn1024/awesomecangjie-competitive/edit/master/${path.relative(process.cwd(), view.entry.filePath)}`
   : undefined;
+const description = buildProblemDescription(view);
+const isoDate = view.date ? view.date.toISOString().slice(0, 10) : undefined;
 ---
 
-<SidebarLayout title={`${view.title} · ${adapter.displayName} · Awesome Cangjie`}>
+<SidebarLayout
+  title={`${view.title} (${adapter.displayName} #${view.pid}) · 仓颉题解 · Awesome Cangjie`}
+  description={description}
+  ogType="article"
+  publishedTime={view.date?.toISOString()}
+>
   <Fragment slot="sidebar">
     <ProblemSidebar oj={view.oj} ojDisplayName={adapter.displayName} activePid={view.pid} problems={ojProblems} />
   </Fragment>
@@ -66,6 +74,9 @@ const editUrl = view.entry.filePath
         )}
         {view.memoryLimit && (
           <li><span style="color: var(--text-faint);">空限</span> {view.memoryLimit}</li>
+        )}
+        {isoDate && (
+          <li><span style="color: var(--text-faint);">日期</span> <time datetime={isoDate}>{isoDate}</time></li>
         )}
         {view.tags.length > 0 && (
           <li class="flex gap-1.5">

@@ -32,9 +32,10 @@ const adapter = assertOjRegistered(oj!);
 const page = Number(n);
 const fullList = byOj.get(oj!) ?? [];
 const pagination = paginate(fullList, page);
+const description = `${adapter.displayName}（${adapter.id}）仓颉语言算法竞赛题解目录第 ${pagination.page} 页（共 ${pagination.totalPages} 页，${pagination.total} 篇题解）。`;
 ---
 
-<SidebarLayout title={`${adapter.displayName} · 第 ${page} 页 · Awesome Cangjie`}>
+<SidebarLayout title={`${adapter.displayName} 仓颉题解 · 第 ${page} 页 · Awesome Cangjie`} description={description}>
   <Fragment slot="sidebar">
     <OjSidebar activeOj={oj} counts={byOj} />
   </Fragment>

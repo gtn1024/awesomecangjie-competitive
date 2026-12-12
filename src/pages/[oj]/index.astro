@@ -24,9 +24,10 @@ const { oj } = Astro.params;
 const adapter = assertOjRegistered(oj!);
 const fullList = byOj.get(oj!) ?? [];
 const pagination = paginate(fullList, 1);
+const description = `${adapter.displayName}（${adapter.id}）仓颉语言算法竞赛题解目录，共收录 ${pagination.total} 篇题解，含思路分析、复杂度与完整 AC 代码。`;
 ---
 
-<SidebarLayout title={`${adapter.displayName} · Awesome Cangjie`}>
+<SidebarLayout title={`${adapter.displayName} 仓颉题解目录 · Awesome Cangjie`} description={description}>
   <Fragment slot="sidebar">
     <OjSidebar activeOj={oj} counts={byOj} />
   </Fragment>

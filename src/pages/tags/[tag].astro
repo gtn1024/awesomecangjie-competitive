@@ -19,9 +19,10 @@ const { tag } = Astro.props;
 const byTag = groupProblemsByTag(allProblems);
 const byOj = groupProblemsByOj(allProblems);
 const items = byTag.get(tag) ?? [];
+const description = `「${tag}」算法标签下的仓颉语言竞赛题解汇总，共 ${items.length} 题，包含思路分析、复杂度与完整仓颉实现。`;
 ---
 
-<SidebarLayout title={`${tag} · 标签 · Awesome Cangjie`}>
+<SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description}>
   <Fragment slot="sidebar">
     <OjSidebar counts={byOj} />
   </Fragment>
