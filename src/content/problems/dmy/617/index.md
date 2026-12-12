@@ -27,6 +27,9 @@ $1\le K\le N\le 10^5$，$0<A_1<A_2<\cdots<A_N<L\le 10^9$。
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.convert.*
@@ -68,3 +71,5 @@ main() {
     println(lo)
 }
 ```
+
+</details>

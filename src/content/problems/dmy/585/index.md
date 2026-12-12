@@ -29,6 +29,9 @@ $1 \le N, M \le 2 \times 10^5$，$1 \le A_i, B_j \le 10^{18}$，$0 \le D \le 10^
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.convert.*
@@ -67,3 +70,5 @@ main() {
     println(ans)
 }
 ```
+
+</details>

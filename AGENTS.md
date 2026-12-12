@@ -44,6 +44,7 @@ pnpm astro      # 直接调用 astro CLI
 1. 在 `src/content/problems/<oj>/<pid>/index.md` 创建文件。frontmatter 必须满足 `src/content.config.ts` 的 schema：必填 `oj`、`pid`、`title`；可选 `difficulty`、`tags`、`timeLimit`、`memoryLimit`、`sourceUrl`、`date`（不填时自动回退到 git 提交日期）。
 2. `oj` 必须与 `src/adapters/` 中已注册的适配器 id 一致；未注册的 OJ 会在 `assertOjRegistered` 处抛错。
 3. 题解正文建议按「数据规模 / 思路 / 复杂度 / 仓颉实现」组织。仓颉代码块使用 ` ```cangjie ` 语言标记，数学公式使用 KaTeX（`$...$` 行内、`$$...$$` 块级）。
+4. 完整仓颉实现默认用 `<details>` 和 `<summary>查看仓颉实现</summary>` 折叠，代码块前后各留一空行。正文中的短代码片段可按需折叠，示例见 [README](README.md#按需折叠代码)。
 
 新增 OJ：
 

@@ -29,6 +29,9 @@ $$lo \leftarrow \max(l_i,\ lo - k),\qquad hi \leftarrow \min(r_i,\ hi + k).$$
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 
@@ -87,3 +90,5 @@ main() {
     }
 }
 ```
+
+</details>

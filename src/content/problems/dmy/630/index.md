@@ -31,9 +31,12 @@ memoryLimit: 512m
 - 时间复杂度：$O(n+q)$。
 - 空间复杂度：$O(n)$。
 
-## 实现
+## 仓颉实现
 
 输入规模达 $5\times 10^5$ 行，使用快读（一次性读入全部输入后手动扫描字节）。
+
+<details>
+<summary>查看仓颉实现</summary>
 
 ```cangjie
 import std.env.*
@@ -106,3 +109,5 @@ main() {
     println(out.toString())
 }
 ```
+
+</details>

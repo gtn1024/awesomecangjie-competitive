@@ -30,6 +30,9 @@ $1 \le t \le 1000$，$1 \le n \le 10^5$，$0 \le a_i, b_i \le 100$，同一输�
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.sort.*
@@ -96,3 +99,5 @@ main() {
     }
 }
 ```
+
+</details>

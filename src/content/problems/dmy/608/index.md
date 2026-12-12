@@ -34,6 +34,9 @@ $1\le t\le 1000$，$1\le n,c_i\le 2\times 10^5$，$\sum n\le 2\times 10^5$。
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.convert.*
@@ -66,3 +69,5 @@ main() {
     }
 }
 ```
+
+</details>

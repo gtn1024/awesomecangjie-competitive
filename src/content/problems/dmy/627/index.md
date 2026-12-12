@@ -28,9 +28,14 @@ $$\gcd(x_u,x_v)=c \iff \forall p,\ \min(a_u,a_v)=v_p(c),\qquad \operatorname{lcm
 - $t=1$（$\min(a,b)=\alpha$）：$a<\alpha$ 时不可行；$a=\alpha$ 时 $b$ 可以取 $[\alpha,e]$ 中任意值（后缀和）；$a>\alpha$ 时必须有 $b=\alpha$。
 - $t=2$（$\max(a,b)=\alpha$）：$a>\alpha$ 时不可行；$a=\alpha$ 时 $b$ 可以取 $[0,\alpha]$ 中任意值（前缀和）；$a<\alpha$ 时必须有 $b=\alpha$。
 
+## 复杂度
+
 每条边的转移 $O(e)$，一个质数的 DP 为 $O(n\cdot e)$。由于 $M\le 10^9$，有 $\sum_p e_p\le \log_2 M<30$，总复杂度 $O\!\left(n\sum e_p\right)\le 2\times 10^5\times 30$，非常宽裕。
 
-## 代码
+## 仓颉实现
+
+<details>
+<summary>查看仓颉实现</summary>
 
 ```cangjie
 import std.env.*
@@ -221,3 +226,5 @@ main() {
     }
 }
 ```
+
+</details>

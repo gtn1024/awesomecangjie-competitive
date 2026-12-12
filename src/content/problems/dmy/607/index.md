@@ -35,6 +35,9 @@ $1 \le N \le 2 \times 10^5$，$1 \le A_i, B_i \le 10^9$。
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.sort.*
@@ -83,3 +86,5 @@ main() {
     println(if (ok) { "Yes" } else { "No" })
 }
 ```
+
+</details>

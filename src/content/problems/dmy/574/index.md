@@ -39,9 +39,16 @@ $$\sum_{a\ \text{为小于位置}} w_L(a)\cdot\sum_{\substack{c>a\\ c\ \text{为
 
 对每个 $\delta$ 从右往左扫一遍维护右侧连续相等长度与 $w_R$ 的后缀和 $\mathrm{suff}$，再从左往右扫一遍维护左侧连续相等长度，遇到「小于」位置累加 $w_L(a)\cdot \mathrm{suff}[a+1]$ 即可。
 
-所有 $\delta$ 的对齐位置总数恰为 $n\cdot m$，总复杂度 $O(n(n+m))$，对 $n,m\le 4000$ 约 $3\times 10^7$ 次比较。答案上界约 $n^2m$ 量级，用 64 位整数累加。
+答案上界约 $n^2m$ 量级，用 64 位整数累加。
 
-## 代码
+## 复杂度
+
+所有 $\delta$ 的对齐位置总数恰为 $n\cdot m$，总复杂度 $O(n(n+m))$，对 $n,m\le 4000$ 约 $3\times 10^7$ 次比较。
+
+## 仓颉实现
+
+<details>
+<summary>查看仓颉实现</summary>
 
 ```cangjie
 import std.env.*
@@ -107,3 +114,5 @@ main() {
     println(ans)
 }
 ```
+
+</details>

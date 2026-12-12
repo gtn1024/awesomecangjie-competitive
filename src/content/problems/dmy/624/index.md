@@ -47,7 +47,10 @@ $$\text{ans}=\binom{n}{3}-[T\ge 1]\cdot(T-1)-(c_A+c_B+c_C\text{ 总和})+\text{�
 - 时间：$O(26n)$；
 - 空间：$O(n)$（存字符串；计数数组为 $O(26)$）。
 
-## 代码
+## 仓颉实现
+
+<details>
+<summary>查看仓颉实现</summary>
 
 ```cangjie
 import std.convert.*
@@ -149,3 +152,5 @@ main() {
     println(ans)
 }
 ```
+
+</details>

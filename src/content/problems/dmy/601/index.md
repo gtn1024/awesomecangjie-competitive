@@ -32,6 +32,9 @@ $$\min(a, b) + |a - b| = \max(a, b).$$
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.convert.*
@@ -68,3 +71,5 @@ main() {
     println(ans)
 }
 ```
+
+</details>

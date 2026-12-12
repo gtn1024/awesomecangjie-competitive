@@ -32,6 +32,9 @@ $$\sum_{k=2}^{N} b_{\lceil k/2 \rceil} = b_1 + b_2 + b_2 + b_3 + b_3 + \cdots$$
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.convert.*
@@ -49,3 +52,5 @@ main() {
     println(ans)
 }
 ```
+
+</details>

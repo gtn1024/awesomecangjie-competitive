@@ -36,6 +36,9 @@ $f(n)$ 关于 $n$ 单调递增，因此「发完前 $n$ 条是否已达到门槛
 
 ## 仓颉实现
 
+<details>
+<summary>查看仓颉实现</summary>
+
 ```cangjie
 import std.env.*
 import std.convert.*
@@ -73,3 +76,5 @@ main() {
     }
 }
 ```
+
+</details>
