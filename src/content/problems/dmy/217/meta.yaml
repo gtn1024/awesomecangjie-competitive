@@ -1,0 +1,7 @@
+oj: dmy
+pid: '217'
+difficulty: 普及
+tags:
+  - 枚举
+timeLimit: 1s
+memoryLimit: 512m

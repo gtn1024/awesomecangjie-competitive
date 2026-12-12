@@ -1,0 +1,8 @@
+oj: dmy
+pid: '301'
+difficulty: 提高
+tags:
+  - 矩阵快速幂
+  - 图论
+timeLimit: 1s
+memoryLimit: 512m

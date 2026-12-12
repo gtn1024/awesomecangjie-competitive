@@ -1,0 +1,10 @@
+oj: dmy
+pid: '274'
+difficulty: 提高+/省选-
+tags:
+  - 数论
+  - 质因数分解
+  - 莫队
+  - 离线
+timeLimit: 1.5s
+memoryLimit: 512m

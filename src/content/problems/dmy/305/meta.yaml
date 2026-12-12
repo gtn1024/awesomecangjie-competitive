@@ -1,0 +1,7 @@
+oj: dmy
+pid: '305'
+difficulty: 提高
+tags:
+  - 差分
+timeLimit: 1s
+memoryLimit: 512m

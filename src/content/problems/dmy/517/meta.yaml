@@ -1,0 +1,8 @@
+oj: dmy
+pid: '517'
+difficulty: 提高+/省选-
+tags:
+  - 树形 DP
+  - 计数
+timeLimit: 1s
+memoryLimit: 512m

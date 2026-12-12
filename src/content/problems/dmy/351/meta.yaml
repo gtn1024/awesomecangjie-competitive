@@ -1,0 +1,9 @@
+oj: dmy
+pid: '351'
+difficulty: 普及+/提高
+tags:
+  - 图论
+  - BFS
+  - 最短路
+timeLimit: 1s
+memoryLimit: 512m

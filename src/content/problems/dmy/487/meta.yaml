@@ -1,0 +1,10 @@
+oj: dmy
+pid: '487'
+difficulty: 提高+
+tags:
+  - 基环树
+  - 前后缀最小值
+  - 二分查找
+  - 深度优先搜索
+timeLimit: 2s
+memoryLimit: 512m

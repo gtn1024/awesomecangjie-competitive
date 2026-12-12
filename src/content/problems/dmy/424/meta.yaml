@@ -1,0 +1,8 @@
+oj: dmy
+pid: '424'
+difficulty: 普及/提高-
+tags:
+  - 树
+  - 树上 DP
+timeLimit: 1s
+memoryLimit: 512m

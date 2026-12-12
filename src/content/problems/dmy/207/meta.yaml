@@ -1,0 +1,8 @@
+oj: dmy
+pid: '207'
+difficulty: 提高
+tags:
+  - 前缀和
+  - 哈希
+timeLimit: 1.5s
+memoryLimit: 512m

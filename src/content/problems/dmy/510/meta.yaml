@@ -1,0 +1,8 @@
+oj: dmy
+pid: '510'
+difficulty: 提高+
+tags:
+  - 构造
+  - 拓扑排序
+timeLimit: 1s
+memoryLimit: 512m

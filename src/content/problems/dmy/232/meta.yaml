@@ -1,0 +1,9 @@
+oj: dmy
+pid: '232'
+difficulty: 提高
+tags:
+  - 稀疏表
+  - 线段树
+  - 离线
+timeLimit: 3s
+memoryLimit: 512m

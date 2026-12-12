@@ -1,0 +1,10 @@
+oj: dmy
+pid: '340'
+difficulty: 提高+
+tags:
+  - 图论
+  - 二分图
+  - 网络流
+  - 最小割
+timeLimit: 1s
+memoryLimit: 512m

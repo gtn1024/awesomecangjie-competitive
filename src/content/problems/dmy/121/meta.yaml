@@ -1,0 +1,8 @@
+oj: dmy
+pid: '121'
+difficulty: 提高+/省选-
+tags:
+  - 数位DP
+  - 动态规划
+timeLimit: 1s
+memoryLimit: 512m

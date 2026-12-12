@@ -1,0 +1,8 @@
+oj: dmy
+pid: '163'
+difficulty: 提高
+tags:
+  - 模拟
+  - 排序
+timeLimit: 1s
+memoryLimit: 512m

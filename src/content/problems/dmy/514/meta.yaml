@@ -1,0 +1,8 @@
+oj: dmy
+pid: '514'
+difficulty: 普及+/提高
+tags:
+  - 前缀和
+  - 枚举
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '449'
+difficulty: 提高
+tags:
+  - 并查集
+  - 排序
+timeLimit: 1s
+memoryLimit: 512m

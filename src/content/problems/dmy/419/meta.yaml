@@ -1,0 +1,8 @@
+oj: dmy
+pid: '419'
+difficulty: 提高
+tags:
+  - 状压 DP
+  - 子集枚举
+timeLimit: 2s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '212'
+difficulty: 提高
+tags:
+  - 数学
+  - 同余
+timeLimit: 1s
+memoryLimit: 512m

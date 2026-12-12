@@ -1,0 +1,8 @@
+oj: dmy
+pid: '522'
+difficulty: 普及+/提高
+tags:
+  - 双指针
+  - 计数
+timeLimit: 1s
+memoryLimit: 256m

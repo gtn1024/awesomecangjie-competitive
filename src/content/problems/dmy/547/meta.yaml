@@ -1,0 +1,7 @@
+oj: dmy
+pid: '547'
+difficulty: 提高+
+tags:
+  - 数位DP
+timeLimit: 1s
+memoryLimit: 256m

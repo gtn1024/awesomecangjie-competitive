@@ -1,0 +1,7 @@
+oj: dmy
+pid: '423'
+difficulty: 入门
+tags:
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

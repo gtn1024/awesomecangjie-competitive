@@ -1,0 +1,7 @@
+oj: dmy
+pid: '429'
+difficulty: 入门
+tags:
+  - 滑动窗口
+timeLimit: 1s
+memoryLimit: 512m

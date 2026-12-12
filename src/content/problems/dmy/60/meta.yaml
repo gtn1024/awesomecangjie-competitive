@@ -1,0 +1,9 @@
+oj: dmy
+pid: '60'
+difficulty: 提高
+tags:
+  - 线段树
+  - 仿射变换
+  - 模运算
+timeLimit: 2s
+memoryLimit: 512m

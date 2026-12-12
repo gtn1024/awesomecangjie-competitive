@@ -1,0 +1,7 @@
+oj: dmy
+pid: '434'
+difficulty: 入门
+tags:
+  - 哈希表
+timeLimit: 1s
+memoryLimit: 512m

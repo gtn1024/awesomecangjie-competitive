@@ -1,0 +1,9 @@
+oj: dmy
+pid: '442'
+difficulty: 普及-
+tags:
+  - 图论
+  - 连通分量
+  - 构造
+timeLimit: 1s
+memoryLimit: 512m

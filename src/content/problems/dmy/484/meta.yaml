@@ -1,0 +1,8 @@
+oj: dmy
+pid: '484'
+difficulty: 普及+/提高
+tags:
+  - 差分
+  - 离散化
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '333'
+difficulty: 提高
+tags:
+  - 数论
+  - 离线查询
+  - 线段树
+timeLimit: 2s
+memoryLimit: 512m

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '140'
+difficulty: 提高
+tags:
+  - 字符串
+  - 动态规划
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '511'
+difficulty: 提高+/省选-
+tags:
+  - 字符串
+  - 计数
+timeLimit: 1s
+memoryLimit: 512m

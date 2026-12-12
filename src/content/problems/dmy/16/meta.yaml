@@ -1,0 +1,8 @@
+oj: dmy
+pid: '16'
+difficulty: 普及/提高-
+tags:
+  - 双指针
+  - 排序
+timeLimit: 1s
+memoryLimit: 512m

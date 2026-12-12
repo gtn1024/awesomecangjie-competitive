@@ -1,0 +1,9 @@
+oj: dmy
+pid: '438'
+difficulty: 普及/提高-
+tags:
+  - 单调栈
+  - 离线
+  - 线段树
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '300'
+difficulty: 提高
+tags:
+  - 树
+  - 树形 DP
+  - 二分答案
+timeLimit: 2s
+memoryLimit: 512m

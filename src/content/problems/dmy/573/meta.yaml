@@ -1,0 +1,9 @@
+oj: dmy
+pid: '573'
+difficulty: 普及+/提高
+tags:
+  - 位运算
+  - 贪心
+  - 构造
+timeLimit: 1s
+memoryLimit: 512m

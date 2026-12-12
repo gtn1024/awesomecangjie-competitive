@@ -1,0 +1,9 @@
+oj: dmy
+pid: '114'
+difficulty: 提高+/省选-
+tags:
+  - 线段树
+  - 离线
+  - 贪心
+timeLimit: 2s
+memoryLimit: 512m

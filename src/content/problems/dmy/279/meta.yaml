@@ -1,0 +1,9 @@
+oj: dmy
+pid: '279'
+difficulty: 提高
+tags:
+  - 博弈论
+  - ST 表
+  - 区间最值
+timeLimit: 1s
+memoryLimit: 512m

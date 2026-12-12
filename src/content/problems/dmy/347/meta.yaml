@@ -1,0 +1,9 @@
+oj: dmy
+pid: '347'
+difficulty: 省选
+tags:
+  - 动态规划
+  - 矩阵
+  - 线段树
+timeLimit: 3s
+memoryLimit: 1024m

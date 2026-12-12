@@ -1,0 +1,9 @@
+oj: dmy
+pid: '285'
+difficulty: 提高
+tags:
+  - 差分
+  - 树状数组
+  - 逆向递推
+timeLimit: 1s
+memoryLimit: 512m

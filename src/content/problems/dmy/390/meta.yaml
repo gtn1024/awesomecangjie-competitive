@@ -1,0 +1,8 @@
+oj: dmy
+pid: '390'
+difficulty: 普及+/提高
+tags:
+  - 矩阵快速幂
+  - 质因数分解
+timeLimit: 1s
+memoryLimit: 512m

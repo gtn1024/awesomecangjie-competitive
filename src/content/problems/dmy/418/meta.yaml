@@ -1,0 +1,8 @@
+oj: dmy
+pid: '418'
+difficulty: 普及+/提高
+tags:
+  - 排序
+  - 数学
+timeLimit: 1s
+memoryLimit: 512m

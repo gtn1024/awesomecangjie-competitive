@@ -1,0 +1,10 @@
+oj: dmy
+pid: '308'
+difficulty: 省选
+tags:
+  - 数据结构
+  - 树状数组
+  - 位运算
+  - 离线处理
+timeLimit: 3s
+memoryLimit: 512m

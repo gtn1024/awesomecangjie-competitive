@@ -1,0 +1,8 @@
+oj: dmy
+pid: '502'
+difficulty: 入门
+tags:
+  - 线性DP
+  - 完全背包
+timeLimit: 1s
+memoryLimit: 256m

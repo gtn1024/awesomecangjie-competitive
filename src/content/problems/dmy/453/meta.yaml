@@ -1,0 +1,7 @@
+oj: dmy
+pid: '453'
+difficulty: 简单
+tags:
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

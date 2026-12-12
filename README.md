@@ -27,29 +27,27 @@ pnpm preview    # 本地预览生产构建
 
 ## 如何添加题目
 
-1. 在 `src/content/problems/<oj>/<pid>/index.md` 新建文件
-2. frontmatter 需符合 `src/content.config.ts` 中的 schema（`oj`、`pid`、`title` 为必填）
-3. 正文建议按「数据规模 / 思路 / 复杂度 / 仓颉实现」组织，仓颉代码使用 `cangjie` 语言标记，公式使用 KaTeX 语法
-4. 本地 `pnpm dev` 验证页面，提交前运行 `pnpm build` 保证类型检查通过
+1. 在 `src/content/problems/<oj>/<pid>/` 下新建目录，包含：
+   - `meta.yaml`：公共元数据（`oj`、`pid` 为必填，可选 `difficulty`、`tags`、`timeLimit`、`memoryLimit`、`sourceUrl`、`date`）
+   - `solution.cj`：共享仓颉源代码
+   - `zh-CN.md`（及可选的 `en.md`）：对应语言的题解正文，frontmatter 填写 `title`（及可选 `description`）
+2. 正文建议按「数据规模 / 思路 / 复杂度 / 仓颉实现」组织，通过 `<<< ./solution.cj` 引入代码（支持 `#L10-L25` 行号切片），公式使用 KaTeX 语法
+3. 本地 `pnpm dev` 验证页面，提交前运行 `pnpm build` 保证类型检查通过
 
 ### 按需折叠代码
 
 完整仓颉实现默认用 `<details>` / `<summary>` 包裹并折叠，正文中的短代码片段按需决定是否折叠。摘要文字可自定义：
 
-````markdown
+```markdown
 <details>
 <summary>查看仓颉实现</summary>
 
-```cangjie
-main() {
-    println("Hello, Cangjie!")
-}
-```
+<<< ./solution.cj
 
 </details>
-````
+```
 
-保留代码块前后的空行以正确解析 Markdown。未包裹的代码块正常展示；在 `<details>` 上添加 `open` 属性可默认展开。
+保留 `<<< ./solution.cj` 前后的空行以正确解析 Markdown。未包裹的代码块或指令正常展示；在 `<details>` 上添加 `open` 属性可默认展开。
 
 ## 如何新增 OJ
 

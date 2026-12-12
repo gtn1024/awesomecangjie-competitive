@@ -1,0 +1,8 @@
+oj: dmy
+pid: '578'
+difficulty: 提高
+tags:
+  - 模拟
+  - 链表
+timeLimit: 1s
+memoryLimit: 512m

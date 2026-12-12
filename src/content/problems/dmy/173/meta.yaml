@@ -1,0 +1,9 @@
+oj: dmy
+pid: '173'
+difficulty: 提高
+tags:
+  - 线性代数
+  - 高斯消元
+  - 异或
+timeLimit: 1s
+memoryLimit: 512m

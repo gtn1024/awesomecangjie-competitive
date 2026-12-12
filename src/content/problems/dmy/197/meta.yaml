@@ -1,0 +1,9 @@
+oj: dmy
+pid: '197'
+difficulty: 提高
+tags:
+  - 状态压缩 DP
+  - 矩阵快速幂
+  - 组合计数
+timeLimit: 1s
+memoryLimit: 512m

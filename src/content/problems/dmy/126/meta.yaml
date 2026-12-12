@@ -1,0 +1,9 @@
+oj: dmy
+pid: '126'
+difficulty: 提高
+tags:
+  - 前缀和
+  - 二分
+  - 模拟
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,10 @@
+oj: dmy
+pid: '203'
+difficulty: 提高
+tags:
+  - 树
+  - 最近公共祖先
+  - 倍增
+  - 稀疏表
+timeLimit: 2s
+memoryLimit: 512m

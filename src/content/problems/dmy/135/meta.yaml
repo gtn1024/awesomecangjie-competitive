@@ -1,0 +1,11 @@
+oj: dmy
+pid: '135'
+difficulty: NOI
+tags:
+  - 图论
+  - 并查集
+  - Kruskal 重构树
+  - 点分治
+  - 数论
+timeLimit: 5s
+memoryLimit: 1024m

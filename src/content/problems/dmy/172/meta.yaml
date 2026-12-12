@@ -1,0 +1,9 @@
+oj: dmy
+pid: '172'
+difficulty: 提高
+tags:
+  - 字符串
+  - 枚举
+  - 差分
+timeLimit: 1s
+memoryLimit: 512m

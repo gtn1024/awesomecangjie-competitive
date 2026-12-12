@@ -1,0 +1,9 @@
+oj: dmy
+pid: '319'
+difficulty: 普及+/提高
+tags:
+  - 组合计数
+  - 数学
+  - 快速幂
+timeLimit: 4s
+memoryLimit: 512m

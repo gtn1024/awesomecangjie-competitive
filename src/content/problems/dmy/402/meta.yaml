@@ -1,0 +1,7 @@
+oj: dmy
+pid: '402'
+difficulty: 普及+/提高
+tags:
+  - 线段树
+timeLimit: 2s
+memoryLimit: 512m

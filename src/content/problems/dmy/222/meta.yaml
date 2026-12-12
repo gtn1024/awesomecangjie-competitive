@@ -1,0 +1,8 @@
+oj: dmy
+pid: '222'
+difficulty: 入门
+tags:
+  - 字符串
+  - 模拟
+timeLimit: 1s
+memoryLimit: 512m

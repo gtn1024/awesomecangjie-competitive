@@ -1,0 +1,9 @@
+oj: dmy
+pid: '462'
+difficulty: 提高+
+tags:
+  - 排列
+  - 单调性
+  - 线段树
+timeLimit: 3s
+memoryLimit: 512m

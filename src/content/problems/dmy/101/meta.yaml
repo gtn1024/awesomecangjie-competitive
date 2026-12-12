@@ -1,0 +1,8 @@
+oj: dmy
+pid: '101'
+difficulty: 提高
+tags:
+  - 贪心
+  - 树上倍增
+timeLimit: 2s
+memoryLimit: 512m

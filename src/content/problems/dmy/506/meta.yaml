@@ -1,0 +1,8 @@
+oj: dmy
+pid: '506'
+difficulty: 普及−
+tags:
+  - 线性DP
+  - 背包DP
+timeLimit: 1s
+memoryLimit: 256m

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '262'
+difficulty: 提高+
+tags:
+  - 生成函数
+  - 组合数学
+  - 欧拉五边形数定理
+timeLimit: 1s
+memoryLimit: 512m

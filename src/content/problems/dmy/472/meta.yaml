@@ -1,0 +1,8 @@
+oj: dmy
+pid: '472'
+difficulty: 提高
+tags:
+  - 贪心
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,7 @@
+oj: dmy
+pid: '499'
+difficulty: 普及−
+tags:
+  - 线性DP
+timeLimit: 1s
+memoryLimit: 256m

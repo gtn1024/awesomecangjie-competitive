@@ -1,0 +1,8 @@
+oj: dmy
+pid: '99'
+difficulty: 提高
+tags:
+  - 前缀和
+  - 数论
+timeLimit: 1s
+memoryLimit: 512m

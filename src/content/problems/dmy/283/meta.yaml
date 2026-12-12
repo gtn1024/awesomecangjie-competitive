@@ -1,0 +1,8 @@
+oj: dmy
+pid: '283'
+difficulty: 提高
+tags:
+  - 贪心
+  - 模拟
+timeLimit: 1s
+memoryLimit: 512m

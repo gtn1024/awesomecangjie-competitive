@@ -1,0 +1,9 @@
+oj: dmy
+pid: '42'
+difficulty: 提高
+tags:
+  - 分块
+  - 众数
+  - 离线
+timeLimit: 2s
+memoryLimit: 512m

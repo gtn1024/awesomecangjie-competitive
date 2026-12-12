@@ -1,0 +1,9 @@
+oj: dmy
+pid: '326'
+difficulty: 普及-
+tags:
+  - 交互
+  - 二进制
+  - 构造
+timeLimit: 1s
+memoryLimit: 512m

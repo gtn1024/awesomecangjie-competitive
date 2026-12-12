@@ -1,0 +1,11 @@
+oj: dmy
+pid: '96'
+difficulty: 提高
+tags:
+  - 树
+  - 拓扑排序计数
+  - 树状数组
+  - 逆元
+  - 字典序计数
+timeLimit: 1s
+memoryLimit: 512m

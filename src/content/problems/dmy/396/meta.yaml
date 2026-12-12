@@ -1,0 +1,9 @@
+oj: dmy
+pid: '396'
+difficulty: 普及+/提高
+tags:
+  - 贪心
+  - 离线查询
+  - 树状数组
+timeLimit: 1s
+memoryLimit: 512m

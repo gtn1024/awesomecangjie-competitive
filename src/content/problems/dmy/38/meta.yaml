@@ -1,0 +1,8 @@
+oj: dmy
+pid: '38'
+difficulty: 普及-
+tags:
+  - 差分
+  - 模拟
+timeLimit: 1s
+memoryLimit: 512m

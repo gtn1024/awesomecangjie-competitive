@@ -1,0 +1,8 @@
+oj: dmy
+pid: '94'
+difficulty: 普及/提高-
+tags:
+  - 贪心
+  - 倒推
+timeLimit: 1s
+memoryLimit: 512m

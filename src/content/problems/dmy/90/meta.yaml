@@ -1,0 +1,10 @@
+oj: dmy
+pid: '90'
+difficulty: 普及+/提高
+tags:
+  - 树
+  - 动态规划
+  - 树上差分
+  - 倍增
+timeLimit: 3s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '152'
+difficulty: 提高
+tags:
+  - 最小生成树
+  - 离线查询
+timeLimit: 1s
+memoryLimit: 256m

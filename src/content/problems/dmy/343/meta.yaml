@@ -1,0 +1,9 @@
+oj: dmy
+pid: '343'
+difficulty: 提高
+tags:
+  - 数论
+  - 质因数分解
+  - 筛法
+timeLimit: 1s
+memoryLimit: 512m

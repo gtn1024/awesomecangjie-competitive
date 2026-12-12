@@ -1,0 +1,8 @@
+oj: dmy
+pid: '455'
+difficulty: 中等
+tags:
+  - 数论
+  - 构造
+timeLimit: 2s
+memoryLimit: 512m

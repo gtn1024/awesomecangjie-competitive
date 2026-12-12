@@ -1,0 +1,9 @@
+oj: dmy
+pid: '623'
+difficulty: 提高
+tags:
+  - 扫描线
+  - 线段树
+  - 差分
+timeLimit: 1s
+memoryLimit: 512m

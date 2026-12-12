@@ -1,0 +1,10 @@
+oj: dmy
+pid: '467'
+difficulty: 提高+
+tags:
+  - 图论
+  - Kruskal 重构树
+  - 并查集
+  - 贪心
+timeLimit: 2s
+memoryLimit: 256m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '28'
+difficulty: 入门
+tags:
+  - 模拟
+  - 循环检测
+timeLimit: 1s
+memoryLimit: 512m

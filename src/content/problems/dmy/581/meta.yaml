@@ -1,0 +1,9 @@
+oj: dmy
+pid: '581'
+difficulty: 提高
+tags:
+  - 模拟
+  - 排序
+  - 组合计数
+timeLimit: 1s
+memoryLimit: 512m

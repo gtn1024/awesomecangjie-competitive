@@ -1,0 +1,8 @@
+oj: dmy
+pid: '235'
+difficulty: 普及+/提高
+tags:
+  - 组合数学
+  - 计数
+timeLimit: 4s
+memoryLimit: 512m

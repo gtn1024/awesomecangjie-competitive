@@ -1,0 +1,9 @@
+oj: dmy
+pid: '339'
+difficulty: 提高+
+tags:
+  - 组合数学
+  - 生成函数
+  - 树
+timeLimit: 1s
+memoryLimit: 512m

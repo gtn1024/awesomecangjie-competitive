@@ -1,0 +1,8 @@
+oj: dmy
+pid: '219'
+difficulty: 提高
+tags:
+  - 分治
+  - 递归
+timeLimit: 1s
+memoryLimit: 256m

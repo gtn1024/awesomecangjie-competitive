@@ -1,0 +1,8 @@
+oj: dmy
+pid: '492'
+difficulty: 入门
+tags:
+  - 贪心
+  - 思维
+timeLimit: 1s
+memoryLimit: 512m

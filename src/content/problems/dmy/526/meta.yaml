@@ -1,0 +1,8 @@
+oj: dmy
+pid: '526'
+difficulty: 提高
+tags:
+  - 计数
+  - 哈希
+timeLimit: 1s
+memoryLimit: 512m

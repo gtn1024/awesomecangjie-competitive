@@ -1,0 +1,9 @@
+oj: dmy
+pid: '18'
+difficulty: 提高
+tags:
+  - 树状数组
+  - 离散化
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 512m

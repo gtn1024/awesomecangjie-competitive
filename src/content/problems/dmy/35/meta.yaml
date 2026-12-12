@@ -1,0 +1,8 @@
+oj: dmy
+pid: '35'
+difficulty: 入门
+tags:
+  - 树
+  - 换根 DP
+timeLimit: 1s
+memoryLimit: 512m

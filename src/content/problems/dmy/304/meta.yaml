@@ -1,0 +1,8 @@
+oj: dmy
+pid: '304'
+difficulty: 普及
+tags:
+  - 大整数
+  - 字符串
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '109'
+difficulty: 普及/普及+
+tags:
+  - 模拟
+  - 排列
+timeLimit: 1s
+memoryLimit: 512m

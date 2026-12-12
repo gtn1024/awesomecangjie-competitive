@@ -1,0 +1,155 @@
+import std.env.*
+import std.convert.*
+
+// P190 [R31E]翻转
+//
+// 每条物理边 {u,v}（原方向 u->v，翻转代价 w）在"代价图"中有两条弧：
+//   u->v 代价 0，v->u 代价 w。
+// 一次翻转决定该边最终方向，因此一个可行方案 = 一个简单有向环，环上每条边按
+// 其使用方向付费，且同一物理边至多被环使用一次。
+//
+// 对顶点 i 的回答：最小费用简单环（经过 i）。
+// 环 = i -> a -> (不经过 i 的路径) -> b -> i，其中 a != b（a == b 会两次使用
+// 物理边 {i,a}，不可行，即"幻影环" i->v->i）。
+// 故 answer[i] = min_{a != b, 弧 i->a、b->i 存在} cost(i->a) + dist_{V\i}(a,b) + cost(b->i)。
+//
+// 对每个 i 做一次多源 Dijkstra（图去掉顶点 i）：源点 a 的初始距离 = cost(i->a)，
+// 并记录每个点两条最优状态（距离, 首个源点），首源不同。对目标 b 取"首源 != b"
+// 的最优距离，避免幻影环。
+//
+// n <= 200，每个 i 的 Dijkstra 用 O(n^2) 扫描实现，总 O(n^3)。
+
+main() {
+    let reader = getStdIn()
+    let nm = reader.readln().getOrThrow().split(" ", removeEmpty: true).map({ p: String => Int64.parse(p) })
+    let n = nm[0]
+    let m = nm[1]
+    let INF = Int64(1) << 60
+
+    // cost[x][y]：把物理边 {x,y} 以 x->y 方向使用的代价（原方向 0，翻转 w），无边为 INF
+    let cost = Array<Array<Int64>>(n, { _ => Array<Int64>(n, { _ => INF }) })
+    for (i in 0..m) {
+        let line = reader.readln().getOrThrow().split(" ", removeEmpty: true).map({ p: String => Int64.parse(p) })
+        let u = line[0] - 1
+        let v = line[1] - 1
+        let w = line[2]
+        cost[u][v] = 0
+        cost[v][u] = w
+    }
+
+    for (i in 0..n) {
+        var ans = INF
+        let dist1 = Array<Int64>(n, { _ => INF })   // 到 v 的最优距离及其首个源点
+        let src1 = Array<Int64>(n, { _ => -1 })
+        let dist2 = Array<Int64>(n, { _ => INF })   // 首源与 src1 不同的次优
+        let src2 = Array<Int64>(n, { _ => -1 })
+        let done1 = Array<Bool>(n, { _ => false })
+        let done2 = Array<Bool>(n, { _ => false })
+
+        // 源点：i 的所有邻居 a，初始距离 cost(i->a)
+        for (a in 0..n) {
+            if (cost[i][a] < INF) {
+                dist1[a] = cost[i][a]
+                src1[a] = a
+            }
+        }
+
+        // 扫描式 Dijkstra：每次取未完成状态中距离最小者
+        while (true) {
+            var bv = -1
+            var bsecond = false
+            var bd = INF
+            for (v in 0..n) {
+                if (!done1[v] && dist1[v] < bd) {
+                    bd = dist1[v]
+                    bv = v
+                    bsecond = false
+                }
+                if (!done2[v] && dist2[v] < bd) {
+                    bd = dist2[v]
+                    bv = v
+                    bsecond = true
+                }
+            }
+            if (bv < 0) {
+                break
+            }
+            let d = bd
+            var s = src1[bv]
+            if (bsecond) {
+                s = src2[bv]
+            }
+            if (bsecond) {
+                done2[bv] = true
+            } else {
+                done1[bv] = true
+            }
+            // 松弛
+            for (to in 0..n) {
+                if (to == i) {
+                    continue
+                }
+                let c = cost[bv][to]
+                if (c >= INF) {
+                    continue
+                }
+                let nd = d + c
+                if (s == src1[to]) {
+                    if (nd < dist1[to]) {
+                        dist1[to] = nd
+                    }
+                } else if (s == src2[to]) {
+                    if (nd < dist1[to]) {
+                        // 比当前最优还优：晋升为第一优，原第一优降为第二优
+                        dist2[to] = dist1[to]
+                        src2[to] = src1[to]
+                        dist1[to] = nd
+                        src1[to] = s
+                    } else if (nd < dist2[to]) {
+                        dist2[to] = nd
+                    }
+                } else {
+                    if (nd < dist1[to]) {
+                        dist2[to] = dist1[to]
+                        src2[to] = src1[to]
+                        dist1[to] = nd
+                        src1[to] = s
+                    } else if (nd < dist2[to]) {
+                        dist2[to] = nd
+                        src2[to] = s
+                    }
+                }
+            }
+        }
+
+        // 目标 b：弧 b->i，取"首源 != b"的最优距离
+        for (b in 0..n) {
+            if (cost[b][i] >= INF) {
+                continue
+            }
+            var cand = INF
+            if (src1[b] != b) {
+                cand = dist1[b]
+            } else if (dist2[b] < INF) {
+                cand = dist2[b]
+            }
+            if (cand >= INF) {
+                continue
+            }
+            let tot = cand + cost[b][i]
+            if (tot < ans) {
+                ans = tot
+            }
+        }
+
+        if (i > 0) {
+            print(" ")
+        }
+        if (ans >= INF) {
+            print(-1)
+        } else {
+            print(ans)
+        }
+    }
+    println()
+}

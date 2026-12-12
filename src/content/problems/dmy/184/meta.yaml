@@ -1,0 +1,8 @@
+oj: dmy
+pid: '184'
+difficulty: 普及+/提高
+tags:
+  - 拓扑排序
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

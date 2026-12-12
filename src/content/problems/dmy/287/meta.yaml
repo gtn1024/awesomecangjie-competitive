@@ -1,0 +1,9 @@
+oj: dmy
+pid: '287'
+difficulty: 提高
+tags:
+  - 贪心
+  - 中位数
+  - 差分
+timeLimit: 1s
+memoryLimit: 256m

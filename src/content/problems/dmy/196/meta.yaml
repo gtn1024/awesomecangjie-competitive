@@ -1,0 +1,9 @@
+oj: dmy
+pid: '196'
+difficulty: 普及+
+tags:
+  - 树
+  - 位运算
+  - 计数
+timeLimit: 2s
+memoryLimit: 128m

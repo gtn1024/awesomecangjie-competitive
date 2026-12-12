@@ -1,0 +1,9 @@
+oj: dmy
+pid: '460'
+difficulty: 普及-
+tags:
+  - 搜索
+  - 回溯
+  - 模拟
+timeLimit: 1s
+memoryLimit: 256m

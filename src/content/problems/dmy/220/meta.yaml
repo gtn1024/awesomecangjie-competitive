@@ -1,0 +1,9 @@
+oj: dmy
+pid: '220'
+difficulty: 提高
+tags:
+  - 组合数学
+  - 指数生成函数
+  - 递推
+timeLimit: 1s
+memoryLimit: 512m

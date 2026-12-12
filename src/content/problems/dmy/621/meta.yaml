@@ -1,0 +1,10 @@
+oj: dmy
+pid: '621'
+difficulty: 提高
+tags:
+  - 动态规划
+  - 概率
+  - 前缀和
+  - 逆元
+timeLimit: 500ms
+memoryLimit: 512m

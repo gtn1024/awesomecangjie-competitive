@@ -1,0 +1,7 @@
+oj: dmy
+pid: '119'
+difficulty: 提高
+tags:
+  - 数论
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '444'
+difficulty: 普及+/提高
+tags:
+  - 树
+  - 笛卡尔树
+  - 贪心
+timeLimit: 2s
+memoryLimit: 512m

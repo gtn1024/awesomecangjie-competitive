@@ -1,0 +1,8 @@
+oj: dmy
+pid: '588'
+difficulty: 入门
+tags:
+  - 二分
+  - 双指针
+timeLimit: 2s
+memoryLimit: 512m

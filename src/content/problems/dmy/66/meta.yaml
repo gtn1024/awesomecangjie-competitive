@@ -1,0 +1,9 @@
+oj: dmy
+pid: '66'
+difficulty: 提高
+tags:
+  - 数学
+  - 欧拉函数
+  - 数论
+timeLimit: 2s
+memoryLimit: 1024m

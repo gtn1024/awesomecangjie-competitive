@@ -1,0 +1,8 @@
+oj: dmy
+pid: '208'
+difficulty: 普及+/提高
+tags:
+  - 组合数学
+  - 动态规划
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,7 @@
+oj: dmy
+pid: '389'
+difficulty: 普及+/提高
+tags:
+  - 树形 DP
+timeLimit: 1s
+memoryLimit: 512m

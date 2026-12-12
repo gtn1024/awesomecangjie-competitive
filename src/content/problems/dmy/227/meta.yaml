@@ -1,0 +1,8 @@
+oj: dmy
+pid: '227'
+difficulty: 提高
+tags:
+  - 组合数学
+  - 计数
+timeLimit: 1s
+memoryLimit: 512m

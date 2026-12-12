@@ -1,0 +1,8 @@
+oj: dmy
+pid: '336'
+difficulty: 提高
+tags:
+  - 滑动窗口
+  - 位运算
+timeLimit: 1s
+memoryLimit: 512m

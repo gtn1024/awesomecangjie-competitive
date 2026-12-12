@@ -1,0 +1,8 @@
+oj: dmy
+pid: '448'
+difficulty: 普及/提高-
+tags:
+  - 差分
+  - 回文
+timeLimit: 1s
+memoryLimit: 256m

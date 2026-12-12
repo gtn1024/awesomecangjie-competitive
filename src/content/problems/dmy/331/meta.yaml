@@ -1,0 +1,9 @@
+oj: dmy
+pid: '331'
+difficulty: 普及-
+tags:
+  - 贪心
+  - 前缀和
+  - 排序
+timeLimit: 1s
+memoryLimit: 512m

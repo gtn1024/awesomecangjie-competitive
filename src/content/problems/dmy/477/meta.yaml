@@ -1,0 +1,8 @@
+oj: dmy
+pid: '477'
+difficulty: 普及
+tags:
+  - 栈
+  - 模拟
+timeLimit: 1s
+memoryLimit: 512m

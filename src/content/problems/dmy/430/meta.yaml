@@ -1,0 +1,8 @@
+oj: dmy
+pid: '430'
+difficulty: 普及/提高-
+tags:
+  - DP
+  - 背包
+timeLimit: 1s
+memoryLimit: 256m

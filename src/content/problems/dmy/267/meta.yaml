@@ -1,0 +1,9 @@
+oj: dmy
+pid: '267'
+difficulty: 提高
+tags:
+  - BFS
+  - 最短路
+  - 状态
+timeLimit: 2s
+memoryLimit: 512m

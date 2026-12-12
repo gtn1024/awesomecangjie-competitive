@@ -1,0 +1,7 @@
+oj: dmy
+pid: '557'
+difficulty: 普及+
+tags:
+  - 完全背包
+timeLimit: 1s
+memoryLimit: 256m

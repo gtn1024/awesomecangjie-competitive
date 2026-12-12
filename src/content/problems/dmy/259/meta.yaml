@@ -1,0 +1,8 @@
+oj: dmy
+pid: '259'
+difficulty: 提高
+tags:
+  - 二分
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

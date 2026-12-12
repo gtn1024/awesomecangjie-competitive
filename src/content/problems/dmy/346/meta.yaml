@@ -1,0 +1,10 @@
+oj: dmy
+pid: '346'
+difficulty: 省选
+tags:
+  - 树
+  - 树形 DP
+  - 位运算
+  - 组合数学
+timeLimit: 2.5s
+memoryLimit: 512m

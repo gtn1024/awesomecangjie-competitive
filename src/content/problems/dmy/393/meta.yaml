@@ -1,0 +1,8 @@
+oj: dmy
+pid: '393'
+difficulty: 普及
+tags:
+  - 贪心
+  - 差分数组
+timeLimit: 1s
+memoryLimit: 512m

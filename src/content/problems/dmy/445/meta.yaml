@@ -1,0 +1,8 @@
+oj: dmy
+pid: '445'
+difficulty: 普及-
+tags:
+  - 枚举
+  - 模拟
+timeLimit: 1s
+memoryLimit: 256m

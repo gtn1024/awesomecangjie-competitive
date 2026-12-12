@@ -1,0 +1,8 @@
+oj: dmy
+pid: '383'
+difficulty: 普及+/提高
+tags:
+  - 质因子
+  - 最近公共祖先
+timeLimit: 1s
+memoryLimit: 512m

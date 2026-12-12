@@ -1,0 +1,9 @@
+oj: dmy
+pid: '582'
+difficulty: 普及-
+tags:
+  - 二分
+  - 贪心
+  - 前缀和
+timeLimit: 2s
+memoryLimit: 512m

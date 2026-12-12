@@ -1,0 +1,8 @@
+oj: dmy
+pid: '470'
+difficulty: 入门
+tags:
+  - 模拟
+  - 枚举
+timeLimit: 1s
+memoryLimit: 512m

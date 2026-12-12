@@ -1,0 +1,8 @@
+oj: dmy
+pid: '175'
+difficulty: 入门
+tags:
+  - 模拟
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

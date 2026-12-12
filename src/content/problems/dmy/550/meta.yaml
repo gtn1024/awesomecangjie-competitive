@@ -1,0 +1,7 @@
+oj: dmy
+pid: '550'
+difficulty: 提高+
+tags:
+  - 差分优化 DP
+timeLimit: 1s
+memoryLimit: 256m

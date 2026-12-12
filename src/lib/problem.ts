@@ -83,13 +83,10 @@ function parseEntryId(id: string): { oj: string; pid: string; locale: Locale } {
   const parts = id.split('/');
   if (parts.length !== 3) {
     throw new Error(
-      `Invalid problem entry id "${id}". Expected "<oj>/<pid>/<locale|index>".`,
+      `Invalid problem entry id "${id}". Expected "<oj>/<pid>/<locale>".`,
     );
   }
   const [oj, pid, stem] = parts;
-  if (stem === 'index') {
-    return { oj, pid, locale: DEFAULT_LOCALE };
-  }
   if (!isLocale(stem)) {
     throw new Error(
       `Unsupported locale "${stem}" in "${id}". Expected one of: ${SUPPORTED_LOCALES.join(', ')}.`,
@@ -133,42 +130,34 @@ export async function loadAllProblemViews(): Promise<ProblemView[]> {
 
   return parsedEntries.map(({ key, oj, pid, locale, entry }) => {
     const meta = metaMap.get(key);
-    if (meta) {
-      if (meta.data.oj !== oj || meta.data.pid !== pid) {
-        throw new Error(
-          `meta.yaml mismatch in "${key}": oj="${meta.data.oj}", pid="${meta.data.pid}".`,
-        );
-      }
-    } else if (!entry.data.oj || !entry.data.pid) {
+    if (!meta) {
+      throw new Error(`Missing meta.yaml for problem "${key}".`);
+    }
+    if (meta.data.oj !== oj || meta.data.pid !== pid) {
       throw new Error(
-        `Missing meta.yaml for "${key}" and entry "${entry.id}" has no fallback oj/pid.`,
+        `meta.yaml mismatch in "${key}": oj="${meta.data.oj}", pid="${meta.data.pid}".`,
       );
     }
 
-    const effectiveOj = meta?.data.oj ?? entry.data.oj!;
-    const effectivePid = meta?.data.pid ?? entry.data.pid!;
-    const adapter = assertOjRegistered(effectiveOj);
-    const rawTags = meta?.data.tags ?? entry.data.tags ?? [];
-    const customSourceUrl = meta?.data.sourceUrl ?? entry.data.sourceUrl;
-    const sourceUrl = adapter.problemUrl(effectivePid) ?? customSourceUrl;
-    const explicitDate = meta?.data.date ?? entry.data.date;
+    const adapter = assertOjRegistered(meta.data.oj);
+    const sourceUrl = adapter.problemUrl(meta.data.pid) ?? meta.data.sourceUrl;
     const date =
-      explicitDate ?? (entry.filePath ? gitAddDate(entry.filePath) : undefined);
+      meta.data.date ?? (entry.filePath ? gitAddDate(entry.filePath) : undefined);
 
     const localeSet = localesByKey.get(key) ?? new Set([locale]);
     const availableLocales = SUPPORTED_LOCALES.filter((l) => localeSet.has(l));
 
     return {
-      oj: effectiveOj,
-      pid: effectivePid,
+      oj: meta.data.oj,
+      pid: meta.data.pid,
       locale,
       availableLocales,
       title: entry.data.title,
       description: entry.data.description,
-      difficulty: meta?.data.difficulty ?? entry.data.difficulty,
-      tags: normalizeTags(rawTags),
-      timeLimit: meta?.data.timeLimit ?? entry.data.timeLimit,
-      memoryLimit: meta?.data.memoryLimit ?? entry.data.memoryLimit,
+      difficulty: meta.data.difficulty,
+      tags: normalizeTags(meta.data.tags),
+      timeLimit: meta.data.timeLimit,
+      memoryLimit: meta.data.memoryLimit,
       sourceUrl,
       date,
       adapter,

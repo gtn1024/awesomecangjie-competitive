@@ -1,0 +1,9 @@
+oj: dmy
+pid: '535'
+difficulty: 提高+/省选-
+tags:
+  - 数论
+  - 中国剩余定理
+  - 构造
+timeLimit: 1s
+memoryLimit: 512m

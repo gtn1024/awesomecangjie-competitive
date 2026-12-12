@@ -1,0 +1,8 @@
+oj: dmy
+pid: '36'
+difficulty: 入门
+tags:
+  - 字典树
+  - 计数
+timeLimit: 2s
+memoryLimit: 512m

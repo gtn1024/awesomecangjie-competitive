@@ -1,0 +1,8 @@
+oj: dmy
+pid: '395'
+difficulty: 普及+/提高
+tags:
+  - 贪心
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 512m

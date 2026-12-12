@@ -1,0 +1,9 @@
+oj: dmy
+pid: '236'
+difficulty: 提高+
+tags:
+  - 枚举
+  - 容斥
+  - 计数
+timeLimit: 3s
+memoryLimit: 1024m

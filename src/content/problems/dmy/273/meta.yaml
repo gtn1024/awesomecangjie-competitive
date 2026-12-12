@@ -1,0 +1,9 @@
+oj: dmy
+pid: '273'
+difficulty: 提高
+tags:
+  - 构造
+  - 图论
+  - 数学
+timeLimit: 1s
+memoryLimit: 512m

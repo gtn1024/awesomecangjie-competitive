@@ -1,0 +1,8 @@
+oj: dmy
+pid: '231'
+difficulty: 提高
+tags:
+  - 数论
+  - 二分
+timeLimit: 1s
+memoryLimit: 256m

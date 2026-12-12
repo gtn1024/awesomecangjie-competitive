@@ -1,0 +1,9 @@
+oj: dmy
+pid: '160'
+difficulty: 提高
+tags:
+  - 莫队
+  - 树状数组
+  - 逆序对
+timeLimit: 3500ms
+memoryLimit: 1024m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '270'
+difficulty: 普及
+tags:
+  - 模拟
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

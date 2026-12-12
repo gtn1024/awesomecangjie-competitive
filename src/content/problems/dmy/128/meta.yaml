@@ -1,0 +1,10 @@
+oj: dmy
+pid: '128'
+difficulty: 提高+/省选-
+tags:
+  - 概率
+  - 数学期望
+  - 离线处理
+  - 树状数组
+timeLimit: 2s
+memoryLimit: 256m

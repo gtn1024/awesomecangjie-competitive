@@ -1,0 +1,9 @@
+oj: dmy
+pid: '146'
+difficulty: 提高
+tags:
+  - DP
+  - 概率
+  - 组合数学
+timeLimit: 1s
+memoryLimit: 512m

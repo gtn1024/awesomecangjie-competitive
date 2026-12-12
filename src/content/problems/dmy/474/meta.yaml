@@ -1,0 +1,9 @@
+oj: dmy
+pid: '474'
+difficulty: 提高+
+tags:
+  - 树形 DP
+  - 动态规划
+  - 贪心
+timeLimit: 1s
+memoryLimit: 512m

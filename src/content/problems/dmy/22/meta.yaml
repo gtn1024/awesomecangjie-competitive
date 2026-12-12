@@ -1,0 +1,8 @@
+oj: dmy
+pid: '22'
+difficulty: 入门
+tags:
+  - 排序
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 512m

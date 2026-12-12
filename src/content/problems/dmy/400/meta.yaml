@@ -1,0 +1,8 @@
+oj: dmy
+pid: '400'
+difficulty: 普及+/提高
+tags:
+  - 树状数组
+  - 离散化
+timeLimit: 1.5s
+memoryLimit: 512m

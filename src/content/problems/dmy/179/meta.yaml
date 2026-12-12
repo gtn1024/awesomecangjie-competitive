@@ -1,0 +1,8 @@
+oj: dmy
+pid: '179'
+difficulty: 提高
+tags:
+  - 树形 DP
+  - 前缀和
+timeLimit: 2s
+memoryLimit: 512m

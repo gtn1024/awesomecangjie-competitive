@@ -1,0 +1,9 @@
+oj: dmy
+pid: '147'
+difficulty: 提高+
+tags:
+  - 树
+  - 重心分解
+  - 直径
+timeLimit: 1.5s
+memoryLimit: 128m

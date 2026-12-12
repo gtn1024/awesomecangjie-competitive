@@ -1,0 +1,9 @@
+oj: dmy
+pid: '318'
+difficulty: 普及+/提高
+tags:
+  - 数论
+  - 容斥原理
+  - 快速幂
+timeLimit: 1s
+memoryLimit: 512m

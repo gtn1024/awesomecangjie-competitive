@@ -1,0 +1,9 @@
+oj: dmy
+pid: '201'
+difficulty: 提高
+tags:
+  - 树
+  - 贪心
+  - DFS
+timeLimit: 1s
+memoryLimit: 512m

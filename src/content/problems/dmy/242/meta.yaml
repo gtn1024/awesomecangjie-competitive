@@ -1,0 +1,9 @@
+oj: dmy
+pid: '242'
+difficulty: 提高
+tags:
+  - 线段树
+  - 二分
+  - 滑动窗口
+timeLimit: 2.5s
+memoryLimit: 512m

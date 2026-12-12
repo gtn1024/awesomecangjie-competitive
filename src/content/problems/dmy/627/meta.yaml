@@ -1,0 +1,9 @@
+oj: dmy
+pid: '627'
+difficulty: 省选/NOI-
+tags:
+  - 树形DP
+  - 数论
+  - 质因数分解
+timeLimit: 1s
+memoryLimit: 512m

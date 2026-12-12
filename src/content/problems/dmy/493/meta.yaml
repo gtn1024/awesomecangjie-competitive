@@ -1,0 +1,8 @@
+oj: dmy
+pid: '493'
+difficulty: 提高+
+tags:
+  - 线段树
+  - 思维
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '530'
+difficulty: 普及
+tags:
+  - 前缀和
+  - 数学
+timeLimit: 1s
+memoryLimit: 256m

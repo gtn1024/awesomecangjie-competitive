@@ -1,0 +1,7 @@
+oj: dmy
+pid: '271'
+difficulty: 提高
+tags:
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 256m

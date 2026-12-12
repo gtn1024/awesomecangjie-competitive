@@ -1,0 +1,8 @@
+oj: dmy
+pid: '150'
+difficulty: 提高
+tags:
+  - 计数
+  - 排序
+timeLimit: 1s
+memoryLimit: 512m

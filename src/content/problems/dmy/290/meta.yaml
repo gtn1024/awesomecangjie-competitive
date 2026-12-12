@@ -1,0 +1,8 @@
+oj: dmy
+pid: '290'
+difficulty: 普及
+tags:
+  - 模拟
+  - 大整数
+timeLimit: 1s
+memoryLimit: 512m

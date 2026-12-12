@@ -1,0 +1,9 @@
+oj: dmy
+pid: '171'
+difficulty: 提高
+tags:
+  - 树
+  - DFS
+  - 哈希
+timeLimit: 2s
+memoryLimit: 512m

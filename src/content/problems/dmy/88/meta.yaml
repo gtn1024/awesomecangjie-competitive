@@ -1,0 +1,9 @@
+oj: dmy
+pid: '88'
+difficulty: 普及/提高-
+tags:
+  - 位运算
+  - 前缀和
+  - 按位计数
+timeLimit: 1s
+memoryLimit: 512m

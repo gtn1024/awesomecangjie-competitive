@@ -1,0 +1,8 @@
+oj: dmy
+pid: '407'
+difficulty: 普及+/提高
+tags:
+  - 排序
+  - 二分
+timeLimit: 2s
+memoryLimit: 512m

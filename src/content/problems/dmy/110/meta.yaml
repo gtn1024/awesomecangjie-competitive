@@ -1,0 +1,9 @@
+oj: dmy
+pid: '110'
+difficulty: 提高
+tags:
+  - 模拟
+  - 数论
+  - 高精度
+timeLimit: 1s
+memoryLimit: 512m

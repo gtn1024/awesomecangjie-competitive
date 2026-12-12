@@ -1,0 +1,8 @@
+oj: dmy
+pid: '71'
+difficulty: 提高
+tags:
+  - 动态规划
+  - 组合数
+timeLimit: 1s
+memoryLimit: 512m

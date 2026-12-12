@@ -1,0 +1,8 @@
+oj: dmy
+pid: '521'
+difficulty: 普及-
+tags:
+  - 差分
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 512m

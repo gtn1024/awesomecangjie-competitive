@@ -1,0 +1,8 @@
+oj: dmy
+pid: '265'
+difficulty: 提高
+tags:
+  - 枚举
+  - 子数组
+timeLimit: 1s
+memoryLimit: 512m

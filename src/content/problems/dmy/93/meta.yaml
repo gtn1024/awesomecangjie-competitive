@@ -1,0 +1,7 @@
+oj: dmy
+pid: '93'
+difficulty: 普及/提高-
+tags:
+  - 枚举
+timeLimit: 1s
+memoryLimit: 512m

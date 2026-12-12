@@ -1,0 +1,9 @@
+oj: dmy
+pid: '518'
+difficulty: 提高+/省选-
+tags:
+  - 字符串
+  - 数论
+  - 平衡树
+timeLimit: 2s
+memoryLimit: 512m

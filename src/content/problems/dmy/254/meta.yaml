@@ -1,0 +1,9 @@
+oj: dmy
+pid: '254'
+difficulty: 提高
+tags:
+  - 并查集
+  - 离线
+  - 计数
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '604'
+difficulty: 普及
+tags:
+  - 贪心
+  - 排序
+timeLimit: 2s
+memoryLimit: 512m

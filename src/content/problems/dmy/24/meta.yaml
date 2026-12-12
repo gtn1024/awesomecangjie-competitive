@@ -1,0 +1,8 @@
+oj: dmy
+pid: '24'
+difficulty: 入门
+tags:
+  - 图论
+  - 最短路
+timeLimit: 2s
+memoryLimit: 512m

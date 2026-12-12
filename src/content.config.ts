@@ -33,18 +33,6 @@ const problems = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    // 以下字段仅用于向后兼容尚未迁移的旧 index.md
-    oj: z.string().optional(),
-    pid: z.string().optional(),
-    date: z.coerce.date().optional(),
-    difficulty: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    timeLimit: z.string().optional(),
-    memoryLimit: z.string().optional(),
-    sourceUrl: z
-      .string()
-      .regex(/^https?:\/\//, 'must be a URL')
-      .optional(),
   }),
 });
 

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '320'
+difficulty: 提高+/省选-
+tags:
+  - 组合数学
+  - 反射原理
+  - 数论
+timeLimit: 2s
+memoryLimit: 1024m

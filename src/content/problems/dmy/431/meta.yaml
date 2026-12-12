@@ -1,0 +1,8 @@
+oj: dmy
+pid: '431'
+difficulty: 普及/提高-
+tags:
+  - 枚举
+  - 贪心
+timeLimit: 0.6s
+memoryLimit: 512m

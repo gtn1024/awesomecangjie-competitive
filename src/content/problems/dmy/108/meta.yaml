@@ -1,0 +1,9 @@
+oj: dmy
+pid: '108'
+difficulty: 提高
+tags:
+  - 组合数学
+  - 容斥
+  - 生成函数
+timeLimit: 1s
+memoryLimit: 512m

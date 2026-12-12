@@ -1,0 +1,9 @@
+oj: dmy
+pid: '53'
+difficulty: 提高
+tags:
+  - 二维前缀和
+  - 坐标变换
+  - 曼哈顿距离
+timeLimit: 1500ms
+memoryLimit: 512m

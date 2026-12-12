@@ -1,0 +1,8 @@
+oj: dmy
+pid: '161'
+difficulty: 入门
+tags:
+  - 模拟
+  - 字符串
+timeLimit: 1s
+memoryLimit: 512m

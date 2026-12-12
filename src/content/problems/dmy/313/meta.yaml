@@ -1,0 +1,9 @@
+oj: dmy
+pid: '313'
+difficulty: 提高
+tags:
+  - 图论
+  - 函数图
+  - 拓扑排序
+timeLimit: 1s
+memoryLimit: 512m

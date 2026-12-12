@@ -1,0 +1,8 @@
+oj: dmy
+pid: '420'
+difficulty: 提高
+tags:
+  - 线段树
+  - BFS
+timeLimit: 2s
+memoryLimit: 512m

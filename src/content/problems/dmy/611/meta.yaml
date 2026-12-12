@@ -1,0 +1,7 @@
+oj: dmy
+pid: '611'
+difficulty: 普及-
+tags:
+  - 贪心
+timeLimit: 2s
+memoryLimit: 512m

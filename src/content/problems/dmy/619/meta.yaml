@@ -1,0 +1,8 @@
+oj: dmy
+pid: '619'
+difficulty: 入门
+tags:
+  - 模拟
+  - BFS
+timeLimit: 1s
+memoryLimit: 512m

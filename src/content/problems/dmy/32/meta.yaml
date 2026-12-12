@@ -1,0 +1,7 @@
+oj: dmy
+pid: '32'
+difficulty: 入门
+tags:
+  - 计数
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,9 @@
+oj: dmy
+pid: '466'
+difficulty: 提高
+tags:
+  - 数论
+  - 枚举
+  - 约数
+timeLimit: 2s
+memoryLimit: 256m

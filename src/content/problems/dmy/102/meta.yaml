@@ -1,0 +1,8 @@
+oj: dmy
+pid: '102'
+difficulty: 提高
+tags:
+  - 递推
+  - 矩阵快速幂
+timeLimit: 1s
+memoryLimit: 512m

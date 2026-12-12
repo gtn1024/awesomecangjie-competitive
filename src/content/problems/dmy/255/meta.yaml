@@ -1,0 +1,9 @@
+oj: dmy
+pid: '255'
+difficulty: 提高
+tags:
+  - 组合数学
+  - 斯特林数
+  - 生成函数
+timeLimit: 1.5s
+memoryLimit: 512m

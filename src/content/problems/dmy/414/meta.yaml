@@ -1,0 +1,8 @@
+oj: dmy
+pid: '414'
+difficulty: 普及+/提高
+tags:
+  - 线段树
+  - 组合数学
+timeLimit: 6s
+memoryLimit: 512m

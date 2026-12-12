@@ -1,0 +1,9 @@
+oj: dmy
+pid: '626'
+difficulty: 提高
+tags:
+  - 博弈论
+  - 单调栈
+  - 稀疏表
+timeLimit: 2s
+memoryLimit: 512m

@@ -1,0 +1,10 @@
+oj: dmy
+pid: '321'
+difficulty: NOI
+tags:
+  - 数论
+  - 组合数学
+  - 生成函数
+  - NTT
+timeLimit: 2.5s
+memoryLimit: 512m

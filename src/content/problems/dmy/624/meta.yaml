@@ -1,0 +1,8 @@
+oj: dmy
+pid: '624'
+difficulty: 提高
+tags:
+  - 组合计数
+  - 字符串
+timeLimit: 1s
+memoryLimit: 512m

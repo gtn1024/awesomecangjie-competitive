@@ -1,0 +1,8 @@
+oj: dmy
+pid: '295'
+difficulty: 省选
+tags:
+  - 平衡树
+  - 懒标记
+timeLimit: 2s
+memoryLimit: 512m

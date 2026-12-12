@@ -1,0 +1,9 @@
+oj: dmy
+pid: '214'
+difficulty: 普及+/提高
+tags:
+  - 概率
+  - 动态规划
+  - 数学
+timeLimit: 1s
+memoryLimit: 512m

@@ -1,0 +1,8 @@
+oj: dmy
+pid: '426'
+difficulty: 提高+/省选-
+tags:
+  - 组合数学
+  - 容斥原理
+timeLimit: 1s
+memoryLimit: 512m

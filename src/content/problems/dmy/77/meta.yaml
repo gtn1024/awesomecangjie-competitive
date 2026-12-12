@@ -1,0 +1,9 @@
+oj: dmy
+pid: '77'
+difficulty: 普及-
+tags:
+  - 计数
+  - 快速幂
+  - 费马小定理
+timeLimit: 1s
+memoryLimit: 512m

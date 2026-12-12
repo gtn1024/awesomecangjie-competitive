@@ -1,0 +1,9 @@
+oj: dmy
+pid: '95'
+difficulty: 普及+/提高
+tags:
+  - 动态规划
+  - 分拆数
+  - 预处理
+timeLimit: 1s
+memoryLimit: 512m

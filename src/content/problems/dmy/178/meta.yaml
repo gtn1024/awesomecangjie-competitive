@@ -1,0 +1,8 @@
+oj: dmy
+pid: '178'
+difficulty: 普及+/提高
+tags:
+  - 位运算
+  - 计数
+timeLimit: 3s
+memoryLimit: 512m

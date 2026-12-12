@@ -1,0 +1,8 @@
+oj: dmy
+pid: '272'
+difficulty: 提高
+tags:
+  - 构造
+  - 并查集
+timeLimit: 1s
+memoryLimit: 256m

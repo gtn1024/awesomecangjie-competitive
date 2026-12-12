@@ -1,0 +1,8 @@
+oj: dmy
+pid: '549'
+difficulty: 提高
+tags:
+  - 前缀和优化
+  - DP
+timeLimit: 1s
+memoryLimit: 256m

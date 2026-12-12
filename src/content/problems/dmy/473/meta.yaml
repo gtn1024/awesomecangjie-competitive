@@ -1,0 +1,9 @@
+oj: dmy
+pid: '473'
+difficulty: 提高
+tags:
+  - 动态规划
+  - 计数
+  - 组合数学
+timeLimit: 1s
+memoryLimit: 512m

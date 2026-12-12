@@ -1,0 +1,9 @@
+oj: dmy
+pid: '574'
+difficulty: 提高
+tags:
+  - 字符串
+  - 枚举
+  - 后缀和
+timeLimit: 1s
+memoryLimit: 512m

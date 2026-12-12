@@ -1,0 +1,9 @@
+oj: dmy
+pid: '486'
+difficulty: 提高+
+tags:
+  - 前缀和
+  - 树状数组
+  - 离散化
+timeLimit: 1s
+memoryLimit: 512m
