@@ -1,0 +1,64 @@
+---
+import { listOjs } from '../adapters/registry';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
+
+const firstOj = listOjs()[0]?.id;
+const problemsHref = firstOj ? `/${firstOj}/` : '/';
+---
+
+<SidebarLayout
+  title="页面未找到 (404) · Awesome Cangjie"
+  description="访问的页面不存在或已移动。"
+  noindex={true}
+>
+  <section class="py-10">
+    <p class="font-mono text-xs mb-2" style="color: var(--color-accent);">
+      404 · Not Found
+    </p>
+    <h1 class="text-2xl font-bold tracking-tight mb-3" style="color: var(--text);">
+      页面未找到
+    </h1>
+    <p class="text-sm leading-relaxed mb-8" style="color: var(--text-dim);">
+      你访问的链接可能已移除、题号不存在或地址有误。可以通过站内搜索或下方入口继续浏览仓颉题解与算法专题。
+    </p>
+
+    <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+      <button
+        type="button"
+        data-search-open
+        class="inline-flex items-center gap-1.5 rounded-[var(--radius-tag)] border px-3 py-1.5 transition-colors hover:bg-[var(--bg-hover)] cursor-pointer"
+        style="border-color: var(--color-accent); background: var(--bg-elevated); color: var(--color-accent);"
+      >
+        搜索题目 (⌘K)
+      </button>
+      <a
+        href="/"
+        class="rounded-[var(--radius-tag)] border px-3 py-1.5 transition-colors hover:bg-[var(--bg-hover)]"
+        style="border-color: var(--border); color: var(--text-dim); text-decoration: none;"
+      >
+        返回首页
+      </a>
+      <a
+        href="/topics/"
+        class="rounded-[var(--radius-tag)] border px-3 py-1.5 transition-colors hover:bg-[var(--bg-hover)]"
+        style="border-color: var(--border); color: var(--text-dim); text-decoration: none;"
+      >
+        算法专题
+      </a>
+      <a
+        href={problemsHref}
+        class="rounded-[var(--radius-tag)] border px-3 py-1.5 transition-colors hover:bg-[var(--bg-hover)]"
+        style="border-color: var(--border); color: var(--text-dim); text-decoration: none;"
+      >
+        题库目录
+      </a>
+      <a
+        href="/tags/"
+        class="rounded-[var(--radius-tag)] border px-3 py-1.5 transition-colors hover:bg-[var(--bg-hover)]"
+        style="border-color: var(--border); color: var(--text-dim); text-decoration: none;"
+      >
+        算法标签
+      </a>
+    </div>
+  </section>
+</SidebarLayout>

@@ -55,12 +55,24 @@ const jsonLd = buildCollectionJsonLd(
     url: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, siteBase),
   })),
 );
+const prevUrl = canonicalUrl(page === 2 ? `/${oj}/` : `/${oj}/page/${page - 1}/`, siteBase);
+const nextUrl =
+  page < pagination.totalPages ? canonicalUrl(`/${oj}/page/${page + 1}/`, siteBase) : undefined;
 ---
 
-<SidebarLayout title={`${adapter.displayName} 仓颉题解 · 第 ${page} 页 · Awesome Cangjie`} description={description} jsonLd={jsonLd}>
+<SidebarLayout
+  title={`${adapter.displayName} 仓颉题解 · 第 ${page} 页 · Awesome Cangjie`}
+  description={description}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  jsonLd={jsonLd}
+>
   <header class="mb-8">
     <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text);">
       {showOjName ? adapter.displayName : '题库'}
+      <span class="text-base font-normal font-mono" style="color: var(--text-faint);">
+        · 第 {pagination.page} 页
+      </span>
     </h1>
     <p class="mt-1 font-mono text-xs" style="color: var(--text-faint);">
       {showOjName ? `[${adapter.id}] · ` : ''}第 {pagination.page} / {pagination.totalPages} 页 · {pagination.total} 题{adapter.cangjie && ` · Cangjie ${adapter.cangjie.version}`}

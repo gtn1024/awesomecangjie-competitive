@@ -47,9 +47,16 @@ const jsonLd = buildCollectionJsonLd(
     url: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, siteBase),
   })),
 );
+const nextUrl =
+  pagination.totalPages > 1 ? canonicalUrl(`/${oj}/page/2/`, siteBase) : undefined;
 ---
 
-<SidebarLayout title={`${adapter.displayName} 仓颉题解目录 · Awesome Cangjie`} description={description} jsonLd={jsonLd}>
+<SidebarLayout
+  title={`${adapter.displayName} 仓颉题解目录 · Awesome Cangjie`}
+  description={description}
+  nextUrl={nextUrl}
+  jsonLd={jsonLd}
+>
   <header class="mb-8">
     <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text);">
       {showOjName ? adapter.displayName : '题库'}
