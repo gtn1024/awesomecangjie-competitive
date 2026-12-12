@@ -30,6 +30,45 @@ export function assertOjRegistered(oj: string): OjAdapter {
   return adapter;
 }
 
+export const MIN_INDEXABLE_TAG_COUNT = 3;
+
+const TAG_ALIASES: Record<string, string> = {
+  DP: '动态规划',
+  线性DP: '线性 DP',
+  树形DP: '树形 DP',
+  树形动态规划: '树形 DP',
+  '树上 DP': '树形 DP',
+  区间DP: '区间 DP',
+  数位DP: '数位 DP',
+  背包DP: '背包 DP',
+  '状态压缩 DP': '状压 DP',
+  容斥: '容斥原理',
+  二分查找: '二分',
+  深度优先搜索: 'DFS',
+  最近公共祖先: 'LCA',
+  'ST 表': '稀疏表',
+  离线处理: '离线',
+  前缀最大值: '前缀最值',
+};
+
+export function normalizeTag(raw: string): string {
+  const trimmed = raw.trim();
+  return TAG_ALIASES[trimmed] ?? trimmed;
+}
+
+function normalizeTags(tags: string[]): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const raw of tags) {
+    const tag = normalizeTag(raw);
+    if (tag && !seen.has(tag)) {
+      seen.add(tag);
+      result.push(tag);
+    }
+  }
+  return result;
+}
+
 export function toProblemView(entry: ProblemEntry): ProblemView {
   const { oj, pid } = entry.data;
   const adapter = assertOjRegistered(oj);
@@ -40,7 +79,7 @@ export function toProblemView(entry: ProblemEntry): ProblemView {
     pid,
     title: entry.data.title,
     difficulty: entry.data.difficulty,
-    tags: entry.data.tags,
+    tags: normalizeTags(entry.data.tags),
     timeLimit: entry.data.timeLimit,
     memoryLimit: entry.data.memoryLimit,
     sourceUrl,

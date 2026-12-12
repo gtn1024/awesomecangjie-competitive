@@ -1,6 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { toProblemView, groupProblemsByTag, groupProblemsByOj } from '../../lib/problem';
+import {
+  MIN_INDEXABLE_TAG_COUNT,
+  toProblemView,
+  groupProblemsByTag,
+  groupProblemsByOj,
+} from '../../lib/problem';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import OjSidebar from '../../components/OjSidebar.astro';
 
@@ -19,10 +24,11 @@ const { tag } = Astro.props;
 const byTag = groupProblemsByTag(allProblems);
 const byOj = groupProblemsByOj(allProblems);
 const items = byTag.get(tag) ?? [];
+const noindex = items.length < MIN_INDEXABLE_TAG_COUNT;
 const description = `「${tag}」算法标签下的仓颉语言竞赛题解汇总，共 ${items.length} 题，包含思路分析、复杂度与完整仓颉实现。`;
 ---
 
-<SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description}>
+<SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description} noindex={noindex}>
   <Fragment slot="sidebar">
     <OjSidebar counts={byOj} />
   </Fragment>
