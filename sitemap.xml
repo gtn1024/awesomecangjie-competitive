@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://competitive.awesomecangjie.com/</loc></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/</loc></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/</loc></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/dp/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/range-query/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/graph-tree/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/math-combinatorics/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/binary-search/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/string/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/</loc></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/page/2/</loc></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/page/3/</loc></url>

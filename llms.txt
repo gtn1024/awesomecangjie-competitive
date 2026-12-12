@@ -8,9 +8,19 @@
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
 - 题解总数: 624
 - 支持 OJ: 代码源 (dmy)
+- 纯 Markdown 专题端点: https://competitive.awesomecangjie.com/topics/{slug}.md
 - 纯 Markdown 题解端点: https://competitive.awesomecangjie.com/{oj}/solution/{pid}.md
 - RSS 订阅: https://competitive.awesomecangjie.com/rss.xml
 - Sitemap: https://competitive.awesomecangjie.com/sitemap.xml
+
+## 核心算法专题
+
+- [仓颉动态规划（DP）专题](https://competitive.awesomecangjie.com/topics/dp.md): 116 题 — 汇总线性 DP、背包、树形/换根 DP、区间 DP 与数位/状压 DP 等高频模型，整理仓颉语言的多维数组分配、迭代转树与溢出规避要点。
+- [仓颉区间数据结构专题（线段树 / 树状数组 / ST 表）](https://competitive.awesomecangjie.com/topics/range-query.md): 52 题 — 覆盖线段树、懒标记、树状数组、ST 表、离线查询与离散化等区间维护算法，提供仓颉扁平数组表示、位运算与常数优化经验。
+- [仓颉图论与树算法专题](https://competitive.awesomecangjie.com/topics/graph-tree.md): 61 题 — 覆盖 Dijkstra 最短路、分层图、并查集、树上倍增 LCA、拓扑排序与二分图，重点解决仓颉存图方式、手写二叉堆与迭代遍历。
+- [仓颉数论与组合计数专题](https://competitive.awesomecangjie.com/topics/math-combinatorics.md): 110 题 — 涵盖素数筛、欧拉函数、快速幂与逆元、组合数预处理、容斥原理与概率期望，总结仓颉 64 位整数取模与内存紧凑优化。
+- [仓颉二分、双指针与单调结构专题](https://competitive.awesomecangjie.com/topics/binary-search.md): 61 题 — 整理整数/实数二分边界、二分答案、双指针滑动窗口、单调栈/队列及折半枚举，补全仓颉无内置 lower_bound 时的清晰手写模式。
+- [仓颉字符串与哈希专题](https://competitive.awesomecangjie.com/topics/string.md): 41 题 — 围绕仓颉 String 的 UTF-8 底层特性、字节切片 s[i] 与 Rune 数组差异、StringBuilder 拼接及滚动哈希，避开常见 TLE 陷阱。
 
 ## OJ 题库
 
