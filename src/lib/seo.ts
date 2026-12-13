@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ProblemView } from './problem';
-import { listOjs } from '../adapters/registry';
 import { getOjDisplayName } from '../adapters/types';
 import { UI_TEXT, localePath, type Locale } from './i18n';
 
@@ -15,13 +14,6 @@ export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 export const DEFAULT_DESCRIPTION =
   '面向华为仓颉编程语言（Cangjie）的算法竞赛开源站，提供算法专题导读、仓颉实现要点与经编译校验的可 AC 竞赛题解。';
-
-export function getDefaultCangjieVersion(): string {
-  for (const adapter of listOjs()) {
-    if (adapter.cangjie?.version) return adapter.cangjie.version;
-  }
-  return '1.0.5';
-}
 
 export function canonicalUrl(pathname: string, site?: URL): string {
   const base = site ?? new URL(SITE_URL);

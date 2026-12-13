@@ -12,7 +12,6 @@ import {
   SITE_NAME,
   SITE_URL,
   canonicalUrl,
-  getDefaultCangjieVersion,
 } from '../lib/seo';
 import { loadTopicViews } from '../lib/topic';
 
@@ -23,7 +22,6 @@ export const GET: APIRoute = async ({ site }) => {
   const byOj = groupProblemsByOj(problems);
   const byTag = groupProblemsByTag(problems);
   const adapters = listOjs().filter((a) => (byOj.get(a.id)?.length ?? 0) > 0);
-  const cangjieVersion = getDefaultCangjieVersion();
   const indexableTags = [...byTag.entries()]
     .filter(([, list]) => list.length >= MIN_INDEXABLE_TAG_COUNT)
     .sort((a, b) => b[1].length - a[1].length);
@@ -39,7 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- GitHub 仓库: ${REPO_URL}`,
     `- 算法专题总数: ${topics.length}`,
     `- 题解总数: ${problems.length}`,
-    `- 仓颉校验版本: Cangjie ${cangjieVersion}（CI 编译验证）`,
+    `- 代码校验: 各 OJ 题解按对应评测环境仓颉版本通过 CI 编译验证`,
     `- 支持 OJ: ${adapters.map((a) => `${a.displayName} (${a.id})`).join('、')}`,
     `- 纯 Markdown 专题端点: ${canonicalUrl('/', base)}topics/{slug}.md`,
     `- 纯 Markdown 题解端点: ${canonicalUrl('/', base)}{oj}/solution/{pid}.md`,
