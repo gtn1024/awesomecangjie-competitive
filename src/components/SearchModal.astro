@@ -3,7 +3,7 @@
   class="search-modal"
   role="dialog"
   aria-modal="true"
-  aria-label="搜索题目"
+  aria-label="全站搜索"
   hidden
 >
   <div class="search-modal__backdrop" data-search-close></div>
@@ -16,7 +16,7 @@
       <input
         id="search-modal-input"
         type="search"
-        placeholder="搜索题号、题名、标签或难度（如 #300 树形 DP）"
+        placeholder="搜索专题、题号、题名、标签或难度（如 动态规划 / #300）"
         autocomplete="off"
         spellcheck="false"
         class="search-modal__input"
@@ -45,7 +45,20 @@
 </div>
 
 <script>
-  interface SearchItem {
+  interface TopicSearchItem {
+    type: 'topic';
+    url: string;
+    slug: string;
+    title: string;
+    shortTitle: string;
+    summary: string;
+    count: number;
+    tags: string[];
+  }
+
+  interface ProblemSearchItem {
+    type: 'problem';
+    url: string;
     oj: string;
     ojName: string;
     pid: string;
@@ -54,7 +67,10 @@
     tags: string[];
   }
 
+  type SearchItem = TopicSearchItem | ProblemSearchItem;
+
   const MAX_RESULTS = 30;
+  const MAX_TOPIC_RESULTS = 6;
   const modal = document.getElementById('search-modal');
   const input = document.getElementById('search-modal-input') as HTMLInputElement | null;
   const clearBtn = document.getElementById('search-modal-clear');
@@ -87,7 +103,40 @@
     return loadPromise;
   }
 
-  function scoreItem(item: SearchItem, tokens: string[]): number {
+  function scoreTopic(item: TopicSearchItem, tokens: string[]): number {
+    const shortLower = item.shortTitle.toLowerCase();
+    const titleLower = item.title.toLowerCase();
+    const slugLower = item.slug.toLowerCase();
+    const summaryLower = item.summary.toLowerCase();
+    const tagsLower = item.tags.map((t) => t.toLowerCase());
+
+    let total = 0;
+    for (const rawTok of tokens) {
+      const tok = rawTok.startsWith('#') && rawTok.length > 1 ? rawTok.slice(1) : rawTok;
+      if (!tok) continue;
+
+      let score = 0;
+      if (shortLower === tok || slugLower === tok) {
+        score = 95;
+      } else if (shortLower.startsWith(tok) || slugLower.startsWith(tok) || titleLower.startsWith(tok)) {
+        score = 80;
+      } else if (titleLower.includes(tok) || shortLower.includes(tok) || slugLower.includes(tok)) {
+        score = 65;
+      } else if (tagsLower.some((t) => t === tok)) {
+        score = 45;
+      } else if (tagsLower.some((t) => t.includes(tok))) {
+        score = 32;
+      } else if (summaryLower.includes(tok) || tok === '专题' || tok === 'topic') {
+        score = 22;
+      } else {
+        return 0;
+      }
+      total += score;
+    }
+    return total;
+  }
+
+  function scoreProblem(item: ProblemSearchItem, tokens: string[]): number {
     const pidLower = item.pid.toLowerCase();
     const titleLower = item.title.toLowerCase();
     const tagsLower = item.tags.map((t) => t.toLowerCase());
@@ -120,6 +169,10 @@
     return total;
   }
 
+  function scoreItem(item: SearchItem, tokens: string[]): number {
+    return item.type === 'topic' ? scoreTopic(item, tokens) : scoreProblem(item, tokens);
+  }
+
   function updateActiveHighlight() {
     if (!listEl) return;
     const rows = listEl.querySelectorAll<HTMLElement>('.search-modal__item');
@@ -131,59 +184,39 @@
     });
   }
 
-  function renderResults(query: string) {
-    if (!listEl || !metaEl || !clearBtn) return;
-    const trimmed = query.trim();
-    clearBtn.hidden = trimmed.length === 0;
+  function createGroupHeader(label: string): HTMLLIElement {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'presentation');
+    li.className = 'search-modal__group font-mono';
+    li.textContent = label;
+    return li;
+  }
 
-    if (!cachedIndex) {
-      metaEl.textContent = '索引加载中...';
-      listEl.replaceChildren();
-      return;
-    }
+  function createResultRow(item: SearchItem, idx: number): HTMLLIElement {
+    const li = document.createElement('li');
+    li.role = 'option';
+    li.className = idx === 0 ? 'search-modal__item search-modal__item--active' : 'search-modal__item';
+    li.setAttribute('aria-selected', String(idx === 0));
 
-    const tokens = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
-    let matches: SearchItem[];
+    const a = document.createElement('a');
+    a.href = item.url;
+    a.className = 'search-modal__link';
 
-    if (tokens.length === 0) {
-      matches = cachedIndex.slice(0, MAX_RESULTS);
-      metaEl.textContent = `共 ${cachedIndex.length} 题（输入关键词过滤）`;
+    if (item.type === 'topic') {
+      const badgeSpan = document.createElement('span');
+      badgeSpan.className = 'search-modal__badge--topic font-mono';
+      badgeSpan.textContent = '专题';
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'search-modal__title';
+      titleSpan.textContent = item.title;
+
+      const countSpan = document.createElement('span');
+      countSpan.className = 'search-modal__diff font-mono';
+      countSpan.textContent = `${item.count} 题`;
+
+      a.append(badgeSpan, titleSpan, countSpan);
     } else {
-      const scored: Array<{ item: SearchItem; score: number }> = [];
-      for (const item of cachedIndex) {
-        const score = scoreItem(item, tokens);
-        if (score > 0) scored.push({ item, score });
-      }
-      scored.sort((a, b) => b.score - a.score || a.item.pid.localeCompare(b.item.pid, 'en', { numeric: true }));
-      matches = scored.slice(0, MAX_RESULTS).map((s) => s.item);
-      metaEl.textContent =
-        scored.length > MAX_RESULTS
-          ? `找到 ${scored.length} 题（显示前 ${MAX_RESULTS} 条）`
-          : `找到 ${scored.length} 题`;
-    }
-
-    currentMatches = matches;
-    activeIdx = 0;
-
-    if (matches.length === 0) {
-      const empty = document.createElement('li');
-      empty.className = 'search-modal__empty font-mono';
-      empty.textContent = '没有匹配的题目';
-      listEl.replaceChildren(empty);
-      return;
-    }
-
-    const frag = document.createDocumentFragment();
-    matches.forEach((item, idx) => {
-      const li = document.createElement('li');
-      li.role = 'option';
-      li.className = idx === 0 ? 'search-modal__item search-modal__item--active' : 'search-modal__item';
-      li.setAttribute('aria-selected', String(idx === 0));
-
-      const a = document.createElement('a');
-      a.href = `/${item.oj}/solution/${item.pid}/`;
-      a.className = 'search-modal__link';
-
       const ojSpan = document.createElement('span');
       ojSpan.className = 'search-modal__oj font-mono';
       ojSpan.textContent = item.oj;
@@ -204,14 +237,102 @@
         diffSpan.textContent = item.difficulty;
         a.appendChild(diffSpan);
       }
+    }
 
-      li.appendChild(a);
-      li.addEventListener('mouseenter', () => {
-        activeIdx = idx;
-        updateActiveHighlight();
-      });
-      frag.appendChild(li);
+    li.appendChild(a);
+    li.addEventListener('mouseenter', () => {
+      activeIdx = idx;
+      updateActiveHighlight();
     });
+    return li;
+  }
+
+  function renderResults(query: string) {
+    if (!listEl || !metaEl || !clearBtn) return;
+    const trimmed = query.trim();
+    clearBtn.hidden = trimmed.length === 0;
+
+    if (!cachedIndex) {
+      metaEl.textContent = '索引加载中...';
+      listEl.replaceChildren();
+      return;
+    }
+
+    const allTopics = cachedIndex.filter((i): i is TopicSearchItem => i.type === 'topic');
+    const allProblems = cachedIndex.filter((i): i is ProblemSearchItem => i.type === 'problem');
+    const tokens = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
+
+    let matchedTopics: TopicSearchItem[] = [];
+    let matchedProblems: ProblemSearchItem[] = [];
+
+    if (tokens.length === 0) {
+      matchedTopics = allTopics;
+      matchedProblems = allProblems.slice(0, MAX_RESULTS);
+      metaEl.textContent = `共 ${allTopics.length} 个专题 · ${allProblems.length} 题（输入关键词过滤）`;
+    } else {
+      const scoredTopics: Array<{ item: TopicSearchItem; score: number }> = [];
+      const scoredProblems: Array<{ item: ProblemSearchItem; score: number }> = [];
+
+      for (const item of cachedIndex) {
+        const score = scoreItem(item, tokens);
+        if (score <= 0) continue;
+        if (item.type === 'topic') {
+          scoredTopics.push({ item, score });
+        } else {
+          scoredProblems.push({ item, score });
+        }
+      }
+
+      scoredTopics.sort((a, b) => b.score - a.score || a.item.slug.localeCompare(b.item.slug, 'en'));
+      scoredProblems.sort(
+        (a, b) => b.score - a.score || a.item.pid.localeCompare(b.item.pid, 'en', { numeric: true }),
+      );
+
+      matchedTopics = scoredTopics.slice(0, MAX_TOPIC_RESULTS).map((s) => s.item);
+      const remainingSlots = Math.max(0, MAX_RESULTS - matchedTopics.length);
+      matchedProblems = scoredProblems.slice(0, remainingSlots).map((s) => s.item);
+
+      const totalMatched = scoredTopics.length + scoredProblems.length;
+      if (totalMatched === 0) {
+        metaEl.textContent = '找到 0 条结果';
+      } else {
+        const parts: string[] = [];
+        if (scoredTopics.length > 0) parts.push(`${scoredTopics.length} 个专题`);
+        if (scoredProblems.length > 0) parts.push(`${scoredProblems.length} 题`);
+        const shownCount = matchedTopics.length + matchedProblems.length;
+        const limitNote = totalMatched > shownCount ? `（显示前 ${shownCount} 条）` : '';
+        metaEl.textContent = `找到 ${parts.join('、')}${limitNote}`;
+      }
+    }
+
+    const matches: SearchItem[] = [...matchedTopics, ...matchedProblems];
+    currentMatches = matches;
+    activeIdx = 0;
+
+    if (matches.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'search-modal__empty font-mono';
+      empty.textContent = '没有匹配的专题或题目';
+      listEl.replaceChildren(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    let idx = 0;
+
+    if (matchedTopics.length > 0) {
+      frag.appendChild(createGroupHeader('算法专题'));
+      for (const item of matchedTopics) {
+        frag.appendChild(createResultRow(item, idx++));
+      }
+    }
+
+    if (matchedProblems.length > 0) {
+      frag.appendChild(createGroupHeader('题解'));
+      for (const item of matchedProblems) {
+        frag.appendChild(createResultRow(item, idx++));
+      }
+    }
 
     listEl.replaceChildren(frag);
   }
@@ -281,7 +402,7 @@
       const target = currentMatches[activeIdx];
       if (target) {
         e.preventDefault();
-        window.location.assign(`/${target.oj}/solution/${target.pid}/`);
+        window.location.assign(target.url);
       }
     }
   });
@@ -397,6 +518,26 @@
     padding: 0.35rem;
     margin: 0;
     list-style: none;
+  }
+  :global(.search-modal__group) {
+    padding: 0.45rem 0.65rem 0.2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--text-faint);
+  }
+  :global(.search-modal__group:not(:first-child)) {
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.55rem;
+  }
+  :global(.search-modal__badge--topic) {
+    font-size: 0.7rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: var(--radius-tag);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 12%, transparent);
+    color: var(--color-accent);
+    flex-shrink: 0;
   }
   :global(.search-modal__item) {
     border-radius: var(--radius-tag);
