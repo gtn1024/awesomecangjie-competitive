@@ -31,8 +31,18 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build
         run: pnpm run build
+      - name: Diff changed URLs for IndexNow
+        id: indexnow-diff
+        continue-on-error: true
+        run: |
+          git fetch origin deploy --depth=1 || true
+          node scripts/indexnow.mjs diff --out /tmp/indexnow-urls.json
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: deploy
           folder: dist
+      - name: Notify IndexNow
+        if: steps.indexnow-diff.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit --in /tmp/indexnow-urls.json
