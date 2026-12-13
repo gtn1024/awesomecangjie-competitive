@@ -1,12 +1,14 @@
 # Awesome Cangjie Competitive
 
-> 用华为仓颉编程语言（Cangjie）刷算法竞赛题的开源题解库，包含思路分析、复杂度推导与可 AC 仓颉代码实现。 An open-source repository of competitive programming solutions written in Huawei Cangjie (仓颉编程语言), with problem constraints, algorithm analysis, complexity bounds, and AC-verified Cangjie source code.
+> 面向华为仓颉编程语言（Cangjie）的算法竞赛开源站，提供算法专题导读、仓颉实现要点与经编译校验的可 AC 竞赛题解。 An open-source "Cangjie for Competitive Programming" knowledge base covering algorithm topic guides, Cangjie-specific implementation idioms, complexity analysis, and CI-compiled AC solutions.
 
 ## 站点说明
 
 - 站点地址: https://competitive.awesomecangjie.com/
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
+- 算法专题总数: 9
 - 题解总数: 624
+- 仓颉校验版本: Cangjie 1.0.5（CI 编译验证）
 - 支持 OJ: 代码源 (dmy)
 - 纯 Markdown 专题端点: https://competitive.awesomecangjie.com/topics/{slug}.md
 - 纯 Markdown 题解端点: https://competitive.awesomecangjie.com/{oj}/solution/{pid}.md
@@ -21,6 +23,9 @@
 - [仓颉数论与组合计数专题](https://competitive.awesomecangjie.com/topics/math-combinatorics.md): 110 题 — 涵盖素数筛、欧拉函数、快速幂与逆元、组合数预处理、容斥原理与概率期望，总结仓颉 64 位整数取模与内存紧凑优化。
 - [仓颉二分、双指针与单调结构专题](https://competitive.awesomecangjie.com/topics/binary-search.md): 61 题 — 整理整数/实数二分边界、二分答案、双指针滑动窗口、单调栈/队列及折半枚举，补全仓颉无内置 lower_bound 时的清晰手写模式。
 - [仓颉字符串与哈希专题](https://competitive.awesomecangjie.com/topics/string.md): 41 题 — 围绕仓颉 String 的 UTF-8 底层特性、字节切片 s[i] 与 Rune 数组差异、StringBuilder 拼接及滚动哈希，避开常见 TLE 陷阱。
+- [仓颉前缀和与差分专题](https://competitive.awesomecangjie.com/topics/prefix-sum-diff.md): 69 题 — 覆盖一维/二维前缀和、前后缀最值分解、离线差分与树上差分等高频预处理技巧，整理仓颉 1-indexed 扁平数组设计与防溢出经验。
+- [仓颉贪心与构造专题](https://competitive.awesomecangjie.com/topics/greedy-constructive.md): 98 题 — 汇集排序配对、区间覆盖、反悔贪心、对顶堆及各类构造问题，整理仓颉自定义排序比较器、手写堆与批量输出实践要点。
+- [仓颉位运算专题](https://competitive.awesomecangjie.com/topics/bit-manipulation.md): 16 题 — 覆盖按位独立拆贡献、前缀异或、掩码构造与二进制位工具技巧，总结仓颉 64 位整数移位规则、运算符优先级与常见越界陷阱。
 
 ## OJ 题库
 

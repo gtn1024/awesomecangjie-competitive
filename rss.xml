@@ -3,7 +3,7 @@
   <channel>
     <title>Awesome Cangjie Competitive</title>
     <link>https://competitive.awesomecangjie.com/</link>
-    <description>用华为仓颉编程语言（Cangjie）刷算法竞赛题的开源题解库，包含思路分析、复杂度推导与可 AC 仓颉代码实现。</description>
+    <description>面向华为仓颉编程语言（Cangjie）的算法竞赛开源站，提供算法专题导读、仓颉实现要点与经编译校验的可 AC 竞赛题解。</description>
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
