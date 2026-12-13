@@ -1,0 +1,32 @@
+slug: bit-manipulation
+order: 9
+tags:
+  - 位运算
+  - 异或
+  - 按位计数
+  - 二进制
+groups:
+  - title: 按位独立与异或统计
+    description: 逐位拆解贡献、前缀异或和以及按位统计区间内 $0/1$ 配对数。
+    tags:
+      - 按位计数
+      - 异或
+      - 前缀和
+  - title: 二进制构造与掩码技巧
+    description: 高低位操作、超集/子掩码性质判定与位掩码批量筛选。
+    tags:
+      - 二进制
+      - 构造
+      - 贪心
+fallbackGroupTitle: 综合位运算
+featured:
+  - key: dmy/23
+    note: 前缀异或 + 按位拆贡献入门范例，将 $O(n^2)$ 区间枚举降至 $O(n \log V)$。
+  - key: dmy/88
+    note: 逐位前缀和统计区间异或和，展示掩码 `1 << b` 与按位独立拆分的标准模板。
+  - key: dmy/573
+    note: 超集单调性与 61 个候选掩码构造，示范仓颉 `Int64` 移位、`msb`/`ctz` 位工具函数与快读写法。
+relatedTopics:
+  - prefix-sum-diff
+  - math-combinatorics
+  - dp

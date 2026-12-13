@@ -1,0 +1,39 @@
+slug: greedy-constructive
+order: 8
+tags:
+  - 贪心
+  - 构造
+groups:
+  - title: 构造与贪心构造
+    description: 根据不变量、奇偶性或上下界约束直接构造合法方案。
+    tags:
+      - 构造
+  - title: 排序与双指针贪心
+    description: 排序后配合双指针、区间覆盖或邻项交换确定最优顺序。
+    tags:
+      - 排序
+      - 双指针
+  - title: 进阶贪心（堆 / 数据结构 / 树）
+    description: 结合对顶堆、线段树、树状数组或树上倍增的反悔与动态贪心。
+    tags:
+      - 对顶堆
+      - 线段树
+      - 树状数组
+      - 树上倍增
+      - 拓扑排序
+      - 动态规划
+      - 二分
+fallbackGroupTitle: 基础与综合贪心
+featured:
+  - key: dmy/7
+    note: 线性扫描维护前三大值的入门贪心，适合熟悉仓颉基础读入与分支写法。
+  - key: dmy/105
+    note: 排序后双指针贪心匹配标准模型，示范 `std.sort.*` 升序排序与线性配对。
+  - key: dmy/177
+    note: 带未来下界约束的贪心构造，展示预处理后缀约束数组与逐位最小化构造。
+  - key: dmy/84
+    note: 枚举 + 前缀和 + 手写对顶堆动态维护前 $R$ 大之和，$n = 10^6$ 下的高性能仓颉贪心范例。
+relatedTopics:
+  - binary-search
+  - dp
+  - prefix-sum-diff

@@ -1,0 +1,45 @@
+slug: prefix-sum-diff
+order: 7
+tags:
+  - 前缀和
+  - 二维前缀和
+  - 前缀和优化
+  - 后缀和
+  - 前缀最值
+  - 前后缀最小值
+  - 差分
+  - 差分数组
+  - 树上差分
+groups:
+  - title: 一维与二维前缀和
+    description: 一维/二维前缀和预处理、$O(1)$ 区间求和以及同余计数优化。
+    tags:
+      - 前缀和
+      - 二维前缀和
+      - 前缀和优化
+  - title: 一维、二维与树上差分
+    description: 离线区间加减、斜坐标差分以及结合 LCA/祖先链的树上差分。
+    tags:
+      - 差分
+      - 差分数组
+      - 树上差分
+  - title: 前后缀最值与分解
+    description: 预处理前缀与后缀极值，将双侧约束拆解为 $O(1)$ 查表。
+    tags:
+      - 前缀最值
+      - 前后缀最小值
+      - 后缀和
+fallbackGroupTitle: 综合前缀和与差分
+featured:
+  - key: dmy/51
+    note: 前缀和同余计数经典题，展示 $O(n)$ 扫描配合 `Array<Int64>` 桶统计的简洁写法。
+  - key: dmy/38
+    note: 按行展开的二维差分应用，适合练习离线区间加与前缀和还原。
+  - key: dmy/53
+    note: 曼哈顿菱形转斜坐标 `(i + j, i - j)` 二维前缀和，演示坐标平移与 $O(1)$ 矩形求和。
+  - key: dmy/90
+    note: 树上差分结合 BFS 序自顶向下传播，示范扁平一维 `Array<Int32>` 与链式前向星控内存技巧。
+relatedTopics:
+  - range-query
+  - binary-search
+  - bit-manipulation

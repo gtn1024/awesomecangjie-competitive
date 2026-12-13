@@ -36,3 +36,5 @@ featured:
 relatedTopics:
   - range-query
   - dp
+  - greedy-constructive
+  - prefix-sum-diff
