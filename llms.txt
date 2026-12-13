@@ -8,7 +8,7 @@
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
 - 算法专题总数: 9
 - 题解总数: 624
-- 仓颉校验版本: Cangjie 1.0.5（CI 编译验证）
+- 代码校验: 各 OJ 题解按对应评测环境仓颉版本通过 CI 编译验证
 - 支持 OJ: 代码源 (dmy)
 - 纯 Markdown 专题端点: https://competitive.awesomecangjie.com/topics/{slug}.md
 - 纯 Markdown 题解端点: https://competitive.awesomecangjie.com/{oj}/solution/{pid}.md
