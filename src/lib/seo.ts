@@ -14,7 +14,7 @@ export const DEFAULT_OG_IMAGE_PATH = '/og-default.png';
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 export const DEFAULT_DESCRIPTION =
-  '用华为仓颉编程语言（Cangjie）刷算法竞赛题的开源题解库，包含思路分析、复杂度推导与可 AC 仓颉代码实现。';
+  '面向华为仓颉编程语言（Cangjie）的算法竞赛开源站，提供算法专题导读、仓颉实现要点与经编译校验的可 AC 竞赛题解。';
 
 export function getDefaultCangjieVersion(): string {
   for (const adapter of listOjs()) {
@@ -104,6 +104,13 @@ export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown>[] {
       url: siteUrl,
       inLanguage: ['zh-CN', 'en'],
       description: DEFAULT_DESCRIPTION,
+      knowsAbout: [
+        'Cangjie Programming Language',
+        '仓颉编程语言',
+        'Competitive Programming',
+        'Algorithms',
+        'Data Structures',
+      ],
       image: canonicalUrl(DEFAULT_OG_IMAGE_PATH, base),
       publisher: {
         '@type': 'Organization',
