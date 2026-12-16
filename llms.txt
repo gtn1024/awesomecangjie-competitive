@@ -5,6 +5,7 @@
 ## 站点说明
 
 - 站点地址: https://competitive.awesomecangjie.com/
+- 题库总览: https://competitive.awesomecangjie.com/problems/
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
 - 算法专题总数: 9
 - 题解总数: 624
