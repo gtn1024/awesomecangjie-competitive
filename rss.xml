@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Awesome Cangjie Competitive</title>
+    <title>Cangjie CP</title>
     <link>https://competitive.awesomecangjie.com/</link>
     <description>面向华为仓颉编程语言（Cangjie）的算法竞赛开源站，提供算法专题导读、仓颉实现要点与经编译校验的可 AC 竞赛题解。</description>
     <language>zh-CN</language>
