@@ -1,6 +1,6 @@
 ---
 import { loadProblemViews, groupProblemsByTag, recentSolutions } from '../lib/problem';
-import { SITE_URL, buildWebsiteJsonLd, canonicalUrl } from '../lib/seo';
+import { SITE_NAME, SITE_URL, buildWebsiteJsonLd, canonicalUrl } from '../lib/seo';
 import { loadTopicViews } from '../lib/topic';
 import SidebarLayout from '../layouts/SidebarLayout.astro';
 import RecentSolutions from '../components/RecentSolutions.astro';
@@ -16,10 +16,10 @@ const siteRoot = canonicalUrl('/', Astro.site ?? new URL(SITE_URL));
 const jsonLd = buildWebsiteJsonLd(siteRoot);
 ---
 
-<SidebarLayout title="Awesome Cangjie Competitive · 仓颉算法竞赛开源站" description={description} jsonLd={jsonLd}>
+<SidebarLayout title={`${SITE_NAME} · 仓颉算法竞赛开源站`} description={description} jsonLd={jsonLd}>
   <header class="mb-12">
     <h1 class="text-3xl font-bold tracking-tight" style="color: var(--text);">
-      Awesome Cangjie
+      {SITE_NAME}
     </h1>
     <p class="mt-2 text-sm" style="color: var(--text-dim);">
       用仓颉，刷竞赛。

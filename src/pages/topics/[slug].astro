@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import { getOjDisplayName } from '../../adapters/types';
 import { getDifficultyTier, loadProblemViews } from '../../lib/problem';
-import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { SITE_NAME, SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import { loadTopicViews, type TopicView } from '../../lib/topic';
 
 export async function getStaticPaths() {
@@ -55,7 +55,7 @@ const jsonLd = buildCollectionJsonLd(
 ---
 
 <SidebarLayout
-  title={`${topic.title} · Awesome Cangjie`}
+  title={`${topic.title} · ${SITE_NAME}`}
   description={topic.description}
   markdownUrl={markdownUrl}
   jsonLd={jsonLd}

@@ -5,8 +5,8 @@ import { getOjDisplayName } from '../adapters/types';
 import { UI_TEXT, localePath, type Locale } from './i18n';
 
 export const SITE_URL = 'https://competitive.awesomecangjie.com';
-export const SITE_NAME = 'Awesome Cangjie Competitive';
-export const SITE_SHORT_NAME = 'Awesome Cangjie';
+export const SITE_NAME = 'Cangjie CP';
+export const SITE_SHORT_NAME = 'Cangjie CP';
 export const REPO_URL = 'https://github.com/gtn1024/awesomecangjie-competitive';
 export const CANGJIE_SITE_URL = 'https://cangjie-lang.cn/';
 export const DEFAULT_OG_IMAGE_PATH = '/og-default.png';
@@ -92,7 +92,7 @@ export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown>[] {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: SITE_NAME,
-      alternateName: SITE_SHORT_NAME,
+      alternateName: 'Cangjie for Competitive Programming',
       url: siteUrl,
       inLanguage: ['zh-CN', 'en'],
       description: DEFAULT_DESCRIPTION,

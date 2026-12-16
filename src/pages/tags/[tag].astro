@@ -4,7 +4,7 @@ import {
   loadProblemViews,
   groupProblemsByTag,
 } from '../../lib/problem';
-import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { SITE_NAME, SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import { loadTopicViews, topicsForTag } from '../../lib/topic';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 
@@ -44,7 +44,7 @@ const jsonLd = buildCollectionJsonLd(
 );
 ---
 
-<SidebarLayout title={`${tag} · 仓颉算法题解 · Awesome Cangjie`} description={description} noindex={noindex} jsonLd={jsonLd}>
+<SidebarLayout title={`${tag} · 仓颉算法题解 · ${SITE_NAME}`} description={description} noindex={noindex} jsonLd={jsonLd}>
   <header class="mb-8">
     <div class="font-mono text-xs mb-3 flex items-center gap-2" style="color: var(--text-faint);">
       <a href="/tags/" class="hover:text-[var(--color-accent)] transition-colors">标签</a>

@@ -10,6 +10,7 @@ import {
   translateDifficulty,
 } from '../lib/i18n';
 import {
+  SITE_NAME,
   SITE_URL,
   buildProblemDescription,
   buildProblemJsonLd,
@@ -73,7 +74,7 @@ const alternates =
 ---
 
 <SidebarLayout
-  title={`${view.title} (${ojDisplayName} #${view.pid}) · ${ui.solutionSuffix} · Awesome Cangjie`}
+  title={`${view.title} (${ojDisplayName} #${view.pid}) · ${ui.solutionSuffix} · ${SITE_NAME}`}
   description={description}
   lang={locale}
   ogType="article"

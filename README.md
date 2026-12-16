@@ -1,4 +1,4 @@
-# Awesome Cangjie Competitive
+# Cangjie CP
 
 用仓颉语言（Cangjie）刷竞赛题的开源站点。
 

@@ -1,7 +1,7 @@
 ---
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import { loadProblemViews } from '../../lib/problem';
-import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { SITE_NAME, SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import { loadTopicViews } from '../../lib/topic';
 
 const allProblems = await loadProblemViews('zh-CN');
@@ -33,7 +33,7 @@ const jsonLd = buildCollectionJsonLd(
 ---
 
 <SidebarLayout
-  title="算法专题 · 仓颉竞赛题解 · Awesome Cangjie"
+  title={`算法专题 · 仓颉竞赛题解 · ${SITE_NAME}`}
   description={description}
   jsonLd={jsonLd}
 >

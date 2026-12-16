@@ -1,9 +1,10 @@
 ---
 import SidebarLayout from '../layouts/SidebarLayout.astro';
+import { SITE_NAME } from '../lib/seo';
 ---
 
 <SidebarLayout
-  title="页面未找到 (404) · Awesome Cangjie"
+  title={`页面未找到 (404) · ${SITE_NAME}`}
   description="访问的页面不存在或已移动。"
   noindex={true}
 >

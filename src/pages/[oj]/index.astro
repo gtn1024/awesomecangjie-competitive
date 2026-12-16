@@ -7,7 +7,7 @@ import {
   countDifficultyTiers,
   countTags,
 } from '../../lib/problem';
-import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import { SITE_NAME, SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
 import ProblemList from '../../components/ProblemList.astro';
 
@@ -53,7 +53,7 @@ const nextUrl =
 ---
 
 <SidebarLayout
-  title={`${adapter.displayName} 仓颉题解目录 · Awesome Cangjie`}
+  title={`${adapter.displayName} 仓颉题解目录 · ${SITE_NAME}`}
   description={description}
   nextUrl={nextUrl}
   jsonLd={jsonLd}

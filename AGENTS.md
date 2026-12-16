@@ -4,7 +4,7 @@
 
 ## 项目概览
 
-Awesome Cangjie Competitive 是一个用仓颉语言刷竞赛题的开源站点：
+Cangjie CP 是一个用仓颉语言刷竞赛题的开源站点：
 
 - 技术栈：Astro 7 + TypeScript + Tailwind CSS 4（Vite 插件）+ Shiki + KaTeX
 - 包管理器：pnpm（pnpm workspace）

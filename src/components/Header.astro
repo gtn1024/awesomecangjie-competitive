@@ -1,6 +1,7 @@
 ---
 import { listOjs } from '../adapters/registry';
 import { DEFAULT_LOCALE, UI_TEXT, type Locale } from '../lib/i18n';
+import { REPO_URL, SITE_NAME } from '../lib/seo';
 
 interface Props {
   hasSidebar?: boolean;
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { hasSidebar = false, lang = DEFAULT_LOCALE } = Astro.props;
-const repoUrl = 'https://github.com/gtn1024/awesomecangjie-competitive';
+const repoUrl = REPO_URL;
 
 const adapters = listOjs();
 const problemsHref = '/problems/';
@@ -53,7 +54,7 @@ const tagsLabel = lang === 'en' ? 'Tags' : '标签';
         class="font-mono text-sm font-semibold tracking-tight whitespace-nowrap shrink-0 hover:text-[var(--color-accent)] transition-colors"
         style="color: var(--text);"
       >
-        <span class="text-[var(--color-accent)]">◆</span> awesome-cangjie
+        <span class="text-[var(--color-accent)]">◆</span> {SITE_NAME}
       </a>
 
       <div class="flex items-center gap-3 sm:gap-4 font-mono text-xs whitespace-nowrap" aria-label="主导航">
