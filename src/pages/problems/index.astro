@@ -1,0 +1,76 @@
+---
+import {
+  countDifficultyTiers,
+  countOjs,
+  countTags,
+  loadProblemViews,
+  paginate,
+  sortProblems,
+} from '../../lib/problem';
+import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
+import SidebarLayout from '../../layouts/SidebarLayout.astro';
+import ProblemList from '../../components/ProblemList.astro';
+
+const problems = sortProblems(await loadProblemViews('zh-CN'));
+const ojOptions = countOjs(problems);
+const difficultyCounts = countDifficultyTiers(problems);
+const tagCounts = countTags(problems);
+const pagination = paginate(problems, 1);
+
+const description = `仓颉语言算法竞赛全站题库，共收录 ${pagination.total} 篇题解，支持按 OJ、难度与算法标签组合筛选。`;
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
+const jsonLd = buildCollectionJsonLd(
+  '题库',
+  description,
+  pageUrl,
+  [
+    { name: '首页', url: canonicalUrl('/', siteBase) },
+    { name: '题库', url: pageUrl },
+  ],
+  pagination.items.map((p) => ({
+    name: `${p.adapter.displayName} #${p.pid} ${p.title}`,
+    url: canonicalUrl(`/${p.oj}/solution/${p.pid}/`, siteBase),
+  })),
+);
+const nextUrl =
+  pagination.totalPages > 1 ? canonicalUrl('/problems/page/2/', siteBase) : undefined;
+---
+
+<SidebarLayout
+  title="题库 · 仓颉竞赛题解 · Awesome Cangjie"
+  description={description}
+  nextUrl={nextUrl}
+  jsonLd={jsonLd}
+>
+  <header class="mb-8">
+    <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text);">
+      题库
+    </h1>
+    <p class="mt-1 font-mono text-xs flex flex-wrap items-center gap-x-1" style="color: var(--text-faint);">
+      <span>{pagination.total} 题</span>
+      {ojOptions.length > 0 && (
+        <>
+          <span>· 收录来源：</span>
+          {ojOptions.map((o, idx) => (
+            <>
+              {idx > 0 && <span>、</span>}
+              <a href={`/${o.id}/`} class="hover:text-[var(--color-accent)] transition-colors">
+                {o.name}
+              </a>
+            </>
+          ))}
+        </>
+      )}
+    </p>
+  </header>
+
+  <ProblemList
+    baseUrl="/problems/"
+    dataUrl="/problems/index.json"
+    pagination={pagination}
+    ojOptions={ojOptions}
+    difficultyCounts={difficultyCounts}
+    tagCounts={tagCounts}
+  />
+</SidebarLayout>

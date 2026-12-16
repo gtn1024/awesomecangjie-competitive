@@ -34,6 +34,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## 站点说明',
     '',
     `- 站点地址: ${canonicalUrl('/', base)}`,
+    `- 题库总览: ${canonicalUrl('/problems/', base)}`,
     `- GitHub 仓库: ${REPO_URL}`,
     `- 算法专题总数: ${topics.length}`,
     `- 题解总数: ${problems.length}`,

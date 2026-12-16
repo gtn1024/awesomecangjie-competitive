@@ -195,6 +195,7 @@ export function buildProblemJsonLd(
 
   const breadcrumbs = buildBreadcrumbJsonLd([
     { name: ui.home, url: canonicalUrl('/', base) },
+    { name: ui.problems, url: canonicalUrl('/problems/', base) },
     { name: ojName, url: canonicalUrl(localePath('zh-CN', `/${view.oj}/`), base) },
     { name: `#${view.pid} ${view.title}`, url: pageUrl },
   ]);

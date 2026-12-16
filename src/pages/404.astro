@@ -1,9 +1,5 @@
 ---
-import { listOjs } from '../adapters/registry';
 import SidebarLayout from '../layouts/SidebarLayout.astro';
-
-const firstOj = listOjs()[0]?.id;
-const problemsHref = firstOj ? `/${firstOj}/` : '/';
 ---
 
 <SidebarLayout
@@ -46,7 +42,7 @@ const problemsHref = firstOj ? `/${firstOj}/` : '/';
         算法专题
       </a>
       <a
-        href={problemsHref}
+        href="/problems/"
         class="rounded-[var(--radius-tag)] border px-3 py-1.5 transition-colors hover:bg-[var(--bg-hover)]"
         style="border-color: var(--border); color: var(--text-dim); text-decoration: none;"
       >

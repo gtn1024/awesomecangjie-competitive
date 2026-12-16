@@ -18,6 +18,7 @@ export function ogLocale(locale: Locale): string {
 
 export interface UiStrings {
   home: string;
+  problems: string;
   tags: string;
   difficulty: string;
   timeLimit: string;
@@ -40,6 +41,7 @@ export interface UiStrings {
 export const UI_TEXT: Record<Locale, UiStrings> = {
   'zh-CN': {
     home: '首页',
+    problems: '题库',
     tags: '标签',
     difficulty: '难度',
     timeLimit: '时限',
@@ -60,6 +62,7 @@ export const UI_TEXT: Record<Locale, UiStrings> = {
   },
   en: {
     home: 'Home',
+    problems: 'Problems',
     tags: 'Tags',
     difficulty: 'Difficulty',
     timeLimit: 'Time Limit',

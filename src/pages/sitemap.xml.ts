@@ -7,6 +7,7 @@ import {
   groupProblemsByTag,
   loadAllProblemViews,
   paginate,
+  sortProblems,
 } from '../lib/problem';
 import { SITE_URL, canonicalUrl } from '../lib/seo';
 import { loadTopicViews } from '../lib/topic';
@@ -51,12 +52,23 @@ export const GET: APIRoute = async ({ site }) => {
 
   const allProblemDates = zhViews.map((p) => p.lastModified ?? p.date);
   const allTopicDates = topics.map((t) => t.lastmod);
+  const sortedZhViews = sortProblems(zhViews);
+  const problemsTotalPages = Math.max(1, Math.ceil(sortedZhViews.length / PAGE_SIZE));
 
   const entries: SitemapEntry[] = [
     { loc: canonicalUrl('/', base), lastmod: maxIsoDate([...allProblemDates, ...allTopicDates]) },
+    { loc: canonicalUrl('/problems/', base), lastmod: maxIsoDate(allProblemDates) },
     { loc: canonicalUrl('/topics/', base), lastmod: maxIsoDate(allTopicDates) },
     { loc: canonicalUrl('/tags/', base), lastmod: maxIsoDate(allProblemDates) },
   ];
+
+  for (let page = 2; page <= problemsTotalPages; page++) {
+    const pageItems = paginate(sortedZhViews, page).items;
+    entries.push({
+      loc: canonicalUrl(`/problems/page/${page}/`, base),
+      lastmod: maxIsoDate(pageItems.map((p) => p.lastModified ?? p.date)),
+    });
+  }
 
   for (const topic of topics) {
     entries.push({

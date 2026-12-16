@@ -1,5 +1,4 @@
 ---
-import { listOjs } from '../adapters/registry';
 import { loadProblemViews, groupProblemsByTag, recentSolutions } from '../lib/problem';
 import { SITE_URL, buildWebsiteJsonLd, canonicalUrl } from '../lib/seo';
 import { loadTopicViews } from '../lib/topic';
@@ -12,8 +11,6 @@ const topics = await loadTopicViews('zh-CN', problems);
 const byTag = groupProblemsByTag(problems);
 const tagCounts = new Map([...byTag.entries()].map(([tag, list]) => [tag, list.length]));
 const recent = recentSolutions(problems);
-const firstOj = listOjs()[0]?.id;
-const problemsHref = firstOj ? `/${firstOj}/` : '/';
 const description = `面向华为仓颉编程语言（Cangjie）的算法竞赛开源站，已收录 ${topics.length} 个算法专题与 ${problems.length} 篇 AC 题解，提供仓颉写法要点、思路推导、复杂度分析与通过编译器校验的源码实现。`;
 const siteRoot = canonicalUrl('/', Astro.site ?? new URL(SITE_URL));
 const jsonLd = buildWebsiteJsonLd(siteRoot);
@@ -85,7 +82,7 @@ const jsonLd = buildWebsiteJsonLd(siteRoot);
   <section>
     <h2 class="mb-4 flex items-baseline gap-2">
       <span class="text-lg font-semibold" style="color: var(--text);">最新题解</span>
-      <a href={problemsHref} class="font-mono text-xs transition-colors hover:text-[var(--color-accent)]" style="color: var(--text-faint);">
+      <a href="/problems/" class="font-mono text-xs transition-colors hover:text-[var(--color-accent)]" style="color: var(--text-faint);">
         全部 →
       </a>
     </h2>

@@ -17,10 +17,13 @@ export async function getStaticPaths() {
       params: { oj },
       props: {
         items: list.map((p) => ({
+          oj: p.oj,
+          ojName: p.adapter.displayName,
           pid: p.pid,
           title: p.title,
           difficulty: p.difficulty,
           tier: getDifficultyTier(p.difficulty),
+          tags: p.tags,
         })),
       },
     });
@@ -30,7 +33,15 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  items: Array<{ pid: string; title: string; difficulty?: string; tier?: string }>;
+  items: Array<{
+    oj: string;
+    ojName: string;
+    pid: string;
+    title: string;
+    difficulty?: string;
+    tier?: string;
+    tags: string[];
+  }>;
 }
 
 export const GET: APIRoute = ({ props }) => {

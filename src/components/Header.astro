@@ -1,6 +1,6 @@
 ---
 import { listOjs } from '../adapters/registry';
-import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+import { DEFAULT_LOCALE, UI_TEXT, type Locale } from '../lib/i18n';
 
 interface Props {
   hasSidebar?: boolean;
@@ -11,19 +11,22 @@ const { hasSidebar = false, lang = DEFAULT_LOCALE } = Astro.props;
 const repoUrl = 'https://github.com/gtn1024/awesomecangjie-competitive';
 
 const adapters = listOjs();
-const problemsHref = adapters.length > 0 ? `/${adapters[0].id}/` : '/';
+const problemsHref = '/problems/';
 const pathname = Astro.url.pathname;
-const isProblemsActive = adapters.some(
-  (a) =>
-    pathname === `/${a.id}/` ||
-    pathname.startsWith(`/${a.id}/page/`) ||
-    pathname.startsWith(`/${a.id}/solution/`) ||
-    pathname.startsWith(`/en/${a.id}/solution/`),
-);
+const isProblemsActive =
+  pathname === '/problems/' ||
+  pathname.startsWith('/problems/page/') ||
+  adapters.some(
+    (a) =>
+      pathname === `/${a.id}/` ||
+      pathname.startsWith(`/${a.id}/page/`) ||
+      pathname.startsWith(`/${a.id}/solution/`) ||
+      pathname.startsWith(`/en/${a.id}/solution/`),
+  );
 const isTopicsActive = pathname === '/topics/' || pathname.startsWith('/topics/');
 const isTagsActive = pathname === '/tags/' || pathname.startsWith('/tags/');
 
-const problemsLabel = lang === 'en' ? 'Problems' : '题库';
+const problemsLabel = UI_TEXT[lang].problems;
 const topicsLabel = lang === 'en' ? 'Topics' : '专题';
 const tagsLabel = lang === 'en' ? 'Tags' : '标签';
 ---

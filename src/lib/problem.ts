@@ -223,6 +223,47 @@ export async function loadProblemViews(
   return all.filter((v) => v.locale === locale);
 }
 
+export function sortProblems(problems: ProblemView[]): ProblemView[] {
+  return [...problems].sort((a, b) =>
+    a.oj === b.oj
+      ? a.pid.localeCompare(b.pid, 'en', { numeric: true })
+      : a.oj.localeCompare(b.oj, 'en'),
+  );
+}
+
+export interface OjCount {
+  id: string;
+  name: string;
+  count: number;
+}
+
+export function countOjs(problems: ProblemView[]): OjCount[] {
+  const byOj = groupProblemsByOj(problems);
+  const result: OjCount[] = [];
+  for (const [id, list] of byOj) {
+    if (list.length === 0) continue;
+    const adapter = assertOjRegistered(id);
+    result.push({ id, name: adapter.displayName, count: list.length });
+  }
+  result.sort((a, b) => b.count - a.count || a.id.localeCompare(b.id, 'en'));
+  return result;
+}
+
+export interface TagCount {
+  tag: string;
+  count: number;
+}
+
+export function countTags(problems: ProblemView[]): TagCount[] {
+  const byTag = groupProblemsByTag(problems);
+  const result: TagCount[] = [];
+  for (const [tag, list] of byTag) {
+    result.push({ tag, count: list.length });
+  }
+  result.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'));
+  return result;
+}
+
 export function groupProblemsByOj(
   problems: ProblemView[],
 ): Map<string, ProblemView[]> {
@@ -253,12 +294,8 @@ export function groupProblemsByTag(
       list.push(p);
     }
   }
-  for (const list of byTag.values()) {
-    list.sort((a, b) =>
-      a.oj === b.oj
-        ? a.pid.localeCompare(b.pid, 'en', { numeric: true })
-        : a.oj.localeCompare(b.oj, 'en'),
-    );
+  for (const [tag, list] of byTag) {
+    byTag.set(tag, sortProblems(list));
   }
   return byTag;
 }

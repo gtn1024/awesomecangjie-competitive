@@ -5,6 +5,7 @@ import {
   assertOjRegistered,
   paginate,
   countDifficultyTiers,
+  countTags,
 } from '../../lib/problem';
 import { SITE_URL, buildCollectionJsonLd, canonicalUrl } from '../../lib/seo';
 import SidebarLayout from '../../layouts/SidebarLayout.astro';
@@ -27,10 +28,9 @@ export async function getStaticPaths() {
 const { oj } = Astro.params;
 const adapter = assertOjRegistered(oj!);
 const fullList = byOj.get(oj!) ?? [];
-const activeOjCount = [...byOj.values()].filter((list) => list.length > 0).length;
-const showOjName = activeOjCount > 1;
 const pagination = paginate(fullList, 1);
 const difficultyCounts = countDifficultyTiers(fullList);
+const tagCounts = countTags(fullList);
 const description = `${adapter.displayName}（${adapter.id}）仓颉语言算法竞赛题解目录，共收录 ${pagination.total} 篇题解，含思路分析、复杂度与完整 AC 代码。`;
 const siteBase = Astro.site ?? new URL(SITE_URL);
 const pageUrl = canonicalUrl(Astro.url.pathname, siteBase);
@@ -40,6 +40,7 @@ const jsonLd = buildCollectionJsonLd(
   pageUrl,
   [
     { name: '首页', url: canonicalUrl('/', siteBase) },
+    { name: '题库', url: canonicalUrl('/problems/', siteBase) },
     { name: adapter.displayName, url: pageUrl },
   ],
   pagination.items.map((p) => ({
@@ -58,13 +59,26 @@ const nextUrl =
   jsonLd={jsonLd}
 >
   <header class="mb-8">
+    <nav aria-label="面包屑导航" class="font-mono text-xs mb-3 flex flex-wrap items-center gap-1.5" style="color: var(--text-faint);">
+      <a href="/" class="hover:text-[var(--color-accent)] transition-colors">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/problems/" class="hover:text-[var(--color-accent)] transition-colors">题库</a>
+      <span aria-hidden="true">/</span>
+      <span style="color: var(--text-dim);">{adapter.displayName}</span>
+    </nav>
     <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text);">
-      {showOjName ? adapter.displayName : '题库'}
+      {adapter.displayName}
     </h1>
     <p class="mt-1 font-mono text-xs" style="color: var(--text-faint);">
-      {showOjName ? `[${adapter.id}] · ` : ''}{pagination.total} 题{adapter.cangjie && ` · Cangjie ${adapter.cangjie.version}`}
+      [{adapter.id}] · {pagination.total} 题{adapter.cangjie && ` · Cangjie ${adapter.cangjie.version}`}
     </p>
   </header>
 
-  <ProblemList oj={oj!} pagination={pagination} difficultyCounts={difficultyCounts} />
+  <ProblemList
+    baseUrl={`/${oj}/`}
+    dataUrl={`/${oj}/problems.json`}
+    pagination={pagination}
+    difficultyCounts={difficultyCounts}
+    tagCounts={tagCounts}
+  />
 </SidebarLayout>
