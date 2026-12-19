@@ -7,6 +7,15 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #634] 数组操作</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/634/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/634/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:44:25 GMT</pubDate>
+      <description>代码源 #634「数组操作」仓颉语言题解，标签：贪心、数学。操作只能让 a i 增大，因此要使总操作次数最少，每一项 a i 都应当取满足条件的最小可能值。从左往右依次确定 a i，并令 a 0=0。</description>
+      <category>贪心</category>
+      <category>数学</category>
+    </item>
+    <item>
       <title>[代码源 #632] 判断</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/632/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/632/</guid>
@@ -428,17 +437,6 @@
       <description>代码源 #622「[R86E]路灯」仓颉语言题解，标签：扫描线、排序。一盏路灯 (x i,y i) 不合法，当且仅当它落在两条线的「左下」或「右上」象限，即 x i\le X 且 y i\le Y，或者 x i X 且 y i Y。因此 (X,Y) 合法等价于：</description>
       <category>扫描线</category>
       <category>排序</category>
-    </item>
-    <item>
-      <title>[代码源 #621] [R86D]抽牌</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/621/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/621/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:40:36 GMT</pubDate>
-      <description>代码源 #621「[R86D]抽牌」仓颉语言题解，标签：动态规划、概率、前缀和、逆元。每回合只能从当前剩余牌的最左端或最右端移除，因此剩余牌始终构成原串的一个 连续区间 [l,r]，状态可以用区间表示。</description>
-      <category>动态规划</category>
-      <category>概率</category>
-      <category>前缀和</category>
-      <category>逆元</category>
     </item>
   </channel>
 </rss>

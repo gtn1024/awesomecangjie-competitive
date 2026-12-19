@@ -8,7 +8,7 @@
 - 题库总览: https://competitive.awesomecangjie.com/problems/
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
 - 算法专题总数: 9
-- 题解总数: 628
+- 题解总数: 629
 - 代码校验: 各 OJ 题解按对应评测环境仓颉版本通过 CI 编译验证
 - 支持 OJ: 代码源 (dmy)
 - 纯 Markdown 专题端点: https://competitive.awesomecangjie.com/topics/{slug}.md
@@ -25,18 +25,18 @@
 - [仓颉二分、双指针与单调结构专题](https://competitive.awesomecangjie.com/topics/binary-search.md): 62 题 — 整理整数/实数二分边界、二分答案、双指针滑动窗口、单调栈/队列及折半枚举，补全仓颉无内置 lower_bound 时的清晰手写模式。
 - [仓颉字符串与哈希专题](https://competitive.awesomecangjie.com/topics/string.md): 41 题 — 围绕仓颉 String 的 UTF-8 底层特性、字节切片 s[i] 与 Rune 数组差异、StringBuilder 拼接及滚动哈希，避开常见 TLE 陷阱。
 - [仓颉前缀和与差分专题](https://competitive.awesomecangjie.com/topics/prefix-sum-diff.md): 69 题 — 覆盖一维/二维前缀和、前后缀最值分解、离线差分与树上差分等高频预处理技巧，整理仓颉 1-indexed 扁平数组设计与防溢出经验。
-- [仓颉贪心与构造专题](https://competitive.awesomecangjie.com/topics/greedy-constructive.md): 99 题 — 汇集排序配对、区间覆盖、反悔贪心、对顶堆及各类构造问题，整理仓颉自定义排序比较器、手写堆与批量输出实践要点。
+- [仓颉贪心与构造专题](https://competitive.awesomecangjie.com/topics/greedy-constructive.md): 100 题 — 汇集排序配对、区间覆盖、反悔贪心、对顶堆及各类构造问题，整理仓颉自定义排序比较器、手写堆与批量输出实践要点。
 - [仓颉位运算专题](https://competitive.awesomecangjie.com/topics/bit-manipulation.md): 16 题 — 覆盖按位独立拆贡献、前缀异或、掩码构造与二进制位工具技巧，总结仓颉 64 位整数移位规则、运算符优先级与常见越界陷阱。
 
 ## OJ 题库
 
-- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 628 题 (Cangjie 1.0.5)
+- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 629 题 (Cangjie 1.0.5)
 
 ## 核心算法标签
 
 - [模拟](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E6%8B%9F/): 146 题
-- [贪心](https://competitive.awesomecangjie.com/tags/%E8%B4%AA%E5%BF%83/): 84 题
-- [数学](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E5%AD%A6/): 76 题
+- [贪心](https://competitive.awesomecangjie.com/tags/%E8%B4%AA%E5%BF%83/): 85 题
+- [数学](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E5%AD%A6/): 77 题
 - [动态规划](https://competitive.awesomecangjie.com/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/): 47 题
 - [排序](https://competitive.awesomecangjie.com/tags/%E6%8E%92%E5%BA%8F/): 47 题
 - [前缀和](https://competitive.awesomecangjie.com/tags/%E5%89%8D%E7%BC%80%E5%92%8C/): 46 题
@@ -730,5 +730,6 @@
 - [#631 队伍分配](https://competitive.awesomecangjie.com/dmy/solution/631.md): 提高 · 贪心/双指针/排序
 - [#632 判断](https://competitive.awesomecangjie.com/dmy/solution/632.md): 入门 · 数学/模拟
 - [#633 采购物资](https://competitive.awesomecangjie.com/dmy/solution/633.md): 普及- · 模拟
+- [#634 数组操作](https://competitive.awesomecangjie.com/dmy/solution/634.md): 提高 · 贪心/数学
 - [#635 对折纸带](https://competitive.awesomecangjie.com/dmy/solution/635.md): 提高 · 排序/二分/贪心
 - [#637 小票](https://competitive.awesomecangjie.com/dmy/solution/637.md): 提高+/省选- · 动态规划/状态压缩/计数
