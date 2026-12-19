@@ -8,7 +8,7 @@
 - 题库总览: https://competitive.awesomecangjie.com/problems/
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
 - 算法专题总数: 9
-- 题解总数: 627
+- 题解总数: 628
 - 代码校验: 各 OJ 题解按对应评测环境仓颉版本通过 CI 编译验证
 - 支持 OJ: 代码源 (dmy)
 - 纯 Markdown 专题端点: https://competitive.awesomecangjie.com/topics/{slug}.md
@@ -30,13 +30,13 @@
 
 ## OJ 题库
 
-- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 627 题 (Cangjie 1.0.5)
+- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 628 题 (Cangjie 1.0.5)
 
 ## 核心算法标签
 
-- [模拟](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E6%8B%9F/): 145 题
+- [模拟](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E6%8B%9F/): 146 题
 - [贪心](https://competitive.awesomecangjie.com/tags/%E8%B4%AA%E5%BF%83/): 84 题
-- [数学](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E5%AD%A6/): 75 题
+- [数学](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E5%AD%A6/): 76 题
 - [动态规划](https://competitive.awesomecangjie.com/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/): 47 题
 - [排序](https://competitive.awesomecangjie.com/tags/%E6%8E%92%E5%BA%8F/): 47 题
 - [前缀和](https://competitive.awesomecangjie.com/tags/%E5%89%8D%E7%BC%80%E5%92%8C/): 46 题
@@ -728,6 +728,7 @@
 - [#629 对称图案](https://competitive.awesomecangjie.com/dmy/solution/629.md): 入门 · 枚举/模拟
 - [#630 [R87D]字符串修改](https://competitive.awesomecangjie.com/dmy/solution/630.md): 提高 · 字符串/模拟
 - [#631 队伍分配](https://competitive.awesomecangjie.com/dmy/solution/631.md): 提高 · 贪心/双指针/排序
+- [#632 判断](https://competitive.awesomecangjie.com/dmy/solution/632.md): 入门 · 数学/模拟
 - [#633 采购物资](https://competitive.awesomecangjie.com/dmy/solution/633.md): 普及- · 模拟
 - [#635 对折纸带](https://competitive.awesomecangjie.com/dmy/solution/635.md): 提高 · 排序/二分/贪心
 - [#637 小票](https://competitive.awesomecangjie.com/dmy/solution/637.md): 提高+/省选- · 动态规划/状态压缩/计数

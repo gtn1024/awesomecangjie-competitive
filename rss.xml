@@ -7,6 +7,15 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #632] 判断</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/632/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/632/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:44:10 GMT</pubDate>
+      <description>代码源 #632「判断」仓颉语言题解，标签：数学、模拟。两个整数相乘，积的个位数字只与这两个数的个位数字有关。因此计算 a^b 的个位数字时，只需在每次乘法后保留个位即可。</description>
+      <category>数学</category>
+      <category>模拟</category>
+    </item>
+    <item>
       <title>[代码源 #637] 小票</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/637/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/637/</guid>
@@ -430,15 +439,6 @@
       <category>概率</category>
       <category>前缀和</category>
       <category>逆元</category>
-    </item>
-    <item>
-      <title>[代码源 #619] [R86B]笔记</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/619/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/619/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:39:40 GMT</pubDate>
-      <description>代码源 #619「[R86B]笔记」仓颉语言题解，标签：模拟、BFS。笔记的传播规则是：已经拿到笔记的同学 x 可以把笔记传给相邻且成绩不超过他的同学 y（a y\leq a x）。这本质上是在一条链上做广度优先搜索：</description>
-      <category>模拟</category>
-      <category>BFS</category>
     </item>
   </channel>
 </rss>
