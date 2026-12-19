@@ -7,6 +7,15 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #636] 拆桥</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/636/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/636/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:46:06 GMT</pubDate>
+      <description>代码源 #636「拆桥」仓颉语言题解，标签：树、计数。拆掉若干座桥后，剩余的图是一片森林。同一连通块内的两点间简单路径唯一，因此满足要求的小岛对数就是森林中长度为 2 的简单路径条数。</description>
+      <category>树</category>
+      <category>计数</category>
+    </item>
+    <item>
       <title>[代码源 #634] 数组操作</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/634/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/634/</guid>
@@ -428,15 +437,6 @@
       <description>代码源 #620「[R86C]磁带」仓颉语言题解，标签：模拟、栈。磁带上的歌曲天然构成一个栈：录歌在末尾追加，擦除从末尾向前进行。因此直接模拟即可：</description>
       <category>模拟</category>
       <category>栈</category>
-    </item>
-    <item>
-      <title>[代码源 #622] [R86E]路灯</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/622/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/622/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:42:28 GMT</pubDate>
-      <description>代码源 #622「[R86E]路灯」仓颉语言题解，标签：扫描线、排序。一盏路灯 (x i,y i) 不合法，当且仅当它落在两条线的「左下」或「右上」象限，即 x i\le X 且 y i\le Y，或者 x i X 且 y i Y。因此 (X,Y) 合法等价于：</description>
-      <category>扫描线</category>
-      <category>排序</category>
     </item>
   </channel>
 </rss>

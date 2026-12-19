@@ -1,8 +1,8 @@
 # 仓颉图论与树算法专题
 
 - 专题简介: 覆盖 Dijkstra 最短路、分层图、并查集、树上倍增 LCA、拓扑排序与二分图，重点解决仓颉存图方式、手写二叉堆与迭代遍历。
-- 覆盖题数: 61 题
-- 难度分布: 入门 3 / 普及 8 / 提高 42 / 省选 / NOI 8
+- 覆盖题数: 62 题
+- 难度分布: 入门 3 / 普及 8 / 提高 43 / 省选 / NOI 8
 - 涵盖标签: 图论, 树, 最短路, 分层图, BFS, DFS, 并查集, LCA, 倍增, 拓扑排序, 拓扑排序计数, 二分图, Kruskal 重构树, 图结构
 - 网页版链接: https://competitive.awesomecangjie.com/topics/graph-tree/
 
@@ -60,7 +60,7 @@ Dijkstra、多源与状态拆点分层图最短路。
 - [代码源 #120 [R20F]构图判树](https://competitive.awesomecangjie.com/dmy/solution/120.md) (提高+/省选- · 树/排序/平衡树)
 - [代码源 #135 [R22G]双路径极值差](https://competitive.awesomecangjie.com/dmy/solution/135.md) (NOI · 图论/并查集/Kruskal 重构树)
 
-### 树上算法与 LCA / 倍增 (23)
+### 树上算法与 LCA / 倍增 (24)
 
 树的遍历、树上倍增、最近公共祖先（LCA）及树上结构维护。
 
@@ -84,6 +84,7 @@ Dijkstra、多源与状态拆点分层图最短路。
 - [代码源 #383 [R61E] 树](https://competitive.awesomecangjie.com/dmy/solution/383.md) (普及+/提高 · 质因子/LCA)
 - [代码源 #444 [R71F] 高塔传讯](https://competitive.awesomecangjie.com/dmy/solution/444.md) (普及+/提高 · 树/笛卡尔树/贪心)
 - [代码源 #456 [R73F] 无根树](https://competitive.awesomecangjie.com/dmy/solution/456.md) (提高 · 树/LCA（倍增）/差分)
+- [代码源 #636 拆桥](https://competitive.awesomecangjie.com/dmy/solution/636.md) (提高 · 树/计数)
 - [代码源 #280 [R45F]消失的沙威玛](https://competitive.awesomecangjie.com/dmy/solution/280.md) (省选 · 树/重链剖分/单调栈)
 - [代码源 #294 [R47F]消除电荷](https://competitive.awesomecangjie.com/dmy/solution/294.md) (省选 · 树/树状数组/离散化)
 - [代码源 #346 [R55F]异或的下传](https://competitive.awesomecangjie.com/dmy/solution/346.md) (省选 · 树/树形 DP/位运算)
