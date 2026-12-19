@@ -7,6 +7,24 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #635] 对折纸带</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/635/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/635/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:42:55 GMT</pubDate>
+      <description>代码源 #635「对折纸带」仓颉语言题解，标签：排序、二分、贪心。先考虑揭下贴纸后，剩余贴纸集合固定时折痕 c 选在哪里最优。设剩余贴纸的最左、最右坐标分别为 L,R。</description>
+      <category>排序</category>
+      <category>二分</category>
+      <category>贪心</category>
+    </item>
+    <item>
+      <title>[代码源 #633] 采购物资</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/633/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/633/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:42:54 GMT</pubDate>
+      <description>代码源 #633「采购物资」仓颉语言题解，标签：模拟。按顺序处理每支小队的采购请求，用数组 a i 实时维护第 i 种物资的剩余箱数。</description>
+      <category>模拟</category>
+    </item>
+    <item>
       <title>[代码源 #627] 树上的约数</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/627/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/627/</guid>
@@ -419,26 +437,6 @@
       <pubDate>Fri, 04 Dec 2026 13:39:17 GMT</pubDate>
       <description>代码源 #618「[R86A]打点计时器」仓颉语言题解，标签：模拟。纸带上的序列由 . 无限重复拼接而成，是一个以 3 为周期的字符串：第 i 个字符（从 0 开始计数）当 i\bmod 3=0 时为 .，否则为 。</description>
       <category>模拟</category>
-    </item>
-    <item>
-      <title>[代码源 #581] [R85E]交换</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/581/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/581/</guid>
-      <pubDate>Fri, 27 Nov 2026 13:09:31 GMT</pubDate>
-      <description>代码源 #581「[R85E]交换」仓颉语言题解，标签：模拟、排序、组合计数。设 f t(x) 为棋子 x 在执行完前 t 次交换后所在的位置（f 0(x)=x），f m(x) 就是题目所说的终点。</description>
-      <category>模拟</category>
-      <category>排序</category>
-      <category>组合计数</category>
-    </item>
-    <item>
-      <title>[代码源 #580] [R85F]峰</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/580/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/580/</guid>
-      <pubDate>Fri, 27 Nov 2026 13:09:06 GMT</pubDate>
-      <description>代码源 #580「[R85F]峰」仓颉语言题解，标签：动态规划、树状数组、计数。直接对 2^n 个子序列求峰数之和不可行，转换计数对象： 按峰计数 ，即统计「（子序列，子序列中的一个峰）」对数。</description>
-      <category>动态规划</category>
-      <category>树状数组</category>
-      <category>计数</category>
     </item>
   </channel>
 </rss>
