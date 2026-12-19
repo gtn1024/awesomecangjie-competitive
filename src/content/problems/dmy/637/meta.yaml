@@ -1,0 +1,9 @@
+oj: dmy
+pid: '637'
+difficulty: 提高+/省选-
+tags:
+  - 动态规划
+  - 状态压缩
+  - 计数
+timeLimit: 1s
+memoryLimit: 512m
