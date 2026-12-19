@@ -1,8 +1,8 @@
 # 仓颉动态规划（DP）专题
 
 - 专题简介: 汇总线性 DP、背包、树形/换根 DP、区间 DP 与数位/状压 DP 等高频模型，整理仓颉语言的多维数组分配、迭代转树与溢出规避要点。
-- 覆盖题数: 117 题
-- 难度分布: 入门 11 / 普及 22 / 提高 78 / 省选 / NOI 6
+- 覆盖题数: 118 题
+- 难度分布: 入门 11 / 普及 23 / 提高 78 / 省选 / NOI 6
 - 涵盖标签: 动态规划, 线性 DP, 树形 DP, 区间 DP, 数位 DP, 换根 DP, 背包, 背包 DP, 完全背包, 状压 DP, 单调队列优化 DP, 差分优化 DP, 环形 DP, 递推
 - 网页版链接: https://competitive.awesomecangjie.com/topics/dp/
 
@@ -130,7 +130,7 @@
 - [代码源 #567 心愿清单](https://competitive.awesomecangjie.com/dmy/solution/567.md) (提高 · 线性 DP)
 - [代码源 #568 鼠标输入密码](https://competitive.awesomecangjie.com/dmy/solution/568.md) (提高 · 线性 DP)
 
-### 综合动态规划 (41)
+### 综合动态规划 (42)
 
 - [代码源 #6 [R1F] 重复度不超过 k 的数](https://competitive.awesomecangjie.com/dmy/solution/6.md) (普及/提高- · 动态规划/组合数学)
 - [代码源 #83 [R14E]密码](https://competitive.awesomecangjie.com/dmy/solution/83.md) (普及/提高- · 动态规划/滚动数组)
@@ -141,6 +141,7 @@
 - [代码源 #413 [R66E] 安检](https://competitive.awesomecangjie.com/dmy/solution/413.md) (普及/提高- · 动态规划/组合数学)
 - [代码源 #443 [R71E] 果肆连赠](https://competitive.awesomecangjie.com/dmy/solution/443.md) (普及/提高- · 动态规划)
 - [代码源 #533 [R83D] 检查](https://competitive.awesomecangjie.com/dmy/solution/533.md) (普及+ · 动态规划/计数)
+- [代码源 #600 缺位的二进制编号](https://competitive.awesomecangjie.com/dmy/solution/600.md) (普及- · 贪心/动态规划)
 - [代码源 #48 [R8F] 括号子序列](https://competitive.awesomecangjie.com/dmy/solution/48.md) (提高 · 动态规划/计数/括号匹配)
 - [代码源 #71 [R12E] 投票分组](https://competitive.awesomecangjie.com/dmy/solution/71.md) (提高 · 动态规划/组合数)
 - [代码源 #78 [R13F] 答题比赛](https://competitive.awesomecangjie.com/dmy/solution/78.md) (提高 · 动态规划/单调队列/前缀最值)

@@ -1,8 +1,8 @@
 # 仓颉贪心与构造专题
 
 - 专题简介: 汇集排序配对、区间覆盖、反悔贪心、对顶堆及各类构造问题，整理仓颉自定义排序比较器、手写堆与批量输出实践要点。
-- 覆盖题数: 100 题
-- 难度分布: 入门 14 / 普及 40 / 提高 40 / 省选 / NOI 6
+- 覆盖题数: 101 题
+- 难度分布: 入门 14 / 普及 41 / 提高 40 / 省选 / NOI 6
 - 涵盖标签: 贪心, 构造
 - 网页版链接: https://competitive.awesomecangjie.com/topics/greedy-constructive/
 
@@ -76,11 +76,12 @@
 - [代码源 #631 队伍分配](https://competitive.awesomecangjie.com/dmy/solution/631.md) (提高 · 贪心/双指针/排序)
 - [代码源 #635 对折纸带](https://competitive.awesomecangjie.com/dmy/solution/635.md) (提高 · 排序/二分/贪心)
 
-### 进阶贪心（堆 / 数据结构 / 树） (15)
+### 进阶贪心（堆 / 数据结构 / 树） (16)
 
 结合对顶堆、线段树、树状数组或树上倍增的反悔与动态贪心。
 
 - [代码源 #582 雪橇出发](https://competitive.awesomecangjie.com/dmy/solution/582.md) (普及- · 二分/贪心/前缀和)
+- [代码源 #600 缺位的二进制编号](https://competitive.awesomecangjie.com/dmy/solution/600.md) (普及- · 贪心/动态规划)
 - [代码源 #606 力量训练营](https://competitive.awesomecangjie.com/dmy/solution/606.md) (普及 · 贪心/二分)
 - [代码源 #84 [R14F] 战队选人2](https://competitive.awesomecangjie.com/dmy/solution/84.md) (提高 · 贪心/对顶堆)
 - [代码源 #101 [R17E]线路架设](https://competitive.awesomecangjie.com/dmy/solution/101.md) (提高 · 贪心/树上倍增)

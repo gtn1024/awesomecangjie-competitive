@@ -7,6 +7,15 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #600] 缺位的二进制编号</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/600/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/600/</guid>
+      <pubDate>Sat, 19 Dec 2026 11:00:33 GMT</pubDate>
+      <description>代码源 #600「缺位的二进制编号」仓颉语言题解，标签：贪心、动态规划。把所有 ? 都填成 1，得到这张标签能表示的最大值 M。</description>
+      <category>贪心</category>
+      <category>动态规划</category>
+    </item>
+    <item>
       <title>[代码源 #636] 拆桥</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/636/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/636/</guid>
@@ -428,15 +437,6 @@
       <category>扫描线</category>
       <category>线段树</category>
       <category>差分</category>
-    </item>
-    <item>
-      <title>[代码源 #620] [R86C]磁带</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/620/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/620/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:45:49 GMT</pubDate>
-      <description>代码源 #620「[R86C]磁带」仓颉语言题解，标签：模拟、栈。磁带上的歌曲天然构成一个栈：录歌在末尾追加，擦除从末尾向前进行。因此直接模拟即可：</description>
-      <category>模拟</category>
-      <category>栈</category>
     </item>
   </channel>
 </rss>
