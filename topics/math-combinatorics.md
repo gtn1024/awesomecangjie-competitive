@@ -1,8 +1,8 @@
 # 仓颉数论与组合计数专题
 
 - 专题简介: 涵盖素数筛、欧拉函数、快速幂与逆元、组合数预处理、容斥原理与概率期望，总结仓颉 64 位整数取模与内存紧凑优化。
-- 覆盖题数: 110 题
-- 难度分布: 入门 10 / 普及 15 / 提高 71 / 省选 / NOI 14
+- 覆盖题数: 111 题
+- 难度分布: 入门 10 / 普及 15 / 提高 71 / 省选 / NOI 15
 - 涵盖标签: 数论, 组合数学, 组合计数, 组合数, 计数, 容斥原理, 生成函数, 模运算, 快速幂, 矩阵快速幂, 逆元, 欧拉函数, 质因数分解, 筛法, 莫比乌斯反演, 概率, 欧拉五边形数定理
 - 网页版链接: https://competitive.awesomecangjie.com/topics/math-combinatorics/
 
@@ -82,7 +82,7 @@
 - [代码源 #401 [R64E] 4的倍数](https://competitive.awesomecangjie.com/dmy/solution/401.md) (普及+/提高 · 组合计数/逆元)
 - [代码源 #621 [R86D]抽牌](https://competitive.awesomecangjie.com/dmy/solution/621.md) (提高 · 动态规划/概率/前缀和)
 
-### 组合计数与容斥原理 (64)
+### 组合计数与容斥原理 (65)
 
 预处理阶乘与逆元求组合数、二项式与容斥计数模型。
 
@@ -150,6 +150,7 @@
 - [代码源 #426 [R68F] 求和](https://competitive.awesomecangjie.com/dmy/solution/426.md) (提高+/省选- · 组合数学/容斥原理)
 - [代码源 #511 [R80F] 标签](https://competitive.awesomecangjie.com/dmy/solution/511.md) (提高+/省选- · 字符串/计数)
 - [代码源 #517 [R81F] 营地](https://competitive.awesomecangjie.com/dmy/solution/517.md) (提高+/省选- · 树形 DP/计数)
+- [代码源 #637 小票](https://competitive.awesomecangjie.com/dmy/solution/637.md) (提高+/省选- · 动态规划/状态压缩/计数)
 
 ### 生成函数、反演与概率 (2)
 

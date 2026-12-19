@@ -7,6 +7,16 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #637] 小票</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/637/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/637/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:43:12 GMT</pubDate>
+      <description>代码源 #637「小票」仓颉语言题解，标签：动态规划、状态压缩、计数。设 dp[i][j] 表示前 i 件商品符合小票前 i 行记录，且最低原价恰好为 j 的原价序列数量。第一件商品的原价一定会被减去，因此若 b 1\ne 0 则答案为 0；否则 a 1 可取 0 到 m 的任意整数，初始有 dp[1][j…</description>
+      <category>动态规划</category>
+      <category>状态压缩</category>
+      <category>计数</category>
+    </item>
+    <item>
       <title>[代码源 #635] 对折纸带</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/635/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/635/</guid>
@@ -429,14 +439,6 @@
       <description>代码源 #619「[R86B]笔记」仓颉语言题解，标签：模拟、BFS。笔记的传播规则是：已经拿到笔记的同学 x 可以把笔记传给相邻且成绩不超过他的同学 y（a y\leq a x）。这本质上是在一条链上做广度优先搜索：</description>
       <category>模拟</category>
       <category>BFS</category>
-    </item>
-    <item>
-      <title>[代码源 #618] [R86A]打点计时器</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/618/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/618/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:39:17 GMT</pubDate>
-      <description>代码源 #618「[R86A]打点计时器」仓颉语言题解，标签：模拟。纸带上的序列由 . 无限重复拼接而成，是一个以 3 为周期的字符串：第 i 个字符（从 0 开始计数）当 i\bmod 3=0 时为 .，否则为 。</description>
-      <category>模拟</category>
     </item>
   </channel>
 </rss>
