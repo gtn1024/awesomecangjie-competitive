@@ -1,0 +1,9 @@
+oj: dmy
+pid: '638'
+difficulty: 省选/NOI-
+tags:
+  - 位运算
+  - 贪心
+  - 差分
+timeLimit: 1s
+memoryLimit: 512m
