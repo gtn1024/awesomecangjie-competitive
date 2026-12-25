@@ -1,0 +1,10 @@
+oj: dmy
+pid: '640'
+difficulty: 省选/NOI-
+tags:
+  - 图论
+  - BFS
+  - 二分
+  - 前缀和
+timeLimit: 1s
+memoryLimit: 512m
