@@ -1,8 +1,8 @@
 # 仓颉贪心与构造专题
 
 - 专题简介: 汇集排序配对、区间覆盖、反悔贪心、对顶堆及各类构造问题，整理仓颉自定义排序比较器、手写堆与批量输出实践要点。
-- 覆盖题数: 102 题
-- 难度分布: 入门 14 / 普及 41 / 提高 40 / 省选 / NOI 7
+- 覆盖题数: 103 题
+- 难度分布: 入门 14 / 普及 41 / 提高 41 / 省选 / NOI 7
 - 涵盖标签: 贪心, 构造
 - 网页版链接: https://competitive.awesomecangjie.com/topics/greedy-constructive/
 
@@ -53,7 +53,7 @@
 - [代码源 #365 [R58F] 回路](https://competitive.awesomecangjie.com/dmy/solution/365.md) (提高+/省选- · 构造/图论)
 - [代码源 #535 [R83F] 构造全球化](https://competitive.awesomecangjie.com/dmy/solution/535.md) (提高+/省选- · 数论/中国剩余定理/构造)
 
-### 排序与双指针贪心 (18)
+### 排序与双指针贪心 (19)
 
 排序后配合双指针、区间覆盖或邻项交换确定最优顺序。
 
@@ -75,6 +75,7 @@
 - [代码源 #311 [R50C]截断加法](https://competitive.awesomecangjie.com/dmy/solution/311.md) (提高 · 贪心/排序)
 - [代码源 #631 队伍分配](https://competitive.awesomecangjie.com/dmy/solution/631.md) (提高 · 贪心/双指针/排序)
 - [代码源 #635 对折纸带](https://competitive.awesomecangjie.com/dmy/solution/635.md) (提高 · 排序/二分/贪心)
+- [代码源 #643 彩球](https://competitive.awesomecangjie.com/dmy/solution/643.md) (提高 · 二分/贪心/排序)
 
 ### 进阶贪心（堆 / 数据结构 / 树） (16)
 

@@ -7,6 +7,16 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #643] 彩球</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/643/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/643/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:03:15 GMT</pubDate>
+      <description>代码源 #643「彩球」仓颉语言题解，标签：二分、贪心、排序。第 t 天时第 i 种颜色有 v i(t)=a i+t\cdot b i 个彩球，且多余彩球可以不用，因此颜色 i 能装饰第 j 层当且仅当 v i(t)\ge c j。问题转化为求最小的非负整数 t，使得颜色库存与层需求之间存在完美匹配，无解输…</description>
+      <category>二分</category>
+      <category>贪心</category>
+      <category>排序</category>
+    </item>
+    <item>
       <title>[代码源 #638] 联动灯组</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/638/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/638/</guid>
@@ -427,16 +437,6 @@
       <description>代码源 #588「双人组队」仓颉语言题解，标签：二分、双指针。要求统计满足 l \le a i + a j \le r（i &lt; j）的无序对数。</description>
       <category>二分</category>
       <category>双指针</category>
-    </item>
-    <item>
-      <title>[代码源 #582] 雪橇出发</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/582/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/582/</guid>
-      <pubDate>Fri, 04 Dec 2026 14:14:11 GMT</pubDate>
-      <description>代码源 #582「雪橇出发」仓颉语言题解，标签：二分、贪心、前缀和。每次询问给定驯鹿数 X，要求选出尽量多的雪橇，使它们的需求之和不超过 X。要派的车数最多，当然优先挑需求小的，即把 R 升序排序后从最小的开始取。</description>
-      <category>二分</category>
-      <category>贪心</category>
-      <category>前缀和</category>
     </item>
   </channel>
 </rss>
