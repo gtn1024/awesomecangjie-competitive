@@ -8,7 +8,7 @@
 - 题库总览: https://competitive.awesomecangjie.com/problems/
 - GitHub 仓库: https://github.com/gtn1024/awesomecangjie-competitive
 - 算法专题总数: 9
-- 题解总数: 631
+- 题解总数: 633
 - 代码校验: 各 OJ 题解按对应评测环境仓颉版本通过 CI 编译验证
 - 支持 OJ: 代码源 (dmy)
 - 纯 Markdown 专题端点: https://competitive.awesomecangjie.com/topics/{slug}.md
@@ -30,11 +30,11 @@
 
 ## OJ 题库
 
-- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 631 题 (Cangjie 1.0.5)
+- [代码源 (dmy)](https://competitive.awesomecangjie.com/dmy/): 共 633 题 (Cangjie 1.0.5)
 
 ## 核心算法标签
 
-- [模拟](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E6%8B%9F/): 146 题
+- [模拟](https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E6%8B%9F/): 148 题
 - [贪心](https://competitive.awesomecangjie.com/tags/%E8%B4%AA%E5%BF%83/): 86 题
 - [数学](https://competitive.awesomecangjie.com/tags/%E6%95%B0%E5%AD%A6/): 77 题
 - [动态规划](https://competitive.awesomecangjie.com/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/): 48 题
@@ -735,3 +735,5 @@
 - [#635 对折纸带](https://competitive.awesomecangjie.com/dmy/solution/635.md): 提高 · 排序/二分/贪心
 - [#636 拆桥](https://competitive.awesomecangjie.com/dmy/solution/636.md): 提高 · 树/计数
 - [#637 小票](https://competitive.awesomecangjie.com/dmy/solution/637.md): 提高+/省选- · 动态规划/状态压缩/计数
+- [#641 糖果](https://competitive.awesomecangjie.com/dmy/solution/641.md): 普及- · 模拟
+- [#642 广场](https://competitive.awesomecangjie.com/dmy/solution/642.md): 普及- · 模拟

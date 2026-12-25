@@ -7,6 +7,22 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #641] 糖果</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/641/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/641/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:00:21 GMT</pubDate>
+      <description>代码源 #641「糖果」仓颉语言题解，标签：模拟。按题意直接模拟。依次检查每只袜子里的原有糖果数 a i：若 a i&lt;x，则放入 y 颗后变为 a i+y，否则保持 a i 不变。累加检查结束后的糖果总数，并统计其中不小于 z 的袜子只数，最后输出这两个值即可。</description>
+      <category>模拟</category>
+    </item>
+    <item>
+      <title>[代码源 #642] 广场</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/642/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/642/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:00:20 GMT</pubDate>
+      <description>代码源 #642「广场」仓颉语言题解，标签：模拟。直接模拟每次踩踏。用二维布尔数组记录每块地砖是否亮着，初始全为 false。每踩一次 (r,c)，就把 (r,c) 本身以及上下左右四个相邻位置的状态取反（亮变灭、灭变亮）。</description>
+      <category>模拟</category>
+    </item>
+    <item>
       <title>[代码源 #600] 缺位的二进制编号</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/600/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/600/</guid>
@@ -419,24 +435,6 @@
       <pubDate>Fri, 04 Dec 2026 14:13:59 GMT</pubDate>
       <description>代码源 #584「没被写下的数」仓颉语言题解，标签：二分。设 g(x) 表示不超过 x 的正整数中没被写下的数的个数。由于 A 严格递增，不超过 x 的已写下的数恰好是 A 的一段前缀，因此：</description>
       <category>二分</category>
-    </item>
-    <item>
-      <title>[代码源 #585] 两份新年礼物</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/585/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/585/</guid>
-      <pubDate>Fri, 04 Dec 2026 14:13:51 GMT</pubDate>
-      <description>代码源 #585「两份新年礼物」仓颉语言题解，标签：二分。要从两个货架各选一件礼物，价格分别为 x 与 y，要求 |x y| \le D，最大化 x + y。</description>
-      <category>二分</category>
-    </item>
-    <item>
-      <title>[代码源 #623] [R86F]跨界值</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/623/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/623/</guid>
-      <pubDate>Fri, 04 Dec 2026 13:54:27 GMT</pubDate>
-      <description>代码源 #623「[R86F]跨界值」仓颉语言题解，标签：扫描线、线段树、差分。完整块分解</description>
-      <category>扫描线</category>
-      <category>线段树</category>
-      <category>差分</category>
     </item>
   </channel>
 </rss>
