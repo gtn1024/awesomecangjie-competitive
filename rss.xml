@@ -7,6 +7,16 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #638] 联动灯组</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/638/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/638/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:02:23 GMT</pubDate>
+      <description>代码源 #638「联动灯组」仓颉语言题解，标签：位运算、贪心、差分。差分转化 。最终所有数相等当且仅当相邻差分值 d i=a i\oplus a {i+1}（1\le i\le n 1）全部为 0；当所有 d i 归零时，所有 a i 自然等于同一个值，无需关心最终值是多少。考察一次操作 [l,r],k 对…</description>
+      <category>位运算</category>
+      <category>贪心</category>
+      <category>差分</category>
+    </item>
+    <item>
       <title>[代码源 #641] 糖果</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/641/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/641/</guid>
@@ -427,14 +437,6 @@
       <category>二分</category>
       <category>贪心</category>
       <category>前缀和</category>
-    </item>
-    <item>
-      <title>[代码源 #584] 没被写下的数</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/584/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/584/</guid>
-      <pubDate>Fri, 04 Dec 2026 14:13:59 GMT</pubDate>
-      <description>代码源 #584「没被写下的数」仓颉语言题解，标签：二分。设 g(x) 表示不超过 x 的正整数中没被写下的数的个数。由于 A 严格递增，不超过 x 的已写下的数恰好是 A 的一段前缀，因此：</description>
-      <category>二分</category>
     </item>
   </channel>
 </rss>

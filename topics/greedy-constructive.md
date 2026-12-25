@@ -1,8 +1,8 @@
 # 仓颉贪心与构造专题
 
 - 专题简介: 汇集排序配对、区间覆盖、反悔贪心、对顶堆及各类构造问题，整理仓颉自定义排序比较器、手写堆与批量输出实践要点。
-- 覆盖题数: 101 题
-- 难度分布: 入门 14 / 普及 41 / 提高 40 / 省选 / NOI 6
+- 覆盖题数: 102 题
+- 难度分布: 入门 14 / 普及 41 / 提高 40 / 省选 / NOI 7
 - 涵盖标签: 贪心, 构造
 - 网页版链接: https://competitive.awesomecangjie.com/topics/greedy-constructive/
 
@@ -97,7 +97,7 @@
 - [代码源 #114 [R19F]操作序列](https://competitive.awesomecangjie.com/dmy/solution/114.md) (提高+/省选- · 线段树/离线/贪心)
 - [代码源 #534 [R83E] 顺序](https://competitive.awesomecangjie.com/dmy/solution/534.md) (提高+/省选- · 图论/拓扑排序/贪心)
 
-### 基础与综合贪心 (48)
+### 基础与综合贪心 (49)
 
 - [代码源 #8 [R2B] 向前看](https://competitive.awesomecangjie.com/dmy/solution/8.md) (入门 · 贪心/模拟)
 - [代码源 #74 [R13B] n位数](https://competitive.awesomecangjie.com/dmy/solution/74.md) (入门 · 贪心)
@@ -147,3 +147,4 @@
 - [代码源 #634 数组操作](https://competitive.awesomecangjie.com/dmy/solution/634.md) (提高 · 贪心/数学)
 - [代码源 #243 [R39G]数字](https://competitive.awesomecangjie.com/dmy/solution/243.md) (省选 · 贪心/数据结构/平衡树)
 - [代码源 #280 [R45F]消失的沙威玛](https://competitive.awesomecangjie.com/dmy/solution/280.md) (省选 · 树/重链剖分/单调栈)
+- [代码源 #638 联动灯组](https://competitive.awesomecangjie.com/dmy/solution/638.md) (省选/NOI- · 位运算/贪心/差分)

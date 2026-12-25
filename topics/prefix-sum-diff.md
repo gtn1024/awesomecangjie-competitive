@@ -1,8 +1,8 @@
 # 仓颉前缀和与差分专题
 
 - 专题简介: 覆盖一维/二维前缀和、前后缀最值分解、离线差分与树上差分等高频预处理技巧，整理仓颉 1-indexed 扁平数组设计与防溢出经验。
-- 覆盖题数: 69 题
-- 难度分布: 入门 8 / 普及 22 / 提高 39
+- 覆盖题数: 70 题
+- 难度分布: 入门 8 / 普及 22 / 提高 39 / 省选 / NOI 1
 - 涵盖标签: 前缀和, 二维前缀和, 前缀和优化, 后缀和, 前缀最值, 前后缀最小值, 差分, 差分数组, 树上差分
 - 网页版链接: https://competitive.awesomecangjie.com/topics/prefix-sum-diff/
 
@@ -82,7 +82,7 @@
 - [代码源 #549 排列与不等号](https://competitive.awesomecangjie.com/dmy/solution/549.md) (提高 · 前缀和优化/动态规划)
 - [代码源 #621 [R86D]抽牌](https://competitive.awesomecangjie.com/dmy/solution/621.md) (提高 · 动态规划/概率/前缀和)
 
-### 一维、二维与树上差分 (16)
+### 一维、二维与树上差分 (17)
 
 离线区间加减、斜坐标差分以及结合 LCA/祖先链的树上差分。
 
@@ -102,6 +102,7 @@
 - [代码源 #456 [R73F] 无根树](https://competitive.awesomecangjie.com/dmy/solution/456.md) (提高 · 树/LCA（倍增）/差分)
 - [代码源 #484 [R78D] 摄影](https://competitive.awesomecangjie.com/dmy/solution/484.md) (普及+/提高 · 差分/离散化)
 - [代码源 #623 [R86F]跨界值](https://competitive.awesomecangjie.com/dmy/solution/623.md) (提高 · 扫描线/线段树/差分)
+- [代码源 #638 联动灯组](https://competitive.awesomecangjie.com/dmy/solution/638.md) (省选/NOI- · 位运算/贪心/差分)
 
 ### 前后缀最值与分解 (5)
 

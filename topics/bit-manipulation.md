@@ -1,8 +1,8 @@
 # 仓颉位运算专题
 
 - 专题简介: 覆盖按位独立拆贡献、前缀异或、掩码构造与二进制位工具技巧，总结仓颉 64 位整数移位规则、运算符优先级与常见越界陷阱。
-- 覆盖题数: 16 题
-- 难度分布: 入门 1 / 普及 6 / 提高 7 / 省选 / NOI 2
+- 覆盖题数: 17 题
+- 难度分布: 入门 1 / 普及 6 / 提高 7 / 省选 / NOI 3
 - 涵盖标签: 位运算, 异或, 按位计数, 二进制
 - 网页版链接: https://competitive.awesomecangjie.com/topics/bit-manipulation/
 
@@ -38,12 +38,13 @@
 - [代码源 #191 [R31F]矩形求和2](https://competitive.awesomecangjie.com/dmy/solution/191.md) (提高+ · 位运算/前缀和/分治)
 - [代码源 #369 [R59D] 数组查询](https://competitive.awesomecangjie.com/dmy/solution/369.md) (普及+/提高 · 前缀和/位运算)
 
-### 二进制构造与掩码技巧 (2)
+### 二进制构造与掩码技巧 (3)
 
 高低位操作、超集/子掩码性质判定与位掩码批量筛选。
 
 - [代码源 #326 [R52E] RECAL](https://competitive.awesomecangjie.com/dmy/solution/326.md) (普及- · 交互/二进制/构造)
 - [代码源 #573 灯光师](https://competitive.awesomecangjie.com/dmy/solution/573.md) (普及+/提高 · 位运算/贪心/构造)
+- [代码源 #638 联动灯组](https://competitive.awesomecangjie.com/dmy/solution/638.md) (省选/NOI- · 位运算/贪心/差分)
 
 ### 综合位运算 (9)
 
