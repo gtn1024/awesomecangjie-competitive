@@ -7,6 +7,15 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #644] 网格拍照</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/644/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/644/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:08:55 GMT</pubDate>
+      <description>代码源 #644「网格拍照」仓颉语言题解，标签：动态规划、前缀和。格子 (r,c) 被拍到，当且仅当相机路径上存在格子与它曼哈顿距离不超过 1。将「最多拍一次」的计数问题转化为：最大化被拍到格子的分值总和，即扣除从未被拍到格子的分值总和。</description>
+      <category>动态规划</category>
+      <category>前缀和</category>
+    </item>
+    <item>
       <title>[代码源 #640] 领礼物</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/640/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/640/</guid>
@@ -430,15 +439,6 @@
       <pubDate>Fri, 04 Dec 2026 14:14:21 GMT</pubDate>
       <description>代码源 #587「翻找编号卡」仓颉语言题解，标签：二分。每次询问要求统计区间 [L, R] 内等于 X 的元素个数。如果直接扫一遍区间，单次询问 O(N)，总复杂度 O(NQ)，无法接受。</description>
       <category>二分</category>
-    </item>
-    <item>
-      <title>[代码源 #586] 计数器校准</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/586/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/586/</guid>
-      <pubDate>Fri, 04 Dec 2026 14:14:20 GMT</pubDate>
-      <description>代码源 #586「计数器校准」仓颉语言题解，标签：二分、前缀和。每次询问的答案是 \sum {i=1}^{N}|A i X|。每次询问独立、都从初始读数开始，因此可以离线预处理。</description>
-      <category>二分</category>
-      <category>前缀和</category>
     </item>
   </channel>
 </rss>
