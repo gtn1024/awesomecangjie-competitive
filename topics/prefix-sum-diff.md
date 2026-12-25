@@ -1,8 +1,8 @@
 # 仓颉前缀和与差分专题
 
 - 专题简介: 覆盖一维/二维前缀和、前后缀最值分解、离线差分与树上差分等高频预处理技巧，整理仓颉 1-indexed 扁平数组设计与防溢出经验。
-- 覆盖题数: 70 题
-- 难度分布: 入门 8 / 普及 22 / 提高 39 / 省选 / NOI 1
+- 覆盖题数: 71 题
+- 难度分布: 入门 8 / 普及 22 / 提高 39 / 省选 / NOI 2
 - 涵盖标签: 前缀和, 二维前缀和, 前缀和优化, 后缀和, 前缀最值, 前后缀最小值, 差分, 差分数组, 树上差分
 - 网页版链接: https://competitive.awesomecangjie.com/topics/prefix-sum-diff/
 
@@ -29,7 +29,7 @@
 
 ## 分组题单
 
-### 一维与二维前缀和 (48)
+### 一维与二维前缀和 (49)
 
 一维/二维前缀和预处理、$O(1)$ 区间求和以及同余计数优化。
 
@@ -81,6 +81,7 @@
 - [代码源 #515 [R80D] 三元组计数](https://competitive.awesomecangjie.com/dmy/solution/515.md) (普及+/提高 · 枚举/前缀和/计数)
 - [代码源 #549 排列与不等号](https://competitive.awesomecangjie.com/dmy/solution/549.md) (提高 · 前缀和优化/动态规划)
 - [代码源 #621 [R86D]抽牌](https://competitive.awesomecangjie.com/dmy/solution/621.md) (提高 · 动态规划/概率/前缀和)
+- [代码源 #640 领礼物](https://competitive.awesomecangjie.com/dmy/solution/640.md) (省选/NOI- · 图论/BFS/二分)
 
 ### 一维、二维与树上差分 (17)
 

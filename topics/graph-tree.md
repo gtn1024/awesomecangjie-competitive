@@ -1,8 +1,8 @@
 # 仓颉图论与树算法专题
 
 - 专题简介: 覆盖 Dijkstra 最短路、分层图、并查集、树上倍增 LCA、拓扑排序与二分图，重点解决仓颉存图方式、手写二叉堆与迭代遍历。
-- 覆盖题数: 62 题
-- 难度分布: 入门 3 / 普及 8 / 提高 43 / 省选 / NOI 8
+- 覆盖题数: 63 题
+- 难度分布: 入门 3 / 普及 8 / 提高 43 / 省选 / NOI 9
 - 涵盖标签: 图论, 树, 最短路, 分层图, BFS, DFS, 并查集, LCA, 倍增, 拓扑排序, 拓扑排序计数, 二分图, Kruskal 重构树, 图结构
 - 网页版链接: https://competitive.awesomecangjie.com/topics/graph-tree/
 
@@ -89,7 +89,7 @@ Dijkstra、多源与状态拆点分层图最短路。
 - [代码源 #294 [R47F]消除电荷](https://competitive.awesomecangjie.com/dmy/solution/294.md) (省选 · 树/树状数组/离散化)
 - [代码源 #346 [R55F]异或的下传](https://competitive.awesomecangjie.com/dmy/solution/346.md) (省选 · 树/树形 DP/位运算)
 
-### 拓扑排序、二分图与搜索 (12)
+### 拓扑排序、二分图与搜索 (13)
 
 DAG 拓扑序、二分图判定及 BFS/DFS 遍历模型。
 
@@ -105,6 +105,7 @@ DAG 拓扑序、二分图判定及 BFS/DFS 遍历模型。
 - [代码源 #510 [R80E] 陈列记录](https://competitive.awesomecangjie.com/dmy/solution/510.md) (提高+ · 构造/拓扑排序)
 - [代码源 #127 [R21F]二分图计数](https://competitive.awesomecangjie.com/dmy/solution/127.md) (提高+/省选- · 图论/二分图/计数)
 - [代码源 #534 [R83E] 顺序](https://competitive.awesomecangjie.com/dmy/solution/534.md) (提高+/省选- · 图论/拓扑排序/贪心)
+- [代码源 #640 领礼物](https://competitive.awesomecangjie.com/dmy/solution/640.md) (省选/NOI- · 图论/BFS/二分)
 
 ### 综合图论 (7)
 

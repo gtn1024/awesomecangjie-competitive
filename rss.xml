@@ -7,6 +7,17 @@
     <language>zh-CN</language>
     <atom:link href="https://competitive.awesomecangjie.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>[代码源 #640] 领礼物</title>
+      <link>https://competitive.awesomecangjie.com/dmy/solution/640/</link>
+      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/640/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:03:26 GMT</pubDate>
+      <description>代码源 #640「领礼物」仓颉语言题解，标签：图论、BFS、二分、前缀和。设 d 1(v) 为城市 v 到最近领取点的距离，并给 v 指定一个具体的最近领取点 s(v)（距离相同的多个最近领取点中由 BFS 任意确定一个）。再设 d 2(v) 为 v 到除 s(v) 以外其他领取点的最短距离（若存在另一个同…</description>
+      <category>图论</category>
+      <category>BFS</category>
+      <category>二分</category>
+      <category>前缀和</category>
+    </item>
+    <item>
       <title>[代码源 #643] 彩球</title>
       <link>https://competitive.awesomecangjie.com/dmy/solution/643/</link>
       <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/643/</guid>
@@ -428,15 +439,6 @@
       <description>代码源 #586「计数器校准」仓颉语言题解，标签：二分、前缀和。每次询问的答案是 \sum {i=1}^{N}|A i X|。每次询问独立、都从初始读数开始，因此可以离线预处理。</description>
       <category>二分</category>
       <category>前缀和</category>
-    </item>
-    <item>
-      <title>[代码源 #588] 双人组队</title>
-      <link>https://competitive.awesomecangjie.com/dmy/solution/588/</link>
-      <guid isPermaLink="true">https://competitive.awesomecangjie.com/dmy/solution/588/</guid>
-      <pubDate>Fri, 04 Dec 2026 14:14:17 GMT</pubDate>
-      <description>代码源 #588「双人组队」仓颉语言题解，标签：二分、双指针。要求统计满足 l \le a i + a j \le r（i &lt; j）的无序对数。</description>
-      <category>二分</category>
-      <category>双指针</category>
     </item>
   </channel>
 </rss>

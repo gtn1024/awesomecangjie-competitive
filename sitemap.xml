@@ -27,7 +27,7 @@
   <url><loc>https://competitive.awesomecangjie.com/problems/page/22/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/topics/dp/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/topics/range-query/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://competitive.awesomecangjie.com/topics/graph-tree/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/topics/graph-tree/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/topics/math-combinatorics/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/topics/binary-search/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/topics/string/</loc><lastmod>2026-12-12</lastmod></url>
@@ -81,8 +81,8 @@
   <url><loc>https://competitive.awesomecangjie.com/tags/%E6%95%B0%E4%BD%8D%20DP/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E6%9A%B4%E5%8A%9B/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E6%9E%9A%E4%B8%BE/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://competitive.awesomecangjie.com/tags/%E5%89%8D%E7%BC%80%E5%92%8C/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://competitive.awesomecangjie.com/tags/%E5%9B%BE%E8%AE%BA/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/tags/%E5%89%8D%E7%BC%80%E5%92%8C/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/tags/%E5%9B%BE%E8%AE%BA/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E4%BA%8C%E5%88%86%E5%9B%BE/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E6%A6%82%E7%8E%87/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E4%BD%8D%E8%BF%90%E7%AE%97/</loc><lastmod>2026-12-25</lastmod></url>
@@ -90,7 +90,7 @@
   <url><loc>https://competitive.awesomecangjie.com/tags/%E7%A6%BB%E7%BA%BF%E6%9F%A5%E8%AF%A2/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E5%8F%8C%E6%8C%87%E9%92%88/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E9%80%86%E5%BA%8F%E5%AF%B9/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://competitive.awesomecangjie.com/tags/BFS/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/tags/BFS/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E6%A0%91%E5%BD%A2%20DP/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/%E6%A8%A1%E8%BF%90%E7%AE%97/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/tags/DFS/</loc><lastmod>2026-12-12</lastmod></url>
@@ -715,6 +715,7 @@
   <url><loc>https://competitive.awesomecangjie.com/dmy/solution/637/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/solution/638/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/solution/64/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://competitive.awesomecangjie.com/dmy/solution/640/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/solution/641/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/solution/642/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://competitive.awesomecangjie.com/dmy/solution/643/</loc><lastmod>2026-12-25</lastmod></url>

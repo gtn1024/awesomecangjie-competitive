@@ -1,8 +1,8 @@
 # 仓颉二分、双指针与单调结构专题
 
 - 专题简介: 整理整数/实数二分边界、二分答案、双指针滑动窗口、单调栈/队列及折半枚举，补全仓颉无内置 lower_bound 时的清晰手写模式。
-- 覆盖题数: 63 题
-- 难度分布: 入门 14 / 普及 17 / 提高 31 / 省选 / NOI 1
+- 覆盖题数: 64 题
+- 难度分布: 入门 14 / 普及 17 / 提高 31 / 省选 / NOI 2
 - 涵盖标签: 二分, 二分答案, 双指针, 滑动窗口, 折半枚举, 单调栈, 单调队列
 - 网页版链接: https://competitive.awesomecangjie.com/topics/binary-search/
 
@@ -30,7 +30,7 @@
 
 ## 分组题单
 
-### 二分查找与二分答案 (43)
+### 二分查找与二分答案 (44)
 
 整数/实数二分边界模板、单调性判定与值域二分答案。
 
@@ -77,6 +77,7 @@
 - [代码源 #487 [R78G] 信标](https://competitive.awesomecangjie.com/dmy/solution/487.md) (提高+ · 基环树/前后缀最小值/二分)
 - [代码源 #635 对折纸带](https://competitive.awesomecangjie.com/dmy/solution/635.md) (提高 · 排序/二分/贪心)
 - [代码源 #643 彩球](https://competitive.awesomecangjie.com/dmy/solution/643.md) (提高 · 二分/贪心/排序)
+- [代码源 #640 领礼物](https://competitive.awesomecangjie.com/dmy/solution/640.md) (省选/NOI- · 图论/BFS/二分)
 
 ### 双指针与滑动窗口 (13)
 
